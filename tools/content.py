@@ -196,11 +196,22 @@ def check(verbose=True):
         if verbose:
             print(f'Anlam listesi: senses.js {len(ws)} kelime, enrich.js {len(ek)} kelime')
 
+    # data/patterns.js: kelime kartındaki "Kalıp" satırı
     try:
-        for k in js_object_keys(PATTERNS, 'WORD_PATTERNS'):
-            pass
+        import subprocess
+        js = ("const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);"
+              "vm.runInContext(fs.readFileSync(process.argv[1],'utf8').replace(/^const /gm,'var '),c);"
+              "process.stdout.write(JSON.stringify(c.WORD_PATTERNS))")
+        pats = json.loads(subprocess.run(['node', '-e', js, PATTERNS], capture_output=True, text=True, check=True).stdout)
+        lower = {k.lower() for k in by}
+        orphan = [k for k in pats if k not in lower]
+        for k, v in pats.items():
+            if not str(v).strip():
+                errors.append(f'patterns: "{k}" boş')
+        if verbose:
+            print(f'Kalıp: {len(pats)} kayıt ({len(pats) - len(orphan)} kelimeye bağlı, {len(orphan)} kayıt listede olmayan anahtarda)')
     except Exception as e:
-        warns.append(f'patterns: okunamadı ({e})')
+        errors.append(f'patterns: okunamadı ({e})')
 
     # kapsam raporu
     n = len(words)
