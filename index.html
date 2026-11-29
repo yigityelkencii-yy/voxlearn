@@ -577,35 +577,33 @@
 
     /* Dark is a true alternate canvas, not an inverted afterthought. */
     html[data-vx-theme="dark"] {
-      --vx-ink: #e0e3de;
-      --vx-muted: #a7b0ad;
-      --vx-paper: #252c2e;
-      --vx-ground: #1c2224;
-      --vx-line: #3b4546;
-      --vx-teal: #91b9b1;
-      --vx-coral: #d9a08a;
-      --vx-sky: #2d383a;
+      --vx-ink: #eef0eb;
+      --vx-muted: #b1bbb8;
+      --vx-paper: #252e30;
+      --vx-ground: #151a1c;
+      --vx-line: #3c4748;
+      --vx-teal: #9ac9c0;
+      --vx-coral: #e2a18b;
+      --vx-sky: #313b3d;
     }
     html[data-vx-theme="dark"] body {
-      background:
-        radial-gradient(760px 480px at 10% -16%, rgba(109,139,135,.12), transparent 66%),
-        linear-gradient(140deg, #1d2325 0%, #171c1e 100%) !important;
+      background: #151a1c !important;
       color: var(--vx-ink) !important;
     }
     html[data-vx-theme="dark"] .vx-site-header,
     html[data-vx-theme="dark"] #sectionSubNav,
-    html[data-vx-theme="dark"] #levelFilterBar { background: rgba(37,44,46,.95) !important; border-color: var(--vx-line) !important; }
+    html[data-vx-theme="dark"] #levelFilterBar { background: rgba(31,38,40,.97) !important; border-color: var(--vx-line) !important; }
     html[data-vx-theme="dark"] .vx-site-nav button:hover,
     html[data-vx-theme="dark"] .vx-site-nav button.is-active,
-    html[data-vx-theme="dark"] .vx-site-utility:hover { background: #333c3e; color: var(--vx-ink); }
-    html[data-vx-theme="dark"] .vx-mobile-menu { background: #252c2e; }
+    html[data-vx-theme="dark"] .vx-site-utility:hover { background: #313a3c; color: var(--vx-ink); }
+    html[data-vx-theme="dark"] .vx-mobile-menu { background: #1f2628; }
     html[data-vx-theme="dark"] .vx-mobile-menu__links button,
-    html[data-vx-theme="dark"] .vx-mobile-menu__tools button { color: var(--vx-ink); border-color: var(--vx-line); background: #2c3436; }
+    html[data-vx-theme="dark"] .vx-mobile-menu__tools button { color: var(--vx-ink); border-color: var(--vx-line); background: #293234; }
     html[data-vx-theme="dark"] .vx-explore-item:hover { background: rgba(255,255,255,.035); }
-    html[data-vx-theme="dark"] .bg-white { background-color: #2b3436 !important; }
+    html[data-vx-theme="dark"] .bg-white { background-color: #293234 !important; }
     html[data-vx-theme="dark"] [class*="bg-[#F7F6F2]"],
-    html[data-vx-theme="dark"] [class*="bg-[#FCFBF8]"] { background-color: #242c2e !important; }
-    html[data-vx-theme="dark"] [class*="bg-[#ECE9E1]"] { background-color: #313b3d !important; }
+    html[data-vx-theme="dark"] [class*="bg-[#FCFBF8]"] { background-color: #202729 !important; }
+    html[data-vx-theme="dark"] [class*="bg-[#ECE9E1]"] { background-color: #333e40 !important; }
     html[data-vx-theme="dark"] [class*="border-[#DFDBD2]"],
     html[data-vx-theme="dark"] [class*="border-[#ECE9E1]"],
     html[data-vx-theme="dark"] [class*="border-[#C5BFB3]"] { border-color: var(--vx-line) !important; }
@@ -613,16 +611,16 @@
     html[data-vx-theme="dark"] [class*="text-[#465866]"],
     html[data-vx-theme="dark"] [class*="text-[#687885]"] { color: var(--vx-muted) !important; }
     html[data-vx-theme="dark"] .card-flipper { box-shadow: 0 14px 32px rgba(0,0,0,.22) !important; }
-    html[data-vx-theme="dark"] .card-front { background: #2b3436 !important; border-color: var(--vx-line) !important; }
-    html[data-vx-theme="dark"] .card-back { background: #222a2c !important; border-color: var(--vx-line) !important; }
+    html[data-vx-theme="dark"] .card-front { background: #2d3739 !important; border-color: #465253 !important; }
+    html[data-vx-theme="dark"] .card-back { background: #252e30 !important; border-color: var(--vx-line) !important; }
     html[data-vx-theme="dark"] .btn-glass-subtle,
-    html[data-vx-theme="dark"] .vx-btn-secondary { background: #2c3436 !important; border-color: var(--vx-line) !important; color: var(--vx-ink) !important; }
+    html[data-vx-theme="dark"] .vx-btn-secondary { background: #303a3c !important; border-color: var(--vx-line) !important; color: var(--vx-ink) !important; }
     html[data-vx-theme="dark"] .btn-primary-glow,
     html[data-vx-theme="dark"] .vx-btn-primary,
-    html[data-vx-theme="dark"] #fcControls button:last-child { background-color: #548984 !important; border-color: #548984 !important; }
-    html[data-vx-theme="dark"] #fcControls button:first-child { background: #2b3436 !important; border-color: #875f57 !important; color: #e5ada0 !important; }
-    html[data-vx-theme="dark"] #fcProgressBarContainer { background: #3b4748 !important; }
-    html[data-vx-theme="dark"] #fcPlayArea::before { background: radial-gradient(ellipse at center, rgba(115,166,158,.12), transparent 68%); }
+    html[data-vx-theme="dark"] #fcControls button:last-child { background-color: #5c9790 !important; border-color: #5c9790 !important; }
+    html[data-vx-theme="dark"] #fcControls button:first-child { background: #30393b !important; border-color: #936a61 !important; color: #e8b1a3 !important; }
+    html[data-vx-theme="dark"] #fcProgressBarContainer { background: #3d4849 !important; }
+    html[data-vx-theme="dark"] #fcPlayArea::before { display: none; }
     .rounded-2xl { border-radius: 10px !important; }
     .rounded-xl { border-radius: 8px !important; }
     @media (max-width: 760px) {
@@ -3672,7 +3670,7 @@
             <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-1">
               <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>2️⃣</span> <span>Akıllı 20'lik Deste Kartları</span></div>
               <p class="text-[11px] text-[#687885] leading-snug">
-                20 kelimelik odak desteleriyle çalış. Ön yüzde kelime ve IPA telaffuz, arkasında Türkçe anlam, <strong>tıklanabilir sesli örnek cümle (Dinle: [E])</strong> ve edat kalıpları bulunur. <strong class="text-[#9E3F2E]">[←] Bilmiyorum</strong> ile tekrara bırak, <strong class="text-[#1B6B4A]">[→] Biliyorum</strong> ile hafızayı güçlendir.
+                20 kelimelik destelerle çalış. Ön yüzde kelime ve IPA telaffuz, arkasında Türkçe anlam, örnek cümle ve edat kalıpları bulunur. <strong class="text-[#9E3F2E]">[←]</strong> ile tekrara bırak, <strong class="text-[#1B6B4A]">[→]</strong> ile bildiğini işaretle.
               </p>
             </div>
 
@@ -20264,7 +20262,7 @@
           <textarea id="gOwnIn" rows="2" autocapitalize="sentences" spellcheck="false" placeholder="Örn. ${escapeHtmlAttr(((findGrammarTopic(t) || {}).topic || {}).examples ? findGrammarTopic(t).topic.examples[0].en : '')}" class="w-full rounded-lg bg-[#F7F6F2] border border-[#DFDBD2] focus:border-[#BBD6DC] px-3 py-2 text-[15px] text-[#142330] outline-none leading-relaxed">${gEsc(grammarOwnState.val || '')}</textarea>
           <div class="flex gap-2">
             <button type="button" onclick="checkGrammarOwn()" class="px-4 py-2 rounded-lg bg-[#165B68] text-white border border-[#BBD6DC] text-sm text-white">Kontrol et</button>
-            <button type="button" onclick="speakText(document.getElementById('gOwnIn').value)" class="px-3 py-2 rounded-lg bg-[#ECE9E1] border border-[#DFDBD2] text-sm text-[#142330]">Dinle: Dinle</button>
+            <button type="button" onclick="speakText(document.getElementById('gOwnIn').value)" class="px-3 py-2 rounded-lg bg-[#ECE9E1] border border-[#DFDBD2] text-sm text-[#142330]">Dinle</button>
           </div>
           ${grammarOwnState.sonuc ? grammarOwnResultHtml(grammarOwnState.sonuc) : ''}
         </div>`;
@@ -20292,7 +20290,7 @@
                <div class="p-2 rounded-lg bg-[#F7F6F2] border border-[#DFDBD2] leading-relaxed">${grammarDiffHtml(r.fark)}</div>
                <div class="text-[11px] text-[#687885]">yeşil eksik · sarı farklı · kırmızı fazla</div>`}
           ${errs.length ? `<div class="space-y-1">${errs.map(e => `<div class="text-[#9E3F2E]">⚠ <span class="font-medium">“${gEsc(e.parca)}”</span> — ${gEsc(e.mesaj)}</div>`).join('')}</div>` : ''}
-          <button type="button" onclick="speakText(this.dataset.s)" data-s="${escapeHtmlAttr(r.en_yakin)}" class="text-xs text-[#165B68]">Dinle: Örnek cevabı dinle</button>
+          <button type="button" onclick="speakText(this.dataset.s)" data-s="${escapeHtmlAttr(r.en_yakin)}" class="text-xs text-[#165B68]">Örneği dinle</button>
         </div>`;
     }
 
@@ -20459,7 +20457,7 @@
           <div class="text-center space-y-3">
             <div class="text-sm text-[#465866]">Cümleyi dinle; hangisini duydun?</div>
             <div class="flex items-center justify-center gap-2">
-              <button type="button" onclick="playGrammarListen()" class="px-5 py-3 rounded-xl btn-primary-glow text-base font-semibold">Dinle: Dinle</button>
+              <button type="button" onclick="playGrammarListen()" class="px-5 py-3 rounded-xl btn-primary-glow text-base font-semibold">Dinle</button>
               <button type="button" onclick="playGrammarListen(true)" class="px-4 py-3 rounded-xl bg-[#ECE9E1] border border-[#DFDBD2] text-sm text-[#142330]">Yavaş</button>
             </div>
           </div>
