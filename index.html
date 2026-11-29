@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="VoxLearn">
   <link rel="manifest" href="manifest.json">
+  <script>try{if(localStorage.getItem('voxlearn_ui_theme_v1')==='dark')document.documentElement.dataset.vxTheme='dark';}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -334,6 +335,7 @@
       font-weight: 600;
       box-shadow: var(--shadow-sheet);
     }
+    body.focus-mode-active .vx-site-header,
     body.focus-mode-active #appSidebar,
     body.focus-mode-active #mobileTopBar,
     body.focus-mode-active #mobileBottomNav,
@@ -462,7 +464,10 @@
       background: #e9e6de;
     }
     .vx-site-utilities { margin-left: auto; display: flex; align-items: center; gap: 4px; }
-    .vx-theme-toggle { border-left: 1px solid var(--vx-line) !important; border-radius: 0 !important; margin-left: 3px; }
+    .vx-site-utility.is-active { color: var(--vx-ink); background: #e9e6de; }
+    .vx-nav-count { display: inline-block; min-width: 18px; margin-left: 3px; padding: 1px 5px; border-radius: 999px; background: #f1ddd7; color: #984c3e; font-size: 10.5px; font-weight: 700; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; }
+    .vx-nav-count[hidden] { display: none; }
+    .vx-mobile-menu__links .vx-nav-count { margin-left: 8px; margin-right: auto; font-size: 12px; }
     .vx-mobile-menu-trigger { display: none; }
 
     .vx-mobile-menu {
@@ -539,16 +544,19 @@
       background:
         radial-gradient(900px 520px at 12% -16%, rgba(255,255,255,.5), transparent 62%),
         linear-gradient(140deg, #e6e5df 0%, #dcddda 100%) !important;
+      background-color: #dcddda !important;
+      background-repeat: no-repeat !important;
+      background-attachment: fixed !important;
     }
     .bg-white { background-color: #f8f7f3 !important; }
-    [class*="bg-[#F7F6F2]"] { background-color: #efeee9 !important; }
-    [class*="bg-[#ECE9E1]"] { background-color: #e5e4de !important; }
-    [class*="bg-[#E5F0F2]"] { background-color: #deecea !important; }
-    [class*="border-[#DFDBD2]"], [class*="border-[#ECE9E1]"] { border-color: #d3d3cc !important; }
-    [class*="border-[#C5BFB3]"] { border-color: #bfc1ba !important; }
-    [class*="text-[#142330]"] { color: #243238 !important; }
-    [class*="text-[#465866]"] { color: #53646a !important; }
-    [class*="text-[#687885]"] { color: #6f7c80 !important; }
+    [class~="bg-[#F7F6F2]"] { background-color: #efeee9 !important; }
+    [class~="bg-[#ECE9E1]"] { background-color: #e5e4de !important; }
+    [class~="bg-[#E5F0F2]"] { background-color: #deecea !important; }
+    [class~="border-[#DFDBD2]"], [class~="border-[#ECE9E1]"] { border-color: #d3d3cc !important; }
+    [class~="border-[#C5BFB3]"] { border-color: #bfc1ba !important; }
+    [class~="text-[#142330]"] { color: #243238 !important; }
+    [class~="text-[#465866]"] { color: #53646a !important; }
+    [class~="text-[#687885]"] { color: #6f7c80 !important; }
     .btn-primary-glow, .vx-btn-primary, #fcControls button:last-child {
       background-color: #39736f !important;
       border-color: #39736f !important;
@@ -575,63 +583,176 @@
       background: radial-gradient(ellipse at center, rgba(71,122,120,.13), transparent 68%);
     }
 
-    /* Dark is a true alternate canvas, not an inverted afterthought. */
+
+    /* ---------- Koyu tema ---------- */
+    .vx-theme-toggle { display: inline-flex; align-items: center; gap: 6px; }
+    .vx-theme-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .vx-theme-sun { display: none; }
+    html[data-vx-theme="dark"] .vx-theme-moon { display: none; }
+    html[data-vx-theme="dark"] .vx-theme-sun { display: block; }
+    @media (max-width: 760px) { .vx-theme-toggle span { display: none; } }
+
     html[data-vx-theme="dark"] {
-      --vx-ink: #eef0eb;
-      --vx-muted: #b1bbb8;
-      --vx-paper: #252e30;
-      --vx-ground: #151a1c;
-      --vx-line: #3c4748;
-      --vx-teal: #9ac9c0;
-      --vx-coral: #e2a18b;
-      --vx-sky: #313b3d;
+      color-scheme: dark;
+      --vx-ink: #e6e9e4; --vx-muted: #9fa9a6; --vx-paper: #222a2c; --vx-ground: #161b1d;
+      --vx-line: #354042; --vx-teal: #8fc3bb; --vx-coral: #dd9c86; --vx-sky: #2a3537;
+      --bg-canvas: #161b1d; --bg-sidebar: #1b2123; --bg-surface: #232b2d; --bg-subtle: #2b3436; --bg-hover: #323c3e;
+      --text-primary: #e6e9e4; --text-secondary: #b4bdba; --text-muted: #8f9b98;
+      --border-subtle: #354042; --border-strong: #46514f;
+      --accent-soft: #1f3537; --accent-coral-soft: #3a2624;
+      --status-success: #86cfa8; --status-success-bg: #1d3328; --status-success-border: #2f5442;
+      --status-warning: #e0b170; --status-warning-bg: #352c1d; --status-warning-border: #5a4627;
+      --status-danger: #ec9a9a; --status-danger-bg: #3a2424; --status-danger-border: #5a3434;
+      --shadow-sheet: 0 1px 2px rgba(0,0,0,.25), 0 8px 24px -8px rgba(0,0,0,.35);
     }
     html[data-vx-theme="dark"] body {
-      background: #151a1c !important;
+      background: #161b1d !important;
+      background-image: radial-gradient(900px 520px at 12% -16%, rgba(143,195,187,.06), transparent 62%) !important;
+      background-attachment: fixed !important;
       color: var(--vx-ink) !important;
     }
     html[data-vx-theme="dark"] .vx-site-header,
     html[data-vx-theme="dark"] #sectionSubNav,
-    html[data-vx-theme="dark"] #levelFilterBar { background: rgba(31,38,40,.97) !important; border-color: var(--vx-line) !important; }
+    html[data-vx-theme="dark"] #levelFilterBar { background: rgba(28,34,36,.96) !important; border-color: var(--vx-line) !important; box-shadow: none; }
     html[data-vx-theme="dark"] .vx-site-nav button:hover,
     html[data-vx-theme="dark"] .vx-site-nav button.is-active,
-    html[data-vx-theme="dark"] .vx-site-utility:hover { background: #313a3c; color: var(--vx-ink); }
-    html[data-vx-theme="dark"] .vx-mobile-menu { background: #1f2628; }
-    html[data-vx-theme="dark"] .vx-mobile-menu__links button,
-    html[data-vx-theme="dark"] .vx-mobile-menu__tools button { color: var(--vx-ink); border-color: var(--vx-line); background: #293234; }
-    html[data-vx-theme="dark"] .vx-explore-item:hover { background: rgba(255,255,255,.035); }
-    /* Tailwind emits both bg-white and bg-white/opacity variants; neither may stay white in dark mode. */
-    html[data-vx-theme="dark"] [class*="bg-white"] { background-color: #293234 !important; }
-    html[data-vx-theme="dark"] [class*="bg-[#F7F6F2]"],
-    html[data-vx-theme="dark"] [class*="bg-[#FCFBF8]"] { background-color: #202729 !important; }
-    html[data-vx-theme="dark"] [class*="bg-[#ECE9E1]"] { background-color: #333e40 !important; }
-    html[data-vx-theme="dark"] [class*="bg-[#EAF5F0]"] { background-color: #243832 !important; }
-    html[data-vx-theme="dark"] [class*="bg-[#FAEEEC]"],
-    html[data-vx-theme="dark"] [class*="bg-[#FCEEEE]"] { background-color: #392a29 !important; }
-    html[data-vx-theme="dark"] [class*="bg-[#FDF4E7]"] { background-color: #352f22 !important; }
-    html[data-vx-theme="dark"] [class*="bg-[#EEF2F6]"] { background-color: #29313a !important; }
-    html[data-vx-theme="dark"] [class*="border-[#DFDBD2]"],
-    html[data-vx-theme="dark"] [class*="border-[#ECE9E1]"],
-    html[data-vx-theme="dark"] [class*="border-[#C5BFB3]"] { border-color: var(--vx-line) !important; }
-    html[data-vx-theme="dark"] [class*="text-[#142330]"] { color: var(--vx-ink) !important; }
-    html[data-vx-theme="dark"] [class*="text-[#465866]"],
-    html[data-vx-theme="dark"] [class*="text-[#687885]"] { color: var(--vx-muted) !important; }
-    html[data-vx-theme="dark"] input,
+    html[data-vx-theme="dark"] .vx-site-utility:hover,
+    html[data-vx-theme="dark"] .vx-site-utility.is-active { background: #2c3537; color: var(--vx-ink); }
+    html[data-vx-theme="dark"] #sectionSubNav .vx-subtab.active { color: var(--vx-teal) !important; border-bottom-color: var(--vx-teal) !important; }
+    html[data-vx-theme="dark"] .vx-nav-count { background: #4a2e28; color: #f0b6a6; }
+    html[data-vx-theme="dark"] .vx-mobile-menu { background: #1c2224; }
+    html[data-vx-theme="dark"] .vx-mobile-menu__tools button { color: var(--vx-ink); border-color: var(--vx-line); background: #252d2f; }
+    html[data-vx-theme="dark"] .vx-explore-header,
+    html[data-vx-theme="dark"] .vx-explore-item { border-bottom-color: var(--vx-line); }
+    html[data-vx-theme="dark"] .vx-explore-item:hover { background: rgba(255,255,255,.03); }
+    html[data-vx-theme="dark"] .vx-ask-search { border-bottom-color: var(--vx-ink); }
+
+    /* yüzeyler */
+    html[data-vx-theme="dark"] .bg-white,
+    html[data-vx-theme="dark"] [class~="bg-white/95"],
+    html[data-vx-theme="dark"] [class~="bg-white/70"] { background-color: #232b2d !important; }
+    html[data-vx-theme="dark"] [class~="bg-[#F7F6F2]"],
+    html[data-vx-theme="dark"] [class~="bg-[#F7F6F2]/95"],
+    html[data-vx-theme="dark"] [class~="bg-[#F1EFE9]"],
+    html[data-vx-theme="dark"] [class~="bg-[#FCFBF8]"] { background-color: #1d2426 !important; }
+    html[data-vx-theme="dark"] [class~="bg-[#ECE9E1]"],
+    html[data-vx-theme="dark"] [class~="bg-[#ECE9E1]/70"],
+    html[data-vx-theme="dark"] [class~="bg-[#E5E1D8]"],
+    html[data-vx-theme="dark"] [class~="bg-[#DFDBD2]"] { background-color: #2c3537 !important; }
+    html[data-vx-theme="dark"] [class~="bg-[#E5F0F2]"],
+    html[data-vx-theme="dark"] [class~="bg-[#C9E1E6]"] { background-color: #1f3537 !important; }
+    html[data-vx-theme="dark"] [class~="bg-[#EAF5F0]"] { background-color: #1d3328 !important; }
+    html[data-vx-theme="dark"] [class~="bg-[#FDF4E7]"] { background-color: #352c1d !important; }
+    html[data-vx-theme="dark"] [class~="bg-[#FAEEEC]"],
+    html[data-vx-theme="dark"] [class~="bg-[#FCEEEE]"] { background-color: #3a2624 !important; }
+    html[data-vx-theme="dark"] [class~="bg-[#EEF2F6]"],
+    html[data-vx-theme="dark"] [class~="bg-[#EEF0FA]"] { background-color: #252c3a !important; }
+    html[data-vx-theme="dark"] [class~="bg-[#165B68]"] { background-color: #2f6b68 !important; }
+
+    /* hover durumları açık renge dönmesin */
+    html[data-vx-theme="dark"] [class~="hover:bg-white"]:hover,
+    html[data-vx-theme="dark"] [class~="hover:bg-[#F7F6F2]"]:hover,
+    html[data-vx-theme="dark"] [class~="hover:bg-[#ECE9E1]"]:hover,
+    html[data-vx-theme="dark"] [class~="hover:bg-[#E3DFD5]"]:hover { background-color: #323c3e !important; }
+    html[data-vx-theme="dark"] [class~="hover:bg-[#E5F0F2]"]:hover { background-color: #24403f !important; }
+    html[data-vx-theme="dark"] [class~="hover:text-[#142330]"]:hover { color: var(--vx-ink) !important; }
+
+    /* kenarlıklar */
+    html[data-vx-theme="dark"] [class~="border-[#DFDBD2]"],
+    html[data-vx-theme="dark"] [class~="border-[#DFDBD2]/60"],
+    html[data-vx-theme="dark"] [class~="border-[#ECE9E1]"],
+    html[data-vx-theme="dark"] [class~="border-[#C5BFB3]"] { border-color: var(--vx-line) !important; }
+    html[data-vx-theme="dark"] [class~="border-[#BBD6DC]"],
+    html[data-vx-theme="dark"] [class~="border-[#B2D1D8]"] { border-color: #2f4c50 !important; }
+    html[data-vx-theme="dark"] [class~="border-[#B5DEC9]"] { border-color: #2f5442 !important; }
+    html[data-vx-theme="dark"] [class~="border-[#EDD0A5]"] { border-color: #5a4627 !important; }
+    html[data-vx-theme="dark"] [class~="border-[#E8C2B9]"],
+    html[data-vx-theme="dark"] [class~="border-[#DFC2BA]"] { border-color: #5a3a34 !important; }
+    html[data-vx-theme="dark"] [class~="border-[#D1D5EB]"] { border-color: #3a4260 !important; }
+
+    /* yazılar */
+    html[data-vx-theme="dark"] [class~="text-[#142330]"],
+    html[data-vx-theme="dark"] [class~="text-black"] { color: var(--vx-ink) !important; }
+    html[data-vx-theme="dark"] [class~="text-[#465866]"] { color: #b4bdba !important; }
+    html[data-vx-theme="dark"] [class~="text-[#687885]"] { color: #8f9b98 !important; }
+    html[data-vx-theme="dark"] [class~="text-[#165B68]"],
+    html[data-vx-theme="dark"] [class~="text-[#0F4550]"] { color: #8fc3bb !important; }
+    html[data-vx-theme="dark"] [class~="text-[#9E3F2E]"] { color: #e4a493 !important; }
+    html[data-vx-theme="dark"] [class~="text-[#B03535]"] { color: #ec9a9a !important; }
+    html[data-vx-theme="dark"] [class~="text-[#1B6B4A]"] { color: #86cfa8 !important; }
+    html[data-vx-theme="dark"] [class~="text-[#945610]"] { color: #e0b170 !important; }
+    html[data-vx-theme="dark"] [class~="text-[#2C4A7A]"] { color: #9db8e3 !important; }
+    html[data-vx-theme="dark"] [class~="text-[#4B3F72]"] { color: #b9addf !important; }
+
+    /* form alanları */
+    html[data-vx-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
     html[data-vx-theme="dark"] textarea,
-    html[data-vx-theme="dark"] select { background-color: #1d2426 !important; color: var(--vx-ink) !important; border-color: var(--vx-line) !important; }
+    html[data-vx-theme="dark"] select { background-color: #1a2022 !important; color: var(--vx-ink) !important; border-color: var(--vx-line) !important; }
     html[data-vx-theme="dark"] input::placeholder,
-    html[data-vx-theme="dark"] textarea::placeholder { color: #87928f !important; }
-    html[data-vx-theme="dark"] .card-flipper { box-shadow: 0 14px 32px rgba(0,0,0,.22) !important; }
-    html[data-vx-theme="dark"] .card-front { background: #2d3739 !important; border-color: #465253 !important; }
-    html[data-vx-theme="dark"] .card-back { background: #252e30 !important; border-color: var(--vx-line) !important; }
-    html[data-vx-theme="dark"] .btn-glass-subtle,
-    html[data-vx-theme="dark"] .vx-btn-secondary { background: #303a3c !important; border-color: var(--vx-line) !important; color: var(--vx-ink) !important; }
+    html[data-vx-theme="dark"] textarea::placeholder { color: #75817e !important; }
+
+    /* kelime kartı ve düğmeler */
+    html[data-vx-theme="dark"] .card-flipper { background: #232b2d !important; border-color: #3b4749 !important; box-shadow: 0 14px 32px rgba(0,0,0,.3) !important; }
+    html[data-vx-theme="dark"] .card-front { background: #232b2d !important; }
+    html[data-vx-theme="dark"] .card-back { background: #1d2426 !important; border-top-color: var(--vx-line) !important; }
+    html[data-vx-theme="dark"] #fcPlayArea::before { display: none; }
+    html[data-vx-theme="dark"] #fcProgressBarContainer { background: #313b3d !important; }
     html[data-vx-theme="dark"] .btn-primary-glow,
     html[data-vx-theme="dark"] .vx-btn-primary,
-    html[data-vx-theme="dark"] #fcControls button:last-child { background-color: #5c9790 !important; border-color: #5c9790 !important; }
-    html[data-vx-theme="dark"] #fcControls button:first-child { background: #30393b !important; border-color: #936a61 !important; color: #e8b1a3 !important; }
-    html[data-vx-theme="dark"] #fcProgressBarContainer { background: #3d4849 !important; }
-    html[data-vx-theme="dark"] #fcPlayArea::before { display: none; }
+    html[data-vx-theme="dark"] #fcControls button:last-child { background-color: #3f7f79 !important; border-color: #3f7f79 !important; color: #fff !important; box-shadow: none !important; }
+    html[data-vx-theme="dark"] .btn-primary-glow:hover,
+    html[data-vx-theme="dark"] .vx-btn-primary:hover,
+    html[data-vx-theme="dark"] #fcControls button:last-child:hover { background-color: #4a8d86 !important; border-color: #4a8d86 !important; }
+    html[data-vx-theme="dark"] #fcControls button:first-child,
+    html[data-vx-theme="dark"] .btn-rose-tactile { background: #262e30 !important; border-color: #7d554c !important; color: #eab0a1 !important; }
+    html[data-vx-theme="dark"] #fcControls button:first-child:hover,
+    html[data-vx-theme="dark"] .btn-rose-tactile:hover { background: #33292a !important; }
+    html[data-vx-theme="dark"] .btn-glass-subtle,
+    html[data-vx-theme="dark"] .vx-btn-secondary { background: #2a3335 !important; border-color: var(--vx-line) !important; color: var(--vx-ink) !important; }
+    html[data-vx-theme="dark"] .btn-glass-subtle:hover,
+    html[data-vx-theme="dark"] .vx-btn-secondary:hover { background: #323c3e !important; }
+    /* ilerleme ısı haritası (satır içi renkler) */
+    html[data-vx-theme="dark"] [style*="background-color: #ECE9E1"] { background-color: #2c3537 !important; }
+    html[data-vx-theme="dark"] [style*="background-color: #C9E1E6"],
+    html[data-vx-theme="dark"] [class~="bg-[#C9E1E6]"] { background-color: #24403f !important; }
+    html[data-vx-theme="dark"] [style*="background-color: #8EBDC6"],
+    html[data-vx-theme="dark"] [class~="bg-[#8EBDC6]"] { background-color: #2f6066 !important; }
+    html[data-vx-theme="dark"] [style*="background-color: #488B98"] { background-color: #3f828a !important; }
+    html[data-vx-theme="dark"] ::-webkit-scrollbar-thumb { background: #3d494b; }
+    html[data-vx-theme="dark"] ::selection { background: #2f5a57; color: #fff; }
+
+
+    /* ---------- Doğru cevap serisi: site renk değiştirir ---------- */
+    #vxHeat { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    #vxHeat > div { position: absolute; inset: 0; opacity: 0; transition: opacity 1s cubic-bezier(.16,1,.3,1); }
+    #vxHeatWarm { background: radial-gradient(1100px 620px at 50% -140px, rgba(214,118,88,.30), rgba(214,118,88,.08) 55%, transparent 78%); }
+    #vxHeatFire { background: radial-gradient(1200px 700px at 50% -120px, rgba(238,168,58,.36) 0%, rgba(226,120,70,.24) 38%, rgba(214,100,80,.08) 62%, transparent 82%); }
+    #vxHeatCool { background: radial-gradient(1200px 720px at 50% -120px, rgba(56,170,178,.36) 0%, rgba(82,120,220,.22) 42%, rgba(82,120,220,.06) 66%, transparent 84%); }
+    #vxHeatEdge { opacity: 0; box-shadow: inset 0 0 120px rgba(214,118,88,.28); }
+    html[data-vx-heat="1"] #vxHeatWarm { opacity: 1; }
+    html[data-vx-heat="2"] #vxHeatWarm { opacity: .35; }
+    html[data-vx-heat="2"] #vxHeatFire { opacity: 1; }
+    html[data-vx-heat="3"] #vxHeatFire { opacity: .2; }
+    html[data-vx-heat="3"] #vxHeatCool { opacity: 1; }
+    html[data-vx-heat="1"] #vxHeatEdge { opacity: .45; }
+    html[data-vx-heat="2"] #vxHeatEdge { opacity: .7; box-shadow: inset 0 0 130px rgba(238,168,58,.34); }
+    html[data-vx-heat="3"] #vxHeatEdge { opacity: .8; box-shadow: inset 0 0 150px rgba(56,170,178,.40); }
+    #appShell { position: relative; z-index: 1; }
+    #cardFlipper, #clozeQuestionBox, #quizQuestionBox, #readingQuestionsCard, #examOptionsContainer {
+      transition: border-color .5s ease, box-shadow .5s ease !important;
+    }
+    html[data-vx-heat="1"] :is(#cardFlipper, #clozeQuestionBox, #quizQuestionBox, #readingQuestionsCard) {
+      border-color: #d39a86 !important; box-shadow: 0 0 0 1px rgba(211,154,134,.45), 0 14px 34px rgba(214,118,88,.18) !important;
+    }
+    html[data-vx-heat="2"] :is(#cardFlipper, #clozeQuestionBox, #quizQuestionBox, #readingQuestionsCard) {
+      border-color: #dca552 !important; box-shadow: 0 0 0 1px rgba(220,165,82,.55), 0 16px 40px rgba(238,168,58,.26) !important;
+    }
+    html[data-vx-heat="3"] :is(#cardFlipper, #clozeQuestionBox, #quizQuestionBox, #readingQuestionsCard) {
+      border-color: #46a4aa !important; box-shadow: 0 0 0 1px rgba(70,164,170,.6), 0 18px 46px rgba(56,170,178,.30), 0 0 70px rgba(82,120,220,.14) !important;
+    }
+    html[data-vx-theme="dark"] #vxHeat { mix-blend-mode: screen; }
+    @media (prefers-reduced-motion: reduce) { #vxHeat > div { transition: none; } }
+
     .rounded-2xl { border-radius: 10px !important; }
     .rounded-xl { border-radius: 8px !important; }
     @media (max-width: 760px) {
@@ -641,6 +762,7 @@
       .vx-mobile-menu-trigger { display: inline-flex !important; }
       .vx-site-utilities { margin-left: auto; }
       .vx-site-utility { padding: 8px !important; }
+      .vx-site-utility[data-vx-nav="progress"] { display: none; }
       .vx-explore-header { padding-top: .2rem; padding-bottom: 2.1rem; }
       .vx-explore-item { grid-template-columns: 39px minmax(0, 1fr); gap: 10px; padding: 22px 0; }
       .vx-explore-link { grid-column: 2; margin-top: -1px; }
@@ -676,13 +798,18 @@
       <nav class="vx-site-nav" aria-label="Bölümler">
         <button type="button" data-vx-nav="today" class="is-active" onclick="selectMode('today')">Keşfet</button>
         <button type="button" data-vx-nav="words" onclick="openLearnWords()">Kelimeler</button>
+        <button type="button" data-vx-nav="review" onclick="openReviewSection()">Tekrar <span class="vx-nav-count" data-vx-review-count hidden>0</span></button>
         <button type="button" data-vx-nav="reading" onclick="selectMode('reading')">Okuma</button>
         <button type="button" data-vx-nav="grammar" onclick="openGrammarGuide()">Yapılar</button>
         <button type="button" data-vx-nav="practice" onclick="selectMode('cloze')">Pratik</button>
       </nav>
       <div class="vx-site-utilities">
-        <button type="button" class="vx-site-utility" onclick="openQuickDictSearch()">Sözlük <span aria-hidden="true">↗</span></button>
-        <button type="button" class="vx-site-utility vx-theme-toggle" onclick="toggleVxTheme()" data-vx-theme-label>Koyu</button>
+        <button type="button" class="vx-site-utility vx-theme-toggle" onclick="toggleVxTheme()" aria-label="Koyu temaya geç" title="Koyu temaya geç">
+          <svg class="vx-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="vx-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+          <span data-vx-theme-label>Koyu</span>
+        </button>
+        <button type="button" class="vx-site-utility" data-vx-nav="progress" onclick="selectMode('progress')">İlerleme</button>
         <button type="button" class="vx-site-utility vx-mobile-menu-trigger" onclick="toggleVxSiteMenu()" aria-expanded="false" aria-controls="vxMobileMenu">Menü</button>
       </div>
     </div>
@@ -692,17 +819,21 @@
     <div class="vx-mobile-menu__links">
       <button type="button" onclick="selectMode('today'); toggleVxSiteMenu(false)">Keşfet</button>
       <button type="button" onclick="openLearnWords(); toggleVxSiteMenu(false)">Kelimeler</button>
+      <button type="button" onclick="openReviewSection(); toggleVxSiteMenu(false)">Tekrar <span class="vx-nav-count" data-vx-review-count hidden>0</span></button>
       <button type="button" onclick="selectMode('reading'); toggleVxSiteMenu(false)">Okuma</button>
       <button type="button" onclick="openGrammarGuide(); toggleVxSiteMenu(false)">Yapılar</button>
       <button type="button" onclick="selectMode('cloze'); toggleVxSiteMenu(false)">Pratik</button>
     </div>
     <div class="vx-mobile-menu__tools">
-      <button type="button" onclick="openQuickDictSearch(); toggleVxSiteMenu(false)">Sözlükte ara</button>
-      <button type="button" onclick="toggleVxTheme()" data-vx-theme-label>Koyu tema</button>
+      <button type="button" onclick="selectMode('progress'); toggleVxSiteMenu(false)">İlerleme</button>
+      <button type="button" onclick="toggleVxSiteMenu(false); toggleMistakeVaultModal()">Hata havuzu</button>
     </div>
   </nav>
 
   <!-- Legacy shell stays in the document to preserve all existing interactions. -->
+  <!-- Doğru cevap serisi ışıması (updateHeatStreak) -->
+  <div id="vxHeat" aria-hidden="true"><div id="vxHeatWarm"></div><div id="vxHeatFire"></div><div id="vxHeatCool"></div><div id="vxHeatEdge"></div></div>
+
   <div id="appShell" class="min-h-screen lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
 
     <!-- DESKTOP SIDEBAR RAIL -->
@@ -1765,22 +1896,18 @@
       <!-- Reading Lab Header & Sub-tab Switcher -->
       <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between pb-3 border-b border-[#DFDBD2]">
         <div>
-          <div class="text-[11px] font-mono tracking-widest text-[#687885] uppercase">Akademik Okuma & Soru Çözüm Laboratuvarı</div>
-          <h2 class="font-serif-hero text-2xl sm:text-3xl font-medium text-[#142330] flex items-center gap-2.5">
-            <span>Okuma & Anlama Laboratuvarı</span>
-            <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#E5F0F2] border border-[#BBD6DC] text-[#9E3F2E] font-sans font-medium">Reading Lab 2.0</span>
-          </h2>
+          <h2 class="font-serif-hero text-2xl sm:text-3xl font-medium text-[#142330]">Okuma</h2>
           <p class="text-[#687885] text-xs sm:text-sm mt-1">
-            Seviyelendirilmiş akademik metinleri oku, istediğin kelimeye dokunup anında Türkçe karşılığını keşfet ve metne bağlı anlama sorularını çöz.
+            Seviyeli metinleri oku, bir kelimeye dokunup Türkçesini gör, sonra soruları çöz.
           </p>
         </div>
 
         <div class="flex items-center gap-1.5 bg-[#F7F6F2] p-1 rounded-xl border border-[#DFDBD2] text-xs shrink-0 self-stretch sm:self-auto">
           <button onclick="switchReadingSubTab('highlighter')" id="subtab-highlighter" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg font-medium transition btn-primary-glow flex items-center justify-center gap-1.5 shadow-sm">
-            <span></span> <span>Okuma & Sorular</span>
+            <span>Okuma & Sorular</span>
           </button>
           <button onclick="switchReadingSubTab('upgrader')" id="subtab-upgrader" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg font-medium transition text-[#687885] hover:text-[#142330] flex items-center justify-center gap-1.5">
-            <span></span> <span>Kelime Yükseltici</span>
+            <span>Kelime Yükseltici</span>
           </button>
         </div>
       </div>
@@ -1793,7 +1920,7 @@
           <!-- Filter Header & CEFR Level Pills -->
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DFDBD2]">
             <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-              <span class="text-[11px] font-mono uppercase tracking-wider text-[#687885] px-1 shrink-0">Seviye Filtresi:</span>
+              <span class="text-xs font-medium text-[#687885] px-1 shrink-0">Seviye</span>
               <button type="button" onclick="filterReadingPresets('ALL')" id="readingFilter-ALL" class="reading-filter-pill px-3 py-1 rounded-lg text-xs font-semibold border transition bg-[#165B68] text-white border-[#BBD6DC] text-white shrink-0">
                 Tümü (20)
               </button>
@@ -2090,7 +2217,7 @@
     <section id="view-grammar" class="hidden max-w-4xl mx-auto space-y-6">
       
       <!-- Gramer Üst Başlık & Mod Seçimi (Konular / Düzensiz Fiiller) -->
-      <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between pb-3 border-b border-[#DFDBD2]">
+      <div class="flex flex-col gap-3 items-start pb-3 border-b border-[#DFDBD2]">
         <div>
           <h2 class="font-serif-hero text-2xl sm:text-3xl font-medium text-[#142330] flex items-center gap-2.5">
             <span>Gramer</span>
@@ -2099,12 +2226,12 @@
         </div>
 
         <!-- Alt Sekme Seçici: Konular, Karşılaştırma, Hata Avcısı, Cümle Kurma, Zaman Çizelgesi, Preposition Avcısı, Düzensiz Fiiller -->
-        <div class="flex flex-wrap items-center gap-1 bg-[#ECE9E1] p-1 rounded-xl border border-[#DFDBD2] text-xs font-medium max-w-full">
+        <div class="flex items-center gap-1 bg-[#ECE9E1] p-1 rounded-xl border border-[#DFDBD2] text-xs font-medium max-w-full overflow-x-auto scrollbar-none">
           <button onclick="setGrammarSubTab('topics')" id="gSubTab-topics" class="px-3 py-1.5 rounded-lg bg-[#165B68] text-white border border-[#165B68] font-medium transition shrink-0 shadow-sm">
             Konular
           </button>
           <button onclick="setGrammarSubTab('verbforms')" id="gSubTab-verbforms" class="px-3 py-1.5 rounded-lg text-[#687885] hover:text-[#142330] transition shrink-0 flex items-center gap-1.5 font-medium">
-            <span></span> Fiil Çekimi Testi
+            Fiil Çekimi Testi
           </button>
           <button onclick="setGrammarSubTab('versus')" id="gSubTab-versus" class="px-3 py-1.5 rounded-lg text-[#687885] hover:text-[#142330] transition shrink-0">
             Karışan Yapılar
@@ -2116,7 +2243,7 @@
             Cümle Kurma
           </button>
           <button onclick="setGrammarSubTab('timeline')" id="gSubTab-timeline" class="px-3 py-1.5 rounded-lg text-[#687885] hover:text-[#142330] transition shrink-0">
-            📋 Zaman Çizelgesi
+            Zaman Çizelgesi
           </button>
           <button onclick="setGrammarSubTab('listen')" id="gSubTab-listen" class="px-3 py-1.5 rounded-lg text-[#687885] hover:text-[#142330] transition shrink-0">
             Dinle-Ayırt
@@ -2655,12 +2782,6 @@
       <button type="button" onclick="switchTab('autopsy')" id="acadTab-autopsy-morphology" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
         <span></span> <span>Cümle Ameliyatı</span>
       </button>
-      <button type="button" onclick="switchTab('toneshifter')" id="acadTab-toneshifter-morphology" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span></span> <span>Ton Çevirici</span>
-      </button>
-      <button type="button" onclick="switchTab('defender')" id="acadTab-defender-morphology" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span></span> <span>Tez Savunması</span>
-      </button>
         </div>
         <button type="button" onclick="selectMode('flashcards')" class="px-3 py-1.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] hover:text-[#142330] text-xs font-mono shrink-0 transition flex items-center gap-1 active:scale-95">
           <span>◀</span> <span class="hidden sm:inline">Kartlara Dön</span>
@@ -2844,12 +2965,6 @@
       <button type="button" onclick="switchTab('autopsy')" id="acadTab-autopsy-autopsy" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 bg-[#165B68] text-white shadow-md ring-1 ring-indigo-400">
         <span></span> <span>Cümle Ameliyatı</span>
       </button>
-      <button type="button" onclick="switchTab('toneshifter')" id="acadTab-toneshifter-autopsy" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span></span> <span>Ton Çevirici</span>
-      </button>
-      <button type="button" onclick="switchTab('defender')" id="acadTab-defender-autopsy" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span></span> <span>Tez Savunması</span>
-      </button>
         </div>
         <button type="button" onclick="selectMode('flashcards')" class="px-3 py-1.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] hover:text-[#142330] text-xs font-mono shrink-0 transition flex items-center gap-1 active:scale-95">
           <span>◀</span> <span class="hidden sm:inline">Kartlara Dön</span>
@@ -2987,282 +3102,6 @@
 
     </section>
 
-    <!-- ==================== 9. ACADEMIC TONE SHIFTER (AKADEMİK TON ÇEVİRİCİ) ==================== -->
-    <section id="view-toneshifter" class="hidden max-w-4xl mx-auto space-y-6">
-      <!-- Akademik Lab Ortak Üst Sekme Barı -->
-      <div class="hidden flex items-center justify-between gap-2 p-2 bg-[#F1EFE9] border border-[#BBD6DC] rounded-2xl shadow-sm overflow-x-auto scrollbar-none">
-        <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-          <button type="button" onclick="switchTab('morphology')" id="acadTab-morphology-toneshifter" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span>🧩</span> <span>Kelime Röntgeni</span>
-      </button>
-      <button type="button" onclick="switchTab('autopsy')" id="acadTab-autopsy-toneshifter" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span></span> <span>Cümle Ameliyatı</span>
-      </button>
-      <button type="button" onclick="switchTab('toneshifter')" id="acadTab-toneshifter-toneshifter" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 bg-[#165B68] text-white shadow-md ring-1 ring-indigo-400">
-        <span></span> <span>Ton Çevirici</span>
-      </button>
-      <button type="button" onclick="switchTab('defender')" id="acadTab-defender-toneshifter" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span></span> <span>Tez Savunması</span>
-      </button>
-        </div>
-        <button type="button" onclick="selectMode('flashcards')" class="px-3 py-1.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] hover:text-[#142330] text-xs font-mono shrink-0 transition flex items-center gap-1 active:scale-95">
-          <span>◀</span> <span class="hidden sm:inline">Kartlara Dön</span>
-        </button>
-      </div>
-
-      
-      <!-- Üst Başlık & Bilgi -->
-      <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between pb-3 border-b border-[#EDD0A5]">
-        <div>
-          <div class="text-[11px] font-mono tracking-widest text-[#687885] uppercase">Üniversite Essay & Kurumsal İletişim</div>
-          <h2 class="font-serif-hero text-2xl sm:text-3xl font-medium text-[#142330] flex items-center gap-2.5">
-            <span>Akademik Ton Çevirici</span>
-            <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#FDF4E7] border border-[#EDD0A5] text-[#945610] font-sans font-medium">Street ➔ Academic</span>
-          </h2>
-          <p class="text-[#687885] text-xs sm:text-sm mt-1">
-            Basit sokak veya günlük konuşma İngilizcesini essay, iş dünyası ve diplomasi seviyesine dönüştürün.
-          </p>
-        </div>
-      </div>
-
-      <!-- Giriş Alanı & Hazır Senaryolar -->
-      <div class="p-6 bg-white border border-[#EDD0A5] rounded-3xl shadow-sm space-y-5">
-        
-        <!-- Hazır Senaryo Hapları -->
-        <div class="space-y-2">
-          <div class="text-xs font-mono uppercase tracking-wider text-[#945610] flex items-center gap-1.5">
-            <span></span> <span>10 Yaygın Sokak/Öğrenci Cümlesi (Seçin veya Kendiniz Yazın):</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5" id="tonePresetChips">
-            <!-- 10 pills injected here -->
-          </div>
-        </div>
-
-        <!-- Serbest Metin Textarea -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-mono text-[#687885]">Giriş Cümlesi (Basit / Günlük İngilizce):</label>
-            <span id="toneInputTrLabel" class="text-xs text-[#945610] italic truncate max-w-[280px]"></span>
-          </div>
-          <textarea id="toneInputText" rows="3" class="w-full bg-[#F7F6F2] border border-[#EDD0A5] rounded-2xl p-4 text-sm sm:text-base text-[#142330] outline-none focus:border-amber-400 placeholder-slate-600 shadow-inner resize-y" placeholder="Buraya basit bir İngilizce cümle yazın veya yukarıdaki senaryolardan birini seçin..."></textarea>
-        </div>
-
-        <!-- Çevirme Butonu -->
-        <div class="flex justify-end">
-          <button type="button" onclick="shiftToneAction()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-[#142330] font-medium text-xs sm:text-sm transition flex items-center gap-2 shadow-xs">
-            <span></span> <span>Akademik Seviyelere Dönüştür</span>
-          </button>
-        </div>
-
-      </div>
-
-      <!-- 3 Farklı Akademik Ton Çıktı Kartları (Grid 1x3) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        
-        <!-- KART 1: Üniversite Essay Tonu -->
-        <div class="p-5 bg-white border border-[#BBD6DC] rounded-3xl space-y-4 shadow-sm flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-[#BBD6DC]">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">🎓</span>
-                <h4 class="font-bold text-[#142330] text-sm">Üniversite Essay Tonu</h4>
-              </div>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#EEF2F6] border border-[#BBD6DC] text-[#2C4A7A] font-mono">Scholarly</span>
-            </div>
-            <p id="toneCardEssay" class="text-xs sm:text-sm text-[#2C4A7A] leading-relaxed font-serif-hero"></p>
-          </div>
-          <div class="pt-3 border-t border-[#DFDBD2] flex items-center justify-between">
-            <span class="text-[10px] text-[#2C4A7A] font-mono">Objektif & Pasif Çatı</span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="speakToneResult('essay')" title="Dinle" class="p-1.5 rounded-lg bg-[#EEF2F6] text-[#2C4A7A] hover:text-[#142330] text-xs">🔊</button>
-              <button type="button" onclick="copyToneResult('essay')" title="Kopyala" class="p-1.5 rounded-lg bg-[#EEF2F6] text-[#2C4A7A] hover:text-[#142330] text-xs">📋</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- KART 2: İş Dünyası / Yönetici Tonu -->
-        <div class="p-5 bg-white border border-[#BBD6DC] rounded-3xl space-y-4 shadow-sm flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-[#BBD6DC]">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">💼</span>
-                <h4 class="font-bold text-[#142330] text-sm">İş Dünyası / Yönetici</h4>
-              </div>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#E5F0F2] border border-[#BBD6DC] text-[#165B68] font-mono">Executive</span>
-            </div>
-            <p id="toneCardBusiness" class="text-xs sm:text-sm text-[#165B68] leading-relaxed font-serif-hero"></p>
-          </div>
-          <div class="pt-3 border-t border-[#DFDBD2] flex items-center justify-between">
-            <span class="text-[10px] text-[#165B68] font-mono">Stratejik Risk & Sermaye</span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="speakToneResult('business')" title="Dinle" class="p-1.5 rounded-lg bg-[#E5F0F2] text-[#165B68] hover:text-[#142330] text-xs">🔊</button>
-              <button type="button" onclick="copyToneResult('business')" title="Kopyala" class="p-1.5 rounded-lg bg-[#E5F0F2] text-[#165B68] hover:text-[#142330] text-xs">📋</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- KART 3: Diplomatik / Resmi Ton -->
-        <div class="p-5 bg-white border border-[#EDD0A5] rounded-3xl space-y-4 shadow-sm flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-[#EDD0A5]">
-              <div class="flex items-center gap-2">
-                <span class="text-lg"></span>
-                <h4 class="font-bold text-[#142330] text-sm">Diplomatik / Resmi</h4>
-              </div>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#FDF4E7] border border-[#EDD0A5] text-[#945610] font-mono">Policy</span>
-            </div>
-            <p id="toneCardDiplomatic" class="text-xs sm:text-sm text-[#945610] leading-relaxed font-serif-hero"></p>
-          </div>
-          <div class="pt-3 border-t border-[#DFDBD2] flex items-center justify-between">
-            <span class="text-[10px] text-[#945610] font-mono">Yumuşatma & Protokol Dili</span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="speakToneResult('diplomatic')" title="Dinle" class="p-1.5 rounded-lg bg-[#FDF4E7] text-[#945610] hover:text-[#142330] text-xs">🔊</button>
-              <button type="button" onclick="copyToneResult('diplomatic')" title="Kopyala" class="p-1.5 rounded-lg bg-[#FDF4E7] text-[#945610] hover:text-[#142330] text-xs">📋</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- "Neler Değişti?" (Vocabulary Shift Diff Bar) -->
-      <div class="p-6 bg-[#F7F6F2] border border-[#DFDBD2] rounded-3xl space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-lg"></span>
-            <h4 class="font-bold text-[#142330] text-sm">"Neler Değişti?" Kelime & Yapı Analiz Çubuğu</h4>
-          </div>
-          <span class="text-xs font-mono text-[#687885]">Sokak ➔ Akademi Karşılaştırması</span>
-        </div>
-        <div id="toneDiffContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <!-- Diff items injected here -->
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ==================== 10. THESIS DEFENDER (AKADEMİK TEZ SAVUNMASI) ==================== -->
-    <section id="view-defender" class="hidden max-w-4xl mx-auto space-y-6">
-      <!-- Akademik Lab Ortak Üst Sekme Barı -->
-      <div class="hidden flex items-center justify-between gap-2 p-2 bg-[#F1EFE9] border border-[#BBD6DC] rounded-2xl shadow-sm overflow-x-auto scrollbar-none">
-        <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-          <button type="button" onclick="switchTab('morphology')" id="acadTab-morphology-defender" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span>🧩</span> <span>Kelime Röntgeni</span>
-      </button>
-      <button type="button" onclick="switchTab('autopsy')" id="acadTab-autopsy-defender" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span></span> <span>Cümle Ameliyatı</span>
-      </button>
-      <button type="button" onclick="switchTab('toneshifter')" id="acadTab-toneshifter-defender" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span></span> <span>Ton Çevirici</span>
-      </button>
-      <button type="button" onclick="switchTab('defender')" id="acadTab-defender-defender" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 bg-[#165B68] text-white shadow-md ring-1 ring-indigo-400">
-        <span></span> <span>Tez Savunması</span>
-      </button>
-        </div>
-        <button type="button" onclick="selectMode('flashcards')" class="px-3 py-1.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] hover:text-[#142330] text-xs font-mono shrink-0 transition flex items-center gap-1 active:scale-95">
-          <span>◀</span> <span class="hidden sm:inline">Kartlara Dön</span>
-        </button>
-      </div>
-
-      
-      <!-- Üst Başlık & Puan Skorbordu -->
-      <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between pb-3 border-b border-[#DFDBD2]">
-        <div>
-          <div class="text-[11px] font-mono tracking-widest text-[#687885] uppercase">Münazara & Argüman Düellosu</div>
-          <h2 class="font-serif-hero text-2xl sm:text-3xl font-medium text-[#142330] flex items-center gap-2.5">
-            <span>Tez Savunması</span>
-            <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#EEF2F6] border border-[#BBD6DC] text-[#2C4A7A] font-sans font-medium">Thesis Defender</span>
-          </h2>
-          <p class="text-[#687885] text-xs sm:text-sm mt-1">
-            TOEFL/IELTS ve Hazırlık Speaking/Writing sınavlarında akademik koz kartlarıyla rakip tezi çürütün.
-          </p>
-        </div>
-
-        <!-- Skorbord & Tur Rozeti -->
-        <div class="flex items-center gap-2 bg-[#F7F6F2] p-2 rounded-2xl border border-[#BBD6DC]">
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EEF2F6] border border-[#BBD6DC] text-xs font-mono">
-            <span></span> <span class="text-[#687885]">Skor:</span> <span id="defenderScoreText" class="text-[#2C4A7A] font-bold">0</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ECE9E1] text-xs font-mono text-[#465866]">
-            <span></span> <span id="defenderRoundText">Tur 1 / 5</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Konu Seçici Haplar -->
-      <div class="flex items-center gap-1.5 bg-[#F7F6F2] p-1.5 rounded-2xl border border-[#DFDBD2] overflow-x-auto max-w-full scrollbar-none" id="defenderTopicPills">
-        <!-- 5 topic pills injected here -->
-      </div>
-
-      <!-- ARENA SAHNESİ -->
-      <div class="p-6 sm:p-8 bg-white border border-[#BBD6DC] rounded-3xl shadow-sm space-y-6 relative overflow-hidden">
-        <div class="absolute -top-16 -left-16 w-48 h-48 bg-[#E5F0F2] rounded-full blur-3xl pointer-events-none"></div>
-
-        <div id="defenderArenaMainContent" class="space-y-6">
-          <!-- Tartışmalı Konu Başlığı -->
-          <div class="text-center space-y-1 pb-4 border-b border-[#DFDBD2]">
-            <div class="text-[11px] font-mono tracking-widest text-[#2C4A7A] uppercase">Münazara Tezi</div>
-            <h3 id="defenderTopicTitle" class="font-serif-hero text-xl sm:text-2xl font-bold text-[#142330]">Yapay Zeka Üniversite Eğitimi</h3>
-            <p id="defenderTopicEn" class="text-xs text-[#2C4A7A] italic"></p>
-          </div>
-
-          <!-- AI RAKİP KARTI (Opponent Argument) -->
-          <div class="p-5 sm:p-6 bg-gradient-to-r bg-[#F7F6F2] via-black/60 to-black/60 border border-[#BBD6DC] rounded-2xl shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span id="defenderRivalAvatar" class="text-2xl p-2 rounded-xl bg-[#E5F0F2] border border-[#BBD6DC]">🤖</span>
-                <div>
-                  <div id="defenderRivalName" class="text-xs sm:text-sm font-bold text-[#9E3F2E]">Dr. Marcus Vance (Akademik Savunma Sözcüsü)</div>
-                  <div class="text-[11px] text-[#687885]">Rakip İddia (Counter-Claim):</div>
-                </div>
-              </div>
-              <button type="button" onclick="speakDefenderClaim()" title="Rakibin Argümanını Dinle" class="p-2 rounded-xl bg-[#E5F0F2] border border-[#BBD6DC] text-[#9E3F2E] hover:text-[#142330] transition text-xs">
-                🔊
-              </button>
-            </div>
-
-            <div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#E8C2B9] text-xs sm:text-sm text-[#142330] italic leading-relaxed font-serif-hero" id="defenderRivalClaim">
-              <!-- Opponent claim injected here -->
-            </div>
-            <p id="defenderRivalClaimTr" class="text-[11px] text-[#687885]"></p>
-          </div>
-
-          <!-- OYUNCUNUN ELİNDEKİ KOZ KARTLARI (Cards in Hand - 4 Cards) -->
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="text-xs font-mono uppercase tracking-wider text-[#2C4A7A] font-bold flex items-center gap-1.5">
-                <span>🃏</span> <span>Elindeki Akademik Koz Kartları (Tek Hamle Kuralı):</span>
-              </div>
-              <span class="text-[11px] text-[#687885] font-mono">1 Geçerli Çürütme, 3 Safsata</span>
-            </div>
-
-            <div id="defenderHandCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <!-- 4 Trump Cards injected here -->
-            </div>
-          </div>
-
-          <!-- DÜELLO SONUÇ / GERİ BİLDİRİM ALANI -->
-          <div id="defenderFeedbackCard" class="hidden p-5 rounded-2xl border transition-all space-y-2">
-            <!-- Result feedback injected here -->
-          </div>
-
-          <!-- Eylem Butonları (Sonraki Raunt / Tekrar Dene) -->
-          <div class="flex items-center justify-end gap-3 pt-2">
-            <button type="button" onclick="retryDefenderRound()" id="btnRetryDefenderRound" class="hidden px-5 py-2.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#142330] font-medium text-xs sm:text-sm transition flex items-center gap-2 border border-[#DFDBD2] shadow-md">
-              <span>🔄</span> <span>Bu Rauntta Tekrar Dene</span>
-            </button>
-            <button type="button" onclick="nextDefenderRound()" id="btnNextDefenderRound" class="hidden px-6 py-2.5 rounded-xl bg-[#165B68] hover:from-indigo-500 hover:to-indigo-400 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-xs shadow-indigo-950/50">
-              <span>Sonraki Raunt</span> <span>▶</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- MÜNAZARA KARNESİ MODAL ALANI -->
-        <div id="defenderScorecardModal" class="hidden p-6 sm:p-8 rounded-3xl bg-white border border-[#EDD0A5] text-center space-y-5 shadow-sm">
-          <!-- Dynamically populated scorecard -->
-        </div>
-
-      </div>
-    </section>
 
   
   <!-- ==================== MISTAKE VAULT (HATA KASASI) MODAL ==================== -->
@@ -3556,7 +3395,7 @@
               </p>
               <div class="text-[10px] text-[#687885] flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5">
                 <span>✓ AWL & 227 Karışan İkiz</span>
-                <span>✓ C1 Akademik Röntgen & Ton Çevirici</span>
+                <span>✓ C1 Akademik Röntgen & Cümle Ameliyatı</span>
                 <span>✓ Muafiyet Deneme Sınavı</span>
               </div>
             </div>
@@ -3729,7 +3568,7 @@
             <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-[#F7F6F2] border border-[#DFDBD2] text-[#142330] font-bold">/ veya ⌘K</kbd> <span>Hızlı Sözlük</span></div>
             <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-[#F7F6F2] border border-[#DFDBD2] text-[#142330] font-bold">P</kbd> <span>Akış Modu</span></div>
             <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-[#F7F6F2] border border-[#DFDBD2] text-[#142330] font-bold">R</kbd> <span>Karıştır</span></div>
-            <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-[#F7F6F2] border border-[#DFDBD2] text-[#142330] font-bold">F</kbd> <span>Odak Modu</span></div>
+            
             <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-[#F7F6F2] border border-[#DFDBD2] text-[#142330] font-bold">1–4 / A–D</kbd> <span>Test Şıkları</span></div>
             <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-[#F7F6F2] border border-[#DFDBD2] text-[#142330] font-bold">Enter</kbd> <span>Sonraki Soru</span></div>
             <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-[#F7F6F2] border border-[#DFDBD2] text-[#142330] font-bold">Esc</kbd> <span>Kapat</span></div>
@@ -4242,6 +4081,7 @@
       if (navLearn) navLearn.innerText = learnSet.size;
       const reviewBadge = document.getElementById('sideReviewBadge');
       if (reviewBadge) { reviewBadge.innerText = learnSet.size; reviewBadge.classList.toggle('hidden', learnSet.size === 0); }
+      if (typeof updateVxReviewCount === 'function') updateVxReviewCount();
       if (typeof currentActiveTabId !== 'undefined') {
         if (currentActiveTabId === 'today' && typeof renderTodayView === 'function') renderTodayView();
         if (currentActiveTabId === 'progress' && typeof renderProgressView === 'function') renderProgressView();
@@ -4262,12 +4102,18 @@
     }
 
     // ==================== DYNAMIC HEAT & FLAME EVOLUTION ENGINE ====================
+    // Doğru bildikçe sitenin rengi ısınır: kor (1-2) -> ateş (3-5) -> mavi alev (6+). Yanlışta sakinleşir.
     function updateHeatStreak(isCorrect) {
       if (isCorrect) {
         heatCombo++;
       } else {
         heatCombo = 0;
       }
+      renderHeatStreak();
+    }
+    function renderHeatStreak() {
+      const level = heatCombo >= 6 ? 3 : heatCombo >= 3 ? 2 : heatCombo >= 1 ? 1 : 0;
+      document.documentElement.dataset.vxHeat = String(level);
     }
 
     // ==================== STREAK & DAILY GOAL LOGIC ====================
@@ -4797,10 +4643,8 @@
 
     function loadSavedFocusMode() {
       try {
-        const saved = localStorage.getItem(STORAGE_FOCUS_MODE_KEY);
-        if (saved === '1') {
-          toggleFocusMode(true);
-        }
+        // Odak modu kaldırıldı: eski kayıt kalmışsa temizle
+        localStorage.removeItem(STORAGE_FOCUS_MODE_KEY);
       } catch (e) {}
     }
 
@@ -5364,8 +5208,6 @@
       idioms: { icon: '', name: 'Deyimler Sözlüğü', short: 'Deyimler', section: 'library' },
       morphology: { icon: '', name: 'Kelime Röntgeni', short: 'Röntgen', section: 'library' },
       autopsy: { icon: '', name: 'Cümle Ameliyatı', short: 'Ameliyat', section: 'library' },
-      toneshifter: { icon: '', name: 'Akademik Ton', short: 'Ton', section: 'library' },
-      defender: { icon: '', name: 'Tez Savunması', short: 'Münazara', section: 'library' },
       progress: { icon: '', name: 'İlerleme', short: 'İlerleme', section: 'progress' }
     };
 
@@ -5383,7 +5225,7 @@
       if (tabId === 'dict') {
         return (typeof isDictationModeActive !== 'undefined' && isDictationModeActive) ? 'practice' : 'library';
       }
-      if (['idioms', 'morphology', 'autopsy', 'toneshifter', 'defender'].includes(tabId)) return 'library';
+      if (['idioms', 'morphology', 'autopsy'].includes(tabId)) return 'library';
       return 'today';
     }
 
@@ -5401,11 +5243,8 @@
           { label: 'Tekrar İlerlemesi', active: false, fn: "selectMode('progress')" }
         ];
       } else if (section === 'learn') {
-        tabs = [
-          { label: 'Kelime Çalışma', active: tabId === 'flashcards', fn: "openLearnWords()" },
-          { label: 'Gramer Rehberi', active: tabId === 'grammar', fn: "openGrammarGuide()" },
-          { label: 'Akademik Okuma', active: tabId === 'reading', fn: "selectMode('reading')" }
-        ];
+        // Kelimeler / Okuma / Yapılar are already top-level links in the site header.
+        tabs = [];
       } else if (section === 'practice') {
         const isVf = tabId === 'grammar' && typeof grammarActiveSubTab !== 'undefined' && grammarActiveSubTab === 'verbforms';
         const isDictMode = tabId === 'dict' && typeof isDictationModeActive !== 'undefined' && isDictationModeActive;
@@ -5424,9 +5263,7 @@
           { label: 'Sözlük & Defter', active: isPureDict, fn: 'openPureDictionary()' },
           { label: 'Deyimler Sözlüğü', active: tabId === 'idioms', fn: "selectMode('idioms')" },
           { label: 'Kelime Röntgeni', active: tabId === 'morphology', fn: "selectMode('morphology')" },
-          { label: 'Cümle Ameliyatı', active: tabId === 'autopsy', fn: "selectMode('autopsy')" },
-          { label: 'Akademik Ton', active: tabId === 'toneshifter', fn: "selectMode('toneshifter')" },
-          { label: 'Tez Savunması', active: tabId === 'defender', fn: "selectMode('defender')" }
+          { label: 'Cümle Ameliyatı', active: tabId === 'autopsy', fn: "selectMode('autopsy')" }
         ];
       }
 
@@ -5469,13 +5306,17 @@
       if (typeof isDictationModeActive !== 'undefined' && isDictationModeActive && typeof toggleDictationMode === 'function') {
         toggleDictationMode();
       }
-      selectMode('dict');
-      renderSectionSubNav('library', 'dict');
+      if (typeof toggleVxSiteMenu === 'function') toggleVxSiteMenu(false);
+      toggleFcSettingsPopover(false);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      switchTab('dict', true);
+      const grid = document.getElementById('dictGrid');
+      if (grid && grid.children.length === 0 && typeof renderDict === 'function') renderDict();
     }
     function openQuickDictSearch() {
       openPureDictionary();
       const inp = document.getElementById('searchInput');
-      if (inp) setTimeout(() => { inp.focus(); inp.select(); }, 60);
+      if (inp) setTimeout(() => { inp.focus({ preventScroll: true }); inp.select(); }, 60);
     }
 
     function openLevelPickerModal() {
@@ -5501,32 +5342,44 @@
     }
 
     const VX_THEME_STORAGE_KEY = 'voxlearn_ui_theme_v1';
-    function setVxTheme(theme) {
+    function setVxTheme(theme, save = true) {
       const isDark = theme === 'dark';
       document.documentElement.dataset.vxTheme = isDark ? 'dark' : 'light';
-      document.querySelectorAll('[data-vx-theme-label]').forEach(el => {
-        el.textContent = isDark ? 'Açık tema' : 'Koyu tema';
+      document.querySelectorAll('[data-vx-theme-label]').forEach(el => { el.textContent = isDark ? 'Açık' : 'Koyu'; });
+      document.querySelectorAll('.vx-theme-toggle').forEach(btn => {
+        const t = isDark ? 'Açık temaya geç' : 'Koyu temaya geç';
+        btn.setAttribute('aria-label', t); btn.title = t;
       });
-      try { localStorage.setItem(VX_THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isDark ? '#1c2224' : '#F7F6F2');
+      if (save) { try { localStorage.setItem(VX_THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {} }
     }
     function toggleVxTheme() {
-      const isDark = document.documentElement.dataset.vxTheme === 'dark';
-      setVxTheme(isDark ? 'light' : 'dark');
+      setVxTheme(document.documentElement.dataset.vxTheme === 'dark' ? 'light' : 'dark');
     }
     function loadVxTheme() {
       let theme = 'light';
-      try { theme = localStorage.getItem(VX_THEME_STORAGE_KEY) || theme; } catch (e) {}
-      setVxTheme(theme);
+      try { theme = localStorage.getItem(VX_THEME_STORAGE_KEY) || 'light'; } catch (e) {}
+      setVxTheme(theme, false);
     }
 
     function updateVxWebsiteNav(tabId) {
-      let key = 'today';
-      if (tabId === 'flashcards') key = 'words';
-      else if (tabId === 'reading') key = 'reading';
-      else if (tabId === 'grammar') key = 'grammar';
-      else if (['cloze', 'quiz', 'match', 'phrasal', 'exam'].includes(tabId)) key = 'practice';
+      const section = getActivePrimarySection(tabId);
+      let key = section;
+      if (section === 'learn') key = tabId === 'flashcards' ? 'words' : tabId; // reading | grammar
+      else if (section === 'practice' && tabId === 'grammar') key = 'practice';
       document.querySelectorAll('[data-vx-nav]').forEach(btn => {
-        btn.classList.toggle('is-active', btn.dataset.vxNav === key);
+        const on = btn.dataset.vxNav === key;
+        btn.classList.toggle('is-active', on);
+        if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+      });
+      updateVxReviewCount();
+    }
+    function updateVxReviewCount() {
+      const n = typeof learnSet !== 'undefined' ? learnSet.size : 0;
+      document.querySelectorAll('[data-vx-review-count]').forEach(el => {
+        el.textContent = n > 99 ? '99+' : String(n);
+        el.hidden = n === 0;
       });
     }
 
@@ -5594,6 +5447,8 @@
       if (!isDictationModeActive) {
         toggleDictationMode();
       }
+      const filterBar = document.getElementById('levelFilterBar');
+      if (filterBar) filterBar.classList.add('hidden');
       updateActiveModeButton('dict');
     }
 
@@ -5616,7 +5471,7 @@
       }
       currentActiveTabId = tabId;
 
-      ['today', 'progress', 'flashcards', 'cloze', 'quiz', 'match', 'dict', 'reading', 'exam', 'grammar', 'morphology', 'autopsy', 'toneshifter', 'defender', 'phrasal', 'idioms'].forEach(t => {
+      ['today', 'progress', 'flashcards', 'cloze', 'quiz', 'match', 'dict', 'reading', 'exam', 'grammar', 'morphology', 'autopsy', 'phrasal', 'idioms'].forEach(t => {
         const view = document.getElementById('view-' + t);
         if (view) view.classList.add('hidden');
       });
@@ -5657,8 +5512,6 @@
       if (tabId === 'grammar') renderGrammarView();
       if (tabId === 'morphology') initMorphologyLab();
       if (tabId === 'autopsy') initAutopsyLab();
-      if (tabId === 'toneshifter') initToneShifter();
-      if (tabId === 'defender') initThesisDefender();
       if (tabId === 'phrasal') initCollocArena();
       if (tabId === 'idioms') initIdiomsArena();
     }
@@ -6271,6 +6124,7 @@
           setTimeout(() => badge.classList.add('hidden'), 1400);
         }
         heatCombo += 1;
+        renderHeatStreak();
         triggerHaptic('success');
       }
     }
@@ -8330,7 +8184,7 @@
 
       // Açık bir pencere (modal) varken arka plandaki kartlara/sorulara tuş gitmesin; Esc pencereyi kapatsın
       const openModal = Array.from(document.querySelectorAll('[id$="Modal"]'))
-        .find(m => m.id !== 'defenderScorecardModal' && !m.classList.contains('hidden'));
+        .find(m => !m.classList.contains('hidden'));
       if (openModal) {
         if (e.key === 'Escape') {
           const closers = {
@@ -8355,11 +8209,7 @@
       // 0. GLOBAL HIZLI SÖZLÜK ARAMASI: '/' veya 'Cmd+K' / 'Ctrl+K'
       if (e.key === '/' || ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K'))) {
         e.preventDefault();
-        switchTab('dict');
-        const inp = document.getElementById('searchInput');
-        if (inp) {
-          setTimeout(() => { inp.focus(); inp.select(); }, 50);
-        }
+        openQuickDictSearch();
         return;
       }
 
@@ -8527,12 +8377,9 @@
         }
       }
 
-      // Global Odak Modu
+      // Odak modu kaldırıldı; eski kayıttan kalmışsa Esc ile çıkılabilsin
       if (e.key === 'Escape' && isFocusMode) {
         toggleFocusMode(false); return;
-      }
-      if (e.code === 'KeyF') {
-        toggleFocusMode();
       }
     });
 
@@ -15292,10 +15139,11 @@
         </section>
 
         <footer class="vx-explore-footer">
-          <button type="button" onclick="openQuickDictSearch()">Sözlüğü aç</button>
           <button type="button" onclick="selectMode('idioms')">Deyimlere göz at</button>
           <button type="button" onclick="selectMode('morphology')">Kelime köklerini incele</button>
+          <button type="button" onclick="toggleMistakeVaultModal()">Hata havuzu</button>
           <button type="button" onclick="selectMode('progress')">İlerlemeni gör</button>
+          <button type="button" onclick="openWelcomeGuideFromMenu()">Rehber</button>
         </footer>
       `;
       return;
@@ -24527,1159 +24375,6 @@
       const data = autopsyData[currentAutopsyIdx];
       if (data) speakText(data.sentenceRaw);
     }
-
-    // -------------------------------------------------------------------------
-    // 3. AKADEMİK TON ÇEVİRİCİ (TONE SHIFTER) DATA & HANDLERS
-    // -------------------------------------------------------------------------
-    const toneShifterPresets = [
-      {
-        id: 1,
-        tag: "Para & Başarısızlık",
-        street: "I think this idea is bad and it will fail because people don't have enough money.",
-        streetTr: "Bence bu fikir kötü ve batar çünkü insanların yeterince parası yok.",
-        essay: "It is arguable that this proposition is unfeasible given the socioeconomic and capital constraints of the target demographic.",
-        business: "Due to liquidity limitations in the consumer base, this initiative presents substantial commercial viability risks.",
-        diplomatic: "While commendable in ambition, the proposal encounters notable execution constraints under current macroeconomic conditions.",
-        diffs: [
-          { from: "I think", to: "It is arguable that", why: "Akademik dilde 1. tekil şahıs yerine nesnel yapılar tercih edilir." },
-          { from: "bad", to: "unfeasible / suboptimal", why: "'Bad' muğlak ve basit bir sıfattır; teknik fizibilite terimi kullanılır." },
-          { from: "will fail", to: "presents viability risks", why: "Kesin felaket dili yerine risk ve olasılık dili (hedging) uygundur." },
-          { from: "don't have enough money", to: "socioeconomic & capital constraints", why: "'Not enough money' yerine sermaye ve sosyoekonomik kısıtlar denir." }
-        ]
-      },
-      {
-        id: 2,
-        tag: "Akıllı Telefon & Çocuklar",
-        street: "A lot of people say smartphones are bad for kids because they don't talk to each other anymore.",
-        streetTr: "Çoğu insan akıllı telefonların çocuklar için kötü olduğunu söylüyor çünkü artık birbirleriyle konuşmuyorlar.",
-        essay: "Empirical studies frequently indicate that prolonged smartphone exposure may impair interpersonal communication and psychosocial development in adolescents.",
-        business: "Excessive mobile engagement among youth cohorts is correlated with a marked decline in verbal collaboration and peer interaction.",
-        diplomatic: "Pervasive digital device adoption among minors warrants measured oversight to preserve foundational social development.",
-        diffs: [
-          { from: "A lot of people say", to: "Empirical studies indicate", why: "Dedikodu kalıbı yerine bilimsel bulgular referans gösterilir." },
-          { from: "bad for kids", to: "impair psychosocial development in adolescents", why: "'Kids' yerine akademik 'adolescents/minors' kullanılır." },
-          { from: "don't talk to each other", to: "decline in interpersonal communication", why: "'Don't talk' yerine kişilerarası iletişim kavramı gelir." }
-        ]
-      },
-      {
-        id: 3,
-        tag: "İşçi Çıkarma & Otomasyon",
-        street: "Companies want to make more money, so they fire workers and use machines instead.",
-        streetTr: "Şirketler daha çok para kazanmak istiyor, bu yüzden işçileri kovup yerlerine makineleri kullanıyorlar.",
-        essay: "Corporations seeking to maximize operational margins increasingly implement technological automation, resulting in labor workforce rationalization.",
-        business: "To optimize overhead expenditure and capital efficiency, organizations are accelerating robotic automation and streamlining headcount.",
-        diplomatic: "The transition toward automated industrial infrastructure necessitates careful mitigation of labor market displacement.",
-        diffs: [
-          { from: "make more money", to: "maximize operational margins", why: "'Para kazanmak' yerine marj optimizasyonu ve sermaye verimliliği." },
-          { from: "fire workers", to: "workforce rationalization / streamline headcount", why: "'Kovmak' sokak dilidir; kurumsal terminoloji tercih edilir." },
-          { from: "use machines", to: "implement technological automation", why: "Makineler yerine teknolojik otomasyon ve robotik entegrasyon." }
-        ]
-      },
-      {
-        id: 4,
-        tag: "Trafik & Hükümet",
-        street: "The government should do something to stop traffic because it makes everyone angry and late.",
-        streetTr: "Hükümet trafiği durdurmak için bir şeyler yapmalı çünkü herkesi sinirlendiriyor ve geç bırakıyor.",
-        essay: "Municipal authorities must implement strategic transit interventions to alleviate urban congestion and mitigate lost labor productivity.",
-        business: "Persistent transportation bottlenecks impose significant friction on daily commuter logistics and human capital efficacy.",
-        diplomatic: "It is incumbent upon urban planning policymakers to allocate targeted infrastructure resources toward congestion reduction.",
-        diffs: [
-          { from: "The government should do something", to: "Municipal authorities must implement strategic interventions", why: "'Bir şey yapsın' yerine somut müdahale ve politika dili." },
-          { from: "stop traffic", to: "alleviate urban congestion", why: "'Trafiği durdurmak' yerine kentsel tıkanıklığı hafifletmek." },
-          { from: "makes everyone angry and late", to: "mitigate lost labor productivity and commuter friction", why: "Kişisel öfke yerine iş gücü kaybı ve verimlilik kaybı." }
-        ]
-      },
-      {
-        id: 5,
-        tag: "Abur Cubur & Sağlık",
-        street: "Scientists did an experiment and found out that junk food makes people sick and tired.",
-        streetTr: "Bilim insanları deney yaptı ve abur cuburun insanları hasta ve yorgun ettiğini buldu.",
-        essay: "Clinical investigations substantiate that sustained consumption of ultra-processed foodstuffs induces chronic lethargy and metabolic dysfunction.",
-        business: "Healthcare actuarial data demonstrates that poor dietary nutrition imposes escalating liabilities through workplace absenteeism and morbidity.",
-        diplomatic: "Nutritional research presents persuasive evidence supporting enhanced regulatory standards on ultra-processed dietary commodities.",
-        diffs: [
-          { from: "did an experiment", to: "Clinical investigations substantiate", why: "'Deney yaptılar' yerine klinik araştırmaların kanıtlaması." },
-          { from: "junk food", to: "ultra-processed foodstuffs", why: "'Abur cubur' halk dilidir; akademik karşılığı aşırı işlenmiş gıdalardır." },
-          { from: "sick and tired", to: "chronic lethargy and metabolic dysfunction", why: "'Hasta ve yorgun' yerine kronik bitkinlik ve metabolik bozukluk." }
-        ]
-      },
-      {
-        id: 6,
-        tag: "Sistemi Düzeltmek",
-        street: "We need to fix this system quickly before things get way worse.",
-        streetTr: "İşler çok daha kötüye gitmeden önce bu sistemi çabucak düzeltmemiz lazım.",
-        essay: "Immediate institutional restructuring is imperative to forestall catastrophic systemic degradation.",
-        business: "Rapid corrective realignment must be executed promptly to prevent acute operational failure.",
-        diplomatic: "Proactive governance adjustments are urgently recommended to preempt further procedural deterioration.",
-        diffs: [
-          { from: "fix this system", to: "institutional restructuring / corrective realignment", why: "'Fix' (tamir etmek) yerine kurumsal yeniden yapılanma." },
-          { from: "quickly", to: "imperative / executed promptly", why: "'Quickly' yerine ivedilik bildiren akademik terimler." },
-          { from: "before things get way worse", to: "to forestall catastrophic systemic degradation", why: "'İşler batmadan' yerine sistemik bozulmayı önlemek." }
-        ]
-      },
-      {
-        id: 7,
-        tag: "Online Eğitim",
-        street: "Online learning is better than traditional schools because it is cheap and easy.",
-        streetTr: "Online öğrenme geleneksel okullardan daha iyi çünkü ucuz ve kolay.",
-        essay: "Digital pedagogical modalities exhibit clear superiority over conventional paradigms by optimizing cost-efficiency and asynchronous accessibility.",
-        business: "E-learning platforms deliver superior return on investment by eliminating geographical overhead and streamlining curriculum scalability.",
-        diplomatic: "Distance educational models present viable democratization pathways through flexible access and lowered economic barriers.",
-        diffs: [
-          { from: "better than", to: "exhibit clear superiority over conventional paradigms", why: "'Better' yerine akademik üstünlük kalıbı." },
-          { from: "cheap", to: "cost-efficient / lowered economic barriers", why: "'Cheap' (ucuz) kalite düşüklüğü çağrıştırır; maliyet verimliliği denir." },
-          { from: "easy", to: "asynchronous accessibility / flexible access", why: "'Easy' yerine asenkron erişilebilirlik terimi." }
-        ]
-      },
-      {
-        id: 8,
-        tag: "İklim Felaketi",
-        street: "If we don't care about the climate, the planet will be ruined very soon.",
-        streetTr: "Eğer iklimi umursamazsak, gezegen çok yakında mahvolacak.",
-        essay: "Failure to enact comprehensive climate mitigation strategies will inevitably catalyze irreversible ecological collapse within coming decades.",
-        business: "Unmitigated environmental risks pose severe supply-side disruptions and systemic stranded asset depreciation globally.",
-        diplomatic: "Collective inertia regarding atmospheric emissions threatens ecological stability and vulnerable sovereign territories.",
-        diffs: [
-          { from: "don't care about", to: "failure to enact comprehensive mitigation strategies", why: "'Umursamamak' duygusal bir ifadedir; politika eksikliği denmelidir." },
-          { from: "ruined", to: "irreversible ecological collapse", why: "'Mahvolmak' yerine geri döndürülemez ekolojik çöküş." },
-          { from: "very soon", to: "within coming decades / proximate timeframe", why: "'Very soon' yerine akademik zaman aralığı tanımı." }
-        ]
-      },
-      {
-        id: 9,
-        tag: "Yönetici & Performans",
-        street: "His boss told him that his work was not good enough and that he needed to try harder.",
-        streetTr: "Patronu ona işinin yeterince iyi olmadığını ve daha çok çabalaması gerektiğini söyledi.",
-        essay: "The supervising evaluator formally communicated that the deliverables failed to meet benchmark standards, recommending rigorous performance enhancement.",
-        business: "Executive leadership issued performance appraisal feedback highlighting sub-target metrics and identifying required competencies.",
-        diplomatic: "Constructive evaluative feedback indicated room for substantial alignment with established institutional quality standards.",
-        diffs: [
-          { from: "boss told him", to: "supervising evaluator formally communicated", why: "'Patron söyledi' yerine denetleyici değerlendiricinin tebliği." },
-          { from: "not good enough", to: "failed to meet benchmark standards", why: "'Yeterince iyi değil' yerine standart eşikleri yakalayamama." },
-          { from: "try harder", to: "rigorous performance enhancement", why: "'Daha çok çabala' yerine performans geliştirme süreci." }
-        ]
-      },
-      {
-        id: 10,
-        tag: "Uyku & Hafıza",
-        street: "The doctor said that sleeping more helps you remember things better and live longer.",
-        streetTr: "Doktor daha çok uyumanın şeyleri daha iyi hatırlamana ve daha uzun yaşamana yardımcı olduğunu söyledi.",
-        essay: "Medical literature establishes that adequate sleep duration facilitates neurological memory consolidation and promotes human longevity.",
-        business: "Human performance research demonstrates that sustained sleep hygiene correlates with cognitive retention and professional endurance.",
-        diplomatic: "Public health guidelines emphasize sleep sufficiency as a foundational determinant of cognitive resilience and life expectancy.",
-        diffs: [
-          { from: "The doctor said", to: "Medical literature establishes", why: "Kişisel hekim tavsiyesi yerine tıbbi literatürün ortaya koyması." },
-          { from: "remember things better", to: "neurological memory consolidation", why: "'Şeyleri hatırlamak' yerine nörolojik hafıza pekişmesi." },
-          { from: "live longer", to: "promotes human longevity / life expectancy", why: "'Daha uzun yaşamak' yerine insan ömrü uzunluğu ve yaşam beklentisi." }
-        ]
-      }
-    ];
-
-    let currentTonePresetIdx = 0;
-
-    function initToneShifter() {
-      const chipsContainer = document.getElementById('tonePresetChips');
-      if (chipsContainer) {
-        chipsContainer.innerHTML = toneShifterPresets.map((p, idx) => `
-          <button type="button" onclick="selectTonePreset(${idx})" id="tonePresetBtn-${idx}" class="px-3 py-1.5 rounded-xl text-xs transition ${idx === currentTonePresetIdx ? 'bg-[#165B68] border border-amber-400 text-white shadow-sm' : 'bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] border border-[#DFDBD2]'}">
-            ${p.tag}
-          </button>
-        `).join('');
-      }
-      applyTonePreset(currentTonePresetIdx);
-    }
-
-    function selectTonePreset(idx) {
-      playAudioTone('click');
-      triggerHaptic('tap');
-      currentTonePresetIdx = idx;
-      applyTonePreset(idx);
-    }
-
-    function applyTonePreset(idx) {
-      const p = toneShifterPresets[idx];
-      if (!p) return;
-
-      // Update preset buttons
-      toneShifterPresets.forEach((_, i) => {
-        const b = document.getElementById('tonePresetBtn-' + i);
-        if (b) {
-          if (i === idx) {
-            b.className = 'px-3 py-1.5 rounded-xl text-xs transition bg-[#165B68] border border-amber-400 text-white shadow-sm';
-          } else {
-            b.className = 'px-3 py-1.5 rounded-xl text-xs transition bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] border border-[#DFDBD2]';
-          }
-        }
-      });
-
-      const inputArea = document.getElementById('toneInputText');
-      const inputTr = document.getElementById('toneInputTrLabel');
-      if (inputArea) inputArea.value = p.street;
-      if (inputTr) inputTr.textContent = `TR: "${p.streetTr}"`;
-
-      renderToneResults(p);
-    }
-
-    const ACADEMIC_DICTIONARY = [
-      { regex: /\bi think\b/gi, essay: "it is arguable that", biz: "from a strategic perspective,", dip: "it is respectfully observed that", why: "Akademik dilde 1. tekil şahıs yerine nesnel yapılar tercih edilir." },
-      { regex: /\bin my opinion\b/gi, essay: "from an empirical standpoint,", biz: "according to market indicators,", dip: "in a balanced assessment,", why: "Kişisel kanaat yerine tarafsız kanıt odaklı ifade." },
-      { regex: /\ba lot of\b|\blots of\b/gi, essay: "a substantial volume of", biz: "a significant scale of", dip: "a considerable cohort of", why: "Muğlak sokak miktarı yerine ölçülebilir akademik hacim." },
-      { regex: /\bbad\b/gi, essay: "detrimental", biz: "suboptimal", dip: "unfavorable", why: "'Bad' muğlak ve basit bir sıfattır; teknik etki terimi kullanılır." },
-      { regex: /\bgood\b/gi, essay: "advantageous", biz: "optimal", dip: "favorable", why: "'Good' yerine ölçülebilir fayda ve optimallik terimi." },
-      { regex: /\bbig\b/gi, essay: "substantial", biz: "significant", dip: "considerable", why: "'Big' yerine büyüklük/önem bildiren akademik sıfat." },
-      { regex: /\bsmall\b/gi, essay: "marginal", biz: "negligible", dip: "nominal", why: "'Small' yerine marjinal veya ihmal edilebilir terimi." },
-      { regex: /\bfail\b/gi, essay: "prove unviable", biz: "experience operational distress", dip: "encounter systemic disruption", why: "Felaket dili yerine risk ve fizibilite odaklı akademik terim." },
-      { regex: /\bmoney\b/gi, essay: "capital resources", biz: "financial liquidity", dip: "fiscal allocations", why: "'Para' yerine sermaye, likidite veya mali kaynaklar." },
-      { regex: /\bdon't have enough\b|\bdo not have enough\b/gi, essay: "exhibit a deficit of", biz: "face acute liquidity constraints in", dip: "lack sufficient allocations of", why: "Yetersizlik yerine finansal açık veya kısıt terimi kullanılır." },
-      { regex: /\bno money\b/gi, essay: "insufficient capital reserves", biz: "inadequate financial liquidity", dip: "fiscal insolvency", why: "Sermaye yetersizliği." },
-      { regex: /\bproblem\b/gi, essay: "systemic challenge", biz: "operational impediment", dip: "policy dilemma", why: "'Problem' yerine sistemik zorluk veya kurumsal ikilem." },
-      { regex: /\bproblems\b/gi, essay: "systemic challenges", biz: "operational bottlenecks", dip: "institutional dilemmas", why: "Kurumsal zorluklar veya operasyonel darboğazlar." },
-      { regex: /\bhard\b/gi, essay: "formidable", biz: "labor-intensive", dip: "complex", why: "'Zor' yerine çaba gerektiren veya çetin akademik sıfatı." },
-      { regex: /\beasy\b/gi, essay: "straightforward", biz: "operationally seamless", dip: "accessible", why: "Kolay yerine doğrudan veya operasyonel olarak pürüzsüz." },
-      { regex: /\bfix\b/gi, essay: "rectify", biz: "remediate", dip: "resolve", why: "'Tamir etmek' yerine iyileştirmek veya gidermek." },
-      { regex: /\bhelp\b/gi, essay: "facilitate", biz: "expedite", dip: "assist", why: "'Yardım etmek' yerine akademik 'facilitate' (kolaylaştırmak)." },
-      { regex: /\bchange\b/gi, essay: "transform", biz: "reconfigure", dip: "modify", why: "'Değiştirmek' yerine dönüştürmek veya yeniden yapılandırmak." },
-      { regex: /\buse\b/gi, essay: "utilize", biz: "leverage", dip: "employ", why: "'Use' yerine akademik 'utilize' veya stratejik 'leverage'." },
-      { regex: /\bfind out\b/gi, essay: "ascertain", biz: "determine", dip: "discern", why: "Ortaya çıkarmak, tespit etmek." },
-      { regex: /\bmake\b/gi, essay: "generate", biz: "produce", dip: "render", why: "'Make' yerine üretmek veya hâline getirmek." },
-      { regex: /\bget\b/gi, essay: "acquire", biz: "procure", dip: "derive", why: "'Get' yerine edinmek, tedarik etmek." },
-      { regex: /\bshow\b/gi, essay: "demonstrate", biz: "illustrate", dip: "indicate", why: "'Show' yerine kanıtlamak veya somutlaştırmak." },
-      { regex: /\bstart\b/gi, essay: "initiate", biz: "commence", dip: "embark upon", why: "'Başlamak' yerine resmi olarak başlatmak/yürürlüğe koymak." },
-      { regex: /\bstop\b/gi, essay: "terminate", biz: "discontinue", dip: "cease", why: "'Durdurmak' yerine sonlandırmak veya askıya almak." },
-      { regex: /\bpeople\b/gi, essay: "individuals", biz: "stakeholders", dip: "citizens", why: "'People' yerine bireyler, paydaşlar veya yurttaşlar." },
-      { regex: /\bkids\b|\bchildren\b/gi, essay: "adolescents", biz: "pediatric cohorts", dip: "juveniles", why: "'Kids' argodur; akademik 'adolescents / minors' kullanılır." },
-      { regex: /\bfire\b/gi, essay: "terminate employment of", biz: "streamline headcount of", dip: "downsize", why: "'Kovmak' yerine istihdamı sonlandırmak veya kadroyu optimize etmek." },
-      { regex: /\bcheap\b/gi, essay: "cost-effective", biz: "economical", dip: "low-cost", why: "'Cheap' ucuz/kalitesiz çağrışımı yapar; maliyet-etkin denir." },
-      { regex: /\bexpensive\b/gi, essay: "capital-intensive", biz: "cost-prohibitive", dip: "financially demanding", why: "'Pahalı' yerine sermaye-yoğun veya maliyet kısıtlayıcı denir." },
-      { regex: /\brich\b/gi, essay: "affluent", biz: "well-capitalized", dip: "prosperous", why: "Varlıklı, iyi sermayelendirilmiş." },
-      { regex: /\bpoor\b/gi, essay: "socioeconomically disadvantaged", biz: "under-resourced", dip: "impoverished", why: "Sosyoekonomik açıdan dezavantajlı." },
-      { regex: /\bjob\b/gi, essay: "occupation", biz: "employment role", dip: "professional capacity", why: "Meslek veya istihdam." },
-      { regex: /\bboss\b/gi, essay: "executive leadership", biz: "senior management", dip: "supervisory authority", why: "Üst düzey kurumsal yönetim." },
-      { regex: /\bworkers\b/gi, essay: "workforce personnel", biz: "human capital", dip: "labor force", why: "İş gücü personeli veya beşeri sermaye." },
-      { regex: /\bcars\b/gi, essay: "motorized vehicles", biz: "automotive assets", dip: "vehicular transit", why: "Motorlu taşıtlar." },
-      { regex: /\btraffic\b/gi, essay: "urban gridlock", biz: "vehicular congestion", dip: "transit congestion", why: "Kentsel tıkanıklık." },
-      { regex: /\bwant\b/gi, essay: "aspire to", biz: "seek to", dip: "aim to", why: "İstemek yerine hedeflemek veya amaçlamak." },
-      { regex: /\bneed\b/gi, essay: "necessitate", biz: "require", dip: "mandate", why: "Gerektirmek veya zorunlu kılmak." },
-      { regex: /\bfast\b|\bquickly\b/gi, essay: "expeditiously", biz: "promptly", dip: "in an accelerated manner", why: "Hızlıca yerine ivedilikle." }
-    ];
-
-    function shiftToneAction() {
-      playAudioTone('click');
-      triggerHaptic('tap');
-      const inputArea = document.getElementById('toneInputText');
-      const rawText = inputArea ? inputArea.value.trim() : '';
-
-      if (!rawText) {
-        showFloatingToast('Lütfen dönüştürmek istediğiniz bir İngilizce cümle yazın veya hazır senaryo seçin.');
-        if (inputArea) inputArea.focus();
-        return;
-      }
-
-      // 1. Hazır senaryolardan biriyle birebir veya çok yakın eşleşme var mı?
-      const normInput = rawText.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-      const exactPreset = toneShifterPresets.find(p => {
-        const normPreset = p.street.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-        return normPreset === normInput;
-      });
-
-      if (exactPreset) {
-        const inputTr = document.getElementById('toneInputTrLabel');
-        if (inputTr) inputTr.textContent = `TR: "${exactPreset.streetTr}"`;
-        renderToneResults(exactPreset);
-        return;
-      }
-
-      // 2. Dinamik Dönüştürücü Motor (Kullanıcının yazdığı HERHANGİ bir cümle için!)
-      const dynamicResult = performDynamicToneTransform(rawText);
-      const inputTr = document.getElementById('toneInputTrLabel');
-      if (inputTr) inputTr.textContent = "Kullanıcı Cümlesi (Dinamik Dönüştürüldü)";
-      renderToneResults(dynamicResult);
-    }
-
-    function performDynamicToneTransform(userSentence) {
-      let essay = userSentence;
-      let business = userSentence;
-      let diplomatic = userSentence;
-      const detectedDiffs = [];
-
-      ACADEMIC_DICTIONARY.forEach(item => {
-        if (item.regex.test(userSentence)) {
-          // Eşleşen kelimeyi bul
-          const matches = userSentence.match(item.regex);
-          const originalWord = matches ? matches[0] : '';
-          
-          essay = essay.replace(item.regex, item.essay);
-          business = business.replace(item.regex, item.biz);
-          diplomatic = diplomatic.replace(item.regex, item.dip);
-
-          if (originalWord && !detectedDiffs.some(d => d.from.toLowerCase() === originalWord.toLowerCase())) {
-            detectedDiffs.push({
-              from: originalWord,
-              to: `${item.essay} / ${item.biz}`,
-              why: item.why
-            });
-          }
-        }
-      });
-
-      // İlk harfleri büyük yap
-      const capitalize = str => str.trim().length > 0 ? str.trim().charAt(0).toUpperCase() + str.trim().slice(1) : str;
-
-      essay = capitalize(essay);
-      business = capitalize(business);
-      diplomatic = capitalize(diplomatic);
-
-      // Cümle sonu noktası yoksa ekle
-      if (!/[.!?]$/.test(essay)) essay += '.';
-      if (!/[.!?]$/.test(business)) business += '.';
-      if (!/[.!?]$/.test(diplomatic)) diplomatic += '.';
-
-      // Eğer cümlede listelenen sokak kelimelerinden bulunamadıysa akademik çatıya al
-      if (detectedDiffs.length === 0) {
-        essay = `It is evident that ${userSentence.charAt(0).toLowerCase() + userSentence.slice(1)}`;
-        business = `From an operational perspective, ${userSentence.charAt(0).toLowerCase() + userSentence.slice(1)}`;
-        diplomatic = `It is mutually acknowledged that ${userSentence.charAt(0).toLowerCase() + userSentence.slice(1)}`;
-        detectedDiffs.push({
-          from: "Cümle Yapısı",
-          to: "Akademik Çatı & Nesnel Perspektif",
-          why: "Cümleniz doğrudan akademik ve kurumsal analiz kalıbına entegre edildi."
-        });
-      }
-
-      return {
-        essay: essay,
-        business: business,
-        diplomatic: diplomatic,
-        diffs: detectedDiffs
-      };
-    }
-
-    function renderToneResults(data) {
-      const essayEl = document.getElementById('toneCardEssay');
-      const bizEl = document.getElementById('toneCardBusiness');
-      const dipEl = document.getElementById('toneCardDiplomatic');
-
-      if (essayEl) essayEl.textContent = `"${data.essay}"`;
-      if (bizEl) bizEl.textContent = `"${data.business}"`;
-      if (dipEl) dipEl.textContent = `"${data.diplomatic}"`;
-
-      // Render diffs
-      const diffContainer = document.getElementById('toneDiffContainer');
-      if (diffContainer) {
-        diffContainer.innerHTML = data.diffs.map(d => `
-          <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-1.5 shadow-sm">
-            <div class="flex items-center justify-between text-xs">
-              <span class="px-2 py-0.5 rounded bg-[#E5F0F2] border border-[#BBD6DC] text-[#9E3F2E] line-through font-mono font-medium">${d.from}</span>
-              <span class="text-[#687885] font-bold">➔</span>
-              <span class="px-2 py-0.5 rounded bg-[#EAF5F0] border border-[#B5DEC9] text-[#1B6B4A] font-mono font-bold">${d.to}</span>
-            </div>
-            <p class="text-[11px] text-[#465866] leading-snug">${d.why}</p>
-          </div>
-        `).join('');
-      }
-    }
-
-    function speakToneResult(type) {
-      const p = toneShifterPresets[currentTonePresetIdx];
-      if (!p) return;
-      playAudioTone('click');
-      if (type === 'essay') speakText(p.essay);
-      if (type === 'business') speakText(p.business);
-      if (type === 'diplomatic') speakText(p.diplomatic);
-    }
-
-    function copyToneResult(type) {
-      const p = toneShifterPresets[currentTonePresetIdx];
-      if (!p) return;
-      playAudioTone('click');
-      triggerHaptic('tap');
-      let text = p.essay;
-      if (type === 'business') text = p.business;
-      if (type === 'diplomatic') text = p.diplomatic;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text);
-        showActionNotification('Cümle panoya kopyalandı! 📋');
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // 4. TEZ SAVUNMASI (THESIS DEFENDER) DATA & HANDLERS
-    // -------------------------------------------------------------------------
-    const defenderTopics = [
-      {
-        id: 1,
-        topicTitle: "Yapay Zeka ve Üniversite Eğitimi",
-        topicEn: "Should AI systems replace human university faculty?",
-        opponentName: "Dr. Marcus Vance (Akademik Savunma Sözcüsü)",
-        opponentAvatar: "🤖",
-        rounds: [
-          {
-            roundNumber: 1,
-            phaseName: "Giriş İddiası",
-            opponentClaim: "AI cannot replace professors because it inherently lacks emotional empathy, ethical mentorship, and authentic human connection.",
-            opponentClaimTr: "Yapay zeka özü gereği duygusal empatiden, etik rehberlikten ve gerçek insani bağdan yoksun olduğu için akademisyenlerin yerini alamaz.",
-            cards: [
-              {
-                id: "m1_r1_c1",
-                keyword: "mitigate",
-                title: "Pedagojik Destek ve Anlık Geri Bildirim",
-                thesisEn: "24/7 asynchronous accessibility and immediate formative feedback mitigate the empathy deficit by delivering tailored pedagogical support.",
-                thesisTr: "Kesintisiz 7/24 erişim ve anlık biçimlendirici geri bildirim, kişiye özel pedagojik destek sunarak empati açığını telafi eder.",
-                isCorrect: true,
-                academicPowerWord: "mitigate (telafi etmek / hafifletmek)",
-                explanation: "Kusursuz Karşı Tez! Yapay zekanın sonsuz sabırla sunduğu anlık pedagojik desteğin, geleneksel empati kısıtlamalarını nasıl dengelediğini kanıtladınız."
-              },
-              {
-                id: "m1_r1_c2",
-                keyword: "tu quoque",
-                title: "Öğretim Üyesi Davranış İtirazı",
-                thesisEn: "Human professors frequently cancel office hours and show zero empathy to undergraduate students anyway.",
-                thesisTr: "İnsan profesörler de çoğu zaman görüşme saatlerini iptal ediyor ve öğrencilere hiç empati göstermiyor.",
-                isCorrect: false,
-                fallacyType: "Kişisel Kusur Yansıtma (Tu Quoque)",
-                explanation: "Hatalı Akıl Yürütme! Rakibin sistemik tezine karşı profesörlerin bireysel eksikliklerini öne sürmek tezinizi zayıflatır ve iddiayı çürütmez."
-              },
-              {
-                id: "m1_r1_c3",
-                keyword: "red herring",
-                title: "Altyapı ve Sunucu Maliyeti Analizi",
-                thesisEn: "Cloud GPU server clusters consume excessive electrical energy and strain public university budgets.",
-                thesisTr: "Bulut sunucuları aşırı elektrik tüketir ve devlet üniversitelerinin bütçelerini çok zorlar.",
-                isCorrect: false,
-                fallacyType: "Hedef Saptırma (Red Herring)",
-                explanation: "Konu Dışı Safsata! Elektrik ve sunucu masrafı tartışması, yapay zekanın empati ve mentorluk kapasitesi argümanına doğrudan bir yanıt oluşturmaz."
-              },
-              {
-                id: "m1_r1_c4",
-                keyword: "strawman",
-                title: "Geleneksel Metodoloji Karşıtlığı",
-                thesisEn: "Opponents of AI want all students to study exclusively with medieval chalkboards and paper notebooks.",
-                thesisTr: "Yapay zeka karşıtları tüm öğrencilerin yalnızca ortaçağ kara tahtaları ve kağıt defterlerle okumasını istiyor.",
-                isCorrect: false,
-                fallacyType: "Saman Adam (Strawman Fallacy)",
-                explanation: "Saman Adam Yanılgısı! Rakibin makul argümanını aşırı ve absürt bir karikatüre dönüştürerek tartışmayı akademik ciddiyetten uzaklaştırdınız."
-              }
-            ]
-          },
-          {
-            roundNumber: 2,
-            phaseName: "Karşı Kanıt & Metodoloji",
-            opponentClaim: "Generative AI produces frequent hallucinations and factually unreliable citations, making it unfit for scholarly research.",
-            opponentClaimTr: "Üretken yapay zeka sıklıkla uydurma bilgiler ve hatalı kaynaklar üretir; bu da onu bilimsel araştırma için elverişsiz kılar.",
-            cards: [
-              {
-                id: "m1_r2_c1",
-                keyword: "substantiate",
-                title: "Doğrulanmış Kaynak ve Literatür Taraması",
-                thesisEn: "Retrieval-augmented generation and verifiable citation pipelines substantiate that AI matches human fact-checking accuracy.",
-                thesisTr: "Erişimle güçlendirilmiş üretim modelleri ve doğrulanabilir atıf boru hatları, yapay zekanın insan doğruluk oranını yakaladığını kanıtlar.",
-                isCorrect: true,
-                academicPowerWord: "substantiate (somut kanıtlarla doğrulamak)",
-                explanation: "Harika Bilimsel Çürütme! Modern RAG ve doğrulanabilir bilgi altyapısı argümanıyla halüsinasyon riskinin teknik olarak nasıl aşıldığını ispatladınız."
-              },
-              {
-                id: "m1_r2_c2",
-                keyword: "hasty generalization",
-                title: "İlk Nesil Model Deneyimleri",
-                thesisEn: "Because one early chatbot failed a bar exam in 2022, no neural network can ever conduct legal research.",
-                thesisTr: "2022'de bir sohbet botu baro sınavında başarısız olduğu için hiçbir yapay zeka hukuk araştırması yapamaz.",
-                isCorrect: false,
-                fallacyType: "Aceleci Genelleme (Hasty Generalization)",
-                explanation: "Aceleci Genelleme! Eski bir prototipin hatasından tüm yapay zeka mimarilerini yetersiz ilan etmek geçersiz bir safsatadır."
-              },
-              {
-                id: "m1_r2_c3",
-                keyword: "anecdotal fallacy",
-                title: "Bireysel Kullanıcı Deneyimi",
-                thesisEn: "My personal experience with AI research assistants has always been completely flawless without single typo.",
-                thesisTr: "Yapay zeka asistanlarıyla şahsi deneyimim şimdiye dek tek bir yazım hatası olmaksızın kusursuz geçti.",
-                isCorrect: false,
-                fallacyType: "Anekdot Safsatası (Anecdotal Fallacy)",
-                explanation: "Anekdot Yanılgısı! Bilimsel metodoloji tartışmasında tek bir kişinin öznel ve rastlantısal tecrübesi kanıt olarak kabul edilemez."
-              },
-              {
-                id: "m1_r2_c4",
-                keyword: "appeal to authority",
-                title: "Sektör Temsilcisi Beyanatı",
-                thesisEn: "A famous tech CEO tweeted that AI is never wrong, so we do not need to audit any algorithms.",
-                thesisTr: "Ünlü bir teknoloji CEO'su yapay zekanın asla yanılmadığını tweetledi, bu yüzden denetime gerek yok.",
-                isCorrect: false,
-                fallacyType: "Yersiz Otoriteye Başvuru",
-                explanation: "Otorite Yanılgısı! Bir iş insanının tweeti veya reklam beyanı, hakemli akademik araştırmalarda meşru bir tez dayanağı olamaz."
-              }
-            ]
-          },
-          {
-            roundNumber: 3,
-            phaseName: "Kapanış & Nihai Çürütme",
-            opponentClaim: "Total dependence on automated tutoring will inevitably lead to cognitive atrophy and intellectual passivity in university graduates.",
-            opponentClaimTr: "Otomatik eğitmenlere mutlak bağımlılık, üniversite mezunlarında bilişsel körelmeye ve entelektüel pasifliğe yol açacaktır.",
-            cards: [
-              {
-                id: "m1_r3_c1",
-                keyword: "augment",
-                title: "Bilişsel Güçlendirme ve Analitik Derinlik",
-                thesisEn: "Far from inducing intellectual passivity, structured AI Socratic dialogue augments critical inquiry and higher-order problem solving.",
-                thesisTr: "Entelektüel pasiflik yaratmak şöyle dursun, yapılandırılmış Sokrates tarzı yapay zeka diyaloğu eleştirel sorgulamayı ve üst düzey problem çözmeyi güçlendirir.",
-                isCorrect: true,
-                academicPowerWord: "augment (bilişsel olarak güçlendirmek / artırmak)",
-                explanation: "Muazzam Zafer! Yapay zekayı bir ezber aracı değil, Sokratesvari bir düşünce ortağı olarak konumlandırarak rakibin tüm tezini yerle bir ettiniz!"
-              },
-              {
-                id: "m1_r3_c2",
-                keyword: "slippery slope",
-                title: "Bilişsel Körelme Hipotezi",
-                thesisEn: "If students use spellcheck or calculators, human intelligence will be completely eradicated by next century.",
-                thesisTr: "Öğrenciler yazım denetimi veya hesap makinesi kullanırsa insan zekası gelecek yüzyıla kadar tamamen yok olacaktır.",
-                isCorrect: false,
-                fallacyType: "Kaygan Zemin (Slippery Slope)",
-                explanation: "Kaygan Zemin Safsatası! Bir teknoloji kullanımından hareketle kanıtsız bir distopik felaket senaryosu kurgulamak mantıksal bir yanılgıdır."
-              },
-              {
-                id: "m1_r3_c3",
-                keyword: "circular reasoning",
-                title: "Zihinsel Egzersiz Savı",
-                thesisEn: "AI cannot cause cognitive atrophy because modern intelligent students are inherently cognitive and active.",
-                thesisTr: "Yapay zeka bilişsel körelmeye yol açamaz çünkü zeki öğrenciler zaten doğaları gereği bilişsel ve aktiftir.",
-                isCorrect: false,
-                fallacyType: "Kısır Döngü (Circular Reasoning)",
-                explanation: "Kısır Döngü! İddia edilen sonucu öncül olarak varsayarak argüman üretmek mantıksal açıdan hiçbir şey kanıtlamaz."
-              },
-              {
-                id: "m1_r3_c4",
-                keyword: "false dilemma",
-                title: "Dijital Araç Sınırlaması",
-                thesisEn: "We must either ban all digital devices entirely or accept the complete collapse of human civilization.",
-                thesisTr: "Ya tüm dijital cihazları tamamen yasaklamalıyız ya da insan medeniyetinin çöküşünü kabul etmeliyiz.",
-                isCorrect: false,
-                fallacyType: "Yanlış İkilem (False Dilemma)",
-                explanation: "Yanlış İkilem! Gerçekte var olan yapıcı sentez ve denetimli entegrasyon çözümlerini görmezden gelip meseleyi siyah-beyaza indirgediniz."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 2,
-        topicTitle: "İklim Krizi ve Nükleer Enerji",
-        topicEn: "Is nuclear power indispensable for achieving global net-zero emissions?",
-        opponentName: "Dr. Elena Rostova (Ekolojik Savunma Enstitüsü)",
-        opponentAvatar: "☢️",
-        rounds: [
-          {
-            roundNumber: 1,
-            phaseName: "Giriş İddiası",
-            opponentClaim: "Nuclear energy creates unacceptable millenary radioactive waste hazards that impose intolerable ethical burdens on future generations.",
-            opponentClaimTr: "Nükleer enerji, gelecek nesillere kabul edilemez etik yükler bindiren bin yıllık radyoaktif atık tehlikeleri yaratır.",
-            cards: [
-              {
-                id: "m2_r1_c1",
-                keyword: "geological repository",
-                title: "Derin Jeolojik İzolasyon Teknolojisi",
-                thesisEn: "Deep-geological disposal in stable subterranean vitrification safely isolates nuclear fuel with zero biosphere contamination.",
-                thesisTr: "Kararlı yer altı camlaştırma havzalarındaki derin jeolojik depolama, nükleer yakıtı biyosfere sıfır sızıntıyla güvenle izole eder.",
-                isCorrect: true,
-                academicPowerWord: "geological repository (jeolojik depolama)",
-                explanation: "Kusursuz Mühendislik Tezi! Modern camlaştırma ve İskandinav derin jeolojik yataklarıyla atık riskinin jeolojik ölçekte nasıl bertaraf edildiğini kanıtladınız."
-              },
-              {
-                id: "m2_r1_c2",
-                keyword: "appeal to emotion",
-                title: "Toplumsal Risk Algısı",
-                thesisEn: "Radiation sounds terrifying in horror films, so all reactors must be immediately demolished regardless of power needs.",
-                thesisTr: "Radyasyon korku filmlerinde dehşet verici duyuluyor, bu yüzden enerji ihtiyacına bakılmaksızın tüm reaktörler yıkılmalıdır.",
-                isCorrect: false,
-                fallacyType: "Duygulara Başvuru (Appeal to Emotion)",
-                explanation: "Duygusal Manipülasyon! Bilimsel enerji planlamasında korku filmi klişeleri veya panik dili meşru bir mühendislik argümanı olamaz."
-              },
-              {
-                id: "m2_r1_c3",
-                keyword: "red herring",
-                title: "Emtia Piyasası Fiyat Dalgalanması",
-                thesisEn: "International uranium commodity future contracts experienced high financial volatility last quarter.",
-                thesisTr: "Uluslararası uranyum vadeli kontratları geçen çeyrekte yüksek finansal dalgalanma yaşadı.",
-                isCorrect: false,
-                fallacyType: "Hedef Saptırma (Red Herring)",
-                explanation: "Konu Dışı! Emtia borsasındaki kısa vadeli fiyat dalgalanması, nükleer atığın uzun vadeli fiziksel izolasyonu tartışmasını yanıtlamaz."
-              },
-              {
-                id: "m2_r1_c4",
-                keyword: "ad hominem",
-                title: "Araştırmacı Tarafsızlığı Tezi",
-                thesisEn: "Environmental researchers are corrupt lobby agents funded by solar panel manufacturers.",
-                thesisTr: "Çevre araştırmacıları güneş paneli üreticileri tarafından fonlanan yozlaşmış lobi ajanlarıdır.",
-                isCorrect: false,
-                fallacyType: "Kişiye Saldırı (Ad Hominem)",
-                explanation: "Ad Hominem! Karşı tarafın bilim insanlarını karalamak yerine ileri sürdükleri atık argümanını bilimsel verilerle çürütmeniz gerekirdi."
-              }
-            ]
-          },
-          {
-            roundNumber: 2,
-            phaseName: "Karşı Kanıt & Şebeke Stabilitesi",
-            opponentClaim: "Wind, solar, and battery storage alone can power the entire grid without relying on hazardous fission.",
-            opponentClaimTr: "Yalnızca rüzgar, güneş ve batarya depolaması, tehlikeli fisyona ihtiyaç duymadan tüm şebekeyi besleyebilir.",
-            cards: [
-              {
-                id: "m2_r2_c1",
-                keyword: "baseload reliability",
-                title: "Şebeke Kararlılığı ve Kesintisiz Üretim",
-                thesisEn: "Unlike intermittent renewables subject to meteorological volatility, nuclear provides zero-emission baseload reliability 24/7.",
-                thesisTr: "Meteorolojik değişkenliğe tabi kesintili yenilenebilir kaynakların aksine, nükleer 7/24 kesintisiz temel yük güvenilirliği sağlar.",
-                isCorrect: true,
-                academicPowerWord: "baseload reliability (temel yük güvenilirliği)",
-                explanation: "Stratejik Şebeke Zaferi! Rüzgar ve güneşin hava koşullarına bağımlılığını (dunkelflaute) nükleerin kesintisiz omurga gücüyle çürüttünüz."
-              },
-              {
-                id: "m2_r2_c2",
-                keyword: "wishful thinking",
-                title: "Gelecek Nesil Depolama Varsayımı",
-                thesisEn: "Battery technology will magically become 10,000 times denser next year without any mineral limits.",
-                thesisTr: "Batarya teknolojisi gelecek yıl hiçbir mineral kısıtı olmadan mucizevi biçimde 10.000 kat yoğunlaşacaktır.",
-                isCorrect: false,
-                fallacyType: "Gerçekdışı Temenni (Wishful Thinking)",
-                explanation: "Hatalı Temenni! Fizik kurallarını ve lityum/kobalt tedarik kısıtlarını yok sayan temenniler akademik savunmada geçersizdir."
-              },
-              {
-                id: "m2_r2_c3",
-                keyword: "bandwagon",
-                title: "Kamuoyu Eğilimleri ve Popülerlik",
-                thesisEn: "Solar panels are trendy on social media, so every country must abandon all other energy sources.",
-                thesisTr: "Güneş panelleri sosyal medyada çok popüler, bu yüzden her ülke diğer tüm enerji kaynaklarını bırakmalıdır.",
-                isCorrect: false,
-                fallacyType: "Popülarite Yanılgısı (Bandwagon)",
-                explanation: "Popülarite Safsatası! Sosyal medya trendleri ulusal elektrik iletim şebekelerinin mühendislik stabilitesini temin edemez."
-              },
-              {
-                id: "m2_r2_c4",
-                keyword: "false equivalence",
-                title: "Mikro Ölçekli Karşılaştırma",
-                thesisEn: "A rooftop solar panel is identical in grid stability and load capacity to a 1,000 MW gigawatt plant.",
-                thesisTr: "Bir evin çatısındaki güneş paneli, şebeke kapasitesi açısından 1.000 MW'lık dev reaktörle birebir aynıdır.",
-                isCorrect: false,
-                fallacyType: "Hatalı Denklik (False Equivalence)",
-                explanation: "Hatalı Denklik! Bireysel çatı fotovoltiklerini ağır sanayi besleyen nükleer santrallerle denk tutmak teknik bir safsatadır."
-              }
-            ]
-          },
-          {
-            roundNumber: 3,
-            phaseName: "Kapanış & Nihai Çürütme",
-            opponentClaim: "The existential threat of catastrophic core meltdowns outweighs any potential decarbonization benefit.",
-            opponentClaimTr: "Reaktör çekirdeği erimesinin yarattığı varoluşsal tehdit, nükleerin sağlayacağı her türlü karbon azaltım faydasından daha ağırdır.",
-            cards: [
-              {
-                id: "m2_r3_c1",
-                keyword: "passive safety systems",
-                title: "Pasif Güvenlik ve Doğal Soğutma",
-                thesisEn: "Generation IV small modular reactors incorporate passive physical safety systems that render meltdowns physically impossible.",
-                thesisTr: "4. Nesil küçük modüler reaktörler (SMR), elektrik kesilse dahi erimeyi fiziksel olarak imkansız kılan pasif soğutma sistemlerine sahiptir.",
-                isCorrect: true,
-                academicPowerWord: "passive safety systems (pasif güvenlik sistemleri)",
-                explanation: "Mükemmel Mühendislik Karşı Hamlesi! Eski Sovyet dönemi reaktör korkularını modern termodinamik pasif güvenlik yasalarıyla çürüttünüz!"
-              },
-              {
-                id: "m2_r3_c2",
-                keyword: "appeal to tradition",
-                title: "Tarihsel Süreklilik Savı",
-                thesisEn: "Our ancestors burned wood and coal for thousands of years, so modern nuclear tech is unnatural.",
-                thesisTr: "Atalarımız binlerce yıldır odun ve kömür yaktı, bu yüzden modern nükleer teknoloji doğaya aykırıdır.",
-                isCorrect: false,
-                fallacyType: "Gelenekçilik Yanılgısı (Appeal to Tradition)",
-                explanation: "Gelenekçilik Safsatası! İlkel fosil yakıt geçmişini doğal kabul edip ileri teknolojik çözümleri yapay diye reddetmek geçersizdir."
-              },
-              {
-                id: "m2_r3_c3",
-                keyword: "guilt by association",
-                title: "Jeopolitik Güvenlik Tezi",
-                thesisEn: "Because nuclear weapons exist in military silos, civilian energy reactors are fundamentally weaponized.",
-                thesisTr: "Askeri silolarda nükleer silahlar bulunduğu için sivil enerji reaktörleri de temelde birer silahtır.",
-                isCorrect: false,
-                fallacyType: "Hatalı İlişkilendirme",
-                explanation: "Hatalı İlişkilendirme! Sivil nükleer enerji üretimi ile askeri silahlanmayı birbirine karıştırmak analitik bir hatadır."
-              },
-              {
-                id: "m2_r3_c4",
-                keyword: "appeal to ignorance",
-                title: "Gelecek Öngörü Belirsizliği",
-                thesisEn: "Because we cannot predict the weather 500 years from now, no modern reactor design can be tested.",
-                thesisTr: "500 yıl sonra havanın nasıl olacağını bilemediğimiz için hiçbir modern reaktör tasarımı test edilemez.",
-                isCorrect: false,
-                fallacyType: "Cehalete Başvuru (Appeal to Ignorance)",
-                explanation: "Cehalet Yanılgısı! Mutlak geleceği bilememe argümanını güncel nükleer fizik güvenlik testlerini inkar etmek için kullanamazsınız."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 3,
-        topicTitle: "Uzaktan Çalışma ve Kurumsal Verimlilik",
-        topicEn: "Does permanent remote work undermine corporate productivity and innovation?",
-        opponentName: "Julian Sterling (Kurumsal Yönetim Kurulu Başkanı)",
-        opponentAvatar: "🏢",
-        rounds: [
-          {
-            roundNumber: 1,
-            phaseName: "Giriş İddiası",
-            opponentClaim: "Permanent telecommuting erodes corporate culture, team cohesion, and the spontaneous collaboration that drives breakthrough innovation.",
-            opponentClaimTr: "Kalıcı uzaktan çalışma kurumsal kültürü, ekip bağlılığını ve yenilikçiliği tetikleyen spontane ofis işbirliğini aşındırır.",
-            cards: [
-              {
-                id: "m3_r1_c1",
-                keyword: "asynchronous workflow",
-                title: "Asenkron Çalışma ve Derin Odaklanma",
-                thesisEn: "Structured asynchronous documentation and transparent workflows foster higher cognitive focus than superficial watercooler chats.",
-                thesisTr: "Yapılandırılmış asenkron dokümantasyon ve şeffaf iş akışları, yüzeysel ofis sohbetlerinden çok daha yüksek bir zihinsel odaklanma sağlar.",
-                isCorrect: true,
-                academicPowerWord: "asynchronous workflow (asenkron iş akışı)",
-                explanation: "Güçlü Karşı Duruş! Ofis gevezeliği nostaljisini asenkron derin çalışma (deep work) ve şeffaf kurumsal hafıza argümanıyla çürüttünüz."
-              },
-              {
-                id: "m3_r1_c2",
-                keyword: "appeal to authority",
-                title: "Yönetimsel Tercih ve Otorite",
-                thesisEn: "A traditional executive stated that everyone must wear business suits in cubicles to be creative.",
-                thesisTr: "Geleneksel bir yönetici yaratıcı olmak için herkesin ofis bölmelerinde takım elbiseyle oturması gerektiğini söyledi.",
-                isCorrect: false,
-                fallacyType: "Eski Otoriteye Başvuru",
-                explanation: "Otorite Safsatası! Bir yöneticinin alışkanlıkları ve nostaljik ofis talepleri çağdaş üretkenlik analizlerinde delil olamaz."
-              },
-              {
-                id: "m3_r1_c3",
-                keyword: "false dilemma",
-                title: "Kurumsal Verimlilik İkilemi",
-                thesisEn: "Companies must either force 100% office attendance five days a week or face total corporate bankruptcy.",
-                thesisTr: "Şirketler ya haftada beş gün %100 ofis zorunluluğu getirmeli ya da kurumsal iflasla yüzleşmelidir.",
-                isCorrect: false,
-                fallacyType: "Sahte İkilem (False Dilemma)",
-                explanation: "Sahte İkilem! Hibrit ve esnek çalışma modellerini yok sayıp ofisi ölüm-kalım meselesine indirgemek mantık dışıdır."
-              },
-              {
-                id: "m3_r1_c4",
-                keyword: "ad hominem",
-                title: "Çalışan Disiplini Gözlemi",
-                thesisEn: "All remote workers are secretly playing video games in their pajamas instead of writing code.",
-                thesisTr: "Tüm uzaktan çalışanlar gizlice kod yazmak yerine pijamalarıyla bilgisayar oyunu oynamaktadır.",
-                isCorrect: false,
-                fallacyType: "Kişiye Saldırı (Ad Hominem)",
-                explanation: "Ad Hominem! Çalışanların kişisel ahlakına yönelik temelsiz genellemeler üretkenlik metrikleri karşısında geçersizdir."
-              }
-            ]
-          },
-          {
-            roundNumber: 2,
-            phaseName: "Karşı Kanıt & Çalışan Sağlığı",
-            opponentClaim: "Remote workers experience acute isolation, blurred work-life boundaries, and escalating psychological burnout.",
-            opponentClaimTr: "Uzaktan çalışanlar akut yalnızlık, iş-yaşam sınırlarının silinmesi ve tırmanan psikolojik tükenmişlik yaşar.",
-            cards: [
-              {
-                id: "m3_r2_c1",
-                keyword: "well-being correlation",
-                title: "Çalışan Esenliği ve Yaşam Kalitesi",
-                thesisEn: "Eliminating commute stress and offering geographic autonomy directly correlate with reduced attrition and heightened employee well-being.",
-                thesisTr: "Trafik stresinin kalkması ve coğrafi özgürlük, doğrudan personel kaybının azalması ve çalışan esenliğinin artmasıyla korelasyon gösterir.",
-                isCorrect: true,
-                academicPowerWord: "well-being correlation (esenlik korelasyonu)",
-                explanation: "Ampirik İnsan Kaynakları Zaferi! Zorla ofise tıkılan çalışanların mutsuzluğunu, otonominin getirdiği bağlılık ve enerji verileriyle kanıtladınız."
-              },
-              {
-                id: "m3_r2_c2",
-                keyword: "circular reasoning",
-                title: "Fiziksel Etkileşim Hipotezi",
-                thesisEn: "Offices are mentally healthy because physically going to an office provides mental health.",
-                thesisTr: "Ofisler ruhsal olarak sağlıklıdır çünkü fiziksel olarak bir ofise gitmek insana ruh sağlığı verir.",
-                isCorrect: false,
-                fallacyType: "Kısır Döngü (Circular Reasoning)",
-                explanation: "Kısır Döngü! Kanıtlanması gereken iddiayı kendi gerekçesi olarak sunmak retorik bir yanılgıdır."
-              },
-              {
-                id: "m3_r2_c3",
-                keyword: "anecdotal fallacy",
-                title: "Bireysel İzolasyon Gözlemi",
-                thesisEn: "My cousin felt lonely working from home one afternoon, proving that remote work destroys humanity.",
-                thesisTr: "Kuzenim bir öğleden sonra evde çalışırken sıkıldı, bu da uzaktan çalışmanın insanlığı yok ettiğini kanıtlar.",
-                isCorrect: false,
-                fallacyType: "Anekdot Yanılgısı (Anecdotal Fallacy)",
-                explanation: "Anekdot Safsatası! Tek bir bireysel ruh hali dalgalanması, küresel iş gücü psikolojisi araştırmalarının yerine konamaz."
-              },
-              {
-                id: "m3_r2_c4",
-                keyword: "red herring",
-                title: "Çalışma Alanı Ergonomisi",
-                thesisEn: "Corporate ergonomic desks and coffee machines are extremely expensive to leave unused.",
-                thesisTr: "Şirketin ergonomik masaları ve kahve makineleri kullanılmadan bırakılmak için çok pahalıdır.",
-                isCorrect: false,
-                fallacyType: "Batık Maliyet (Sunk Cost Fallacy)",
-                explanation: "Batık Maliyet Safsatası! Geçmişte alınan masa ve kahve makineleri, modern iş gücünün ruh sağlığı analizini gölgeleyemez."
-              }
-            ]
-          },
-          {
-            roundNumber: 3,
-            phaseName: "Kapanış & Nihai Çürütme",
-            opponentClaim: "Without constant physical surveillance, executives cannot measure authentic productivity, risking systemic operational decay.",
-            opponentClaimTr: "Sürekli fiziksel gözetim olmaksızın yöneticiler gerçek verimliliği ölçemez; bu da sistemik operasyonel çöküş riski doğurur.",
-            cards: [
-              {
-                id: "m3_r3_c1",
-                keyword: "objective deliverables",
-                title: "Nesnel Çıktı ve Performans Kriterleri",
-                thesisEn: "Evaluating rigorous objective deliverables and code output eliminates superficial presenteeism and optimizes true performance.",
-                thesisTr: "Somut teslim edilebilir çıktılara ve performansa odaklanmak, sahte ofiste görünme kültürünü (presenteeism) bitirir ve gerçek başarıyı ödüllendirir.",
-                isCorrect: true,
-                academicPowerWord: "objective deliverables (somut teslim edilebilir çıktılar)",
-                explanation: "Mükemmel Yönetim Bilimi Zaferi! Koltukta oturma süresi illüzyonunu (presenteeism), nesnel KPI ve teslimat kalitesiyle alaşağı ettiniz!"
-              },
-              {
-                id: "m3_r3_c2",
-                keyword: "appeal to fear",
-                title: "Gözetim ve Kontrol Kaygısı",
-                thesisEn: "If managers cannot watch screens directly, every company will be infiltrated by foreign spies.",
-                thesisTr: "Yöneticiler ekranları doğrudan izleyemezse her şirket yabancı casusların eline geçecektir.",
-                isCorrect: false,
-                fallacyType: "Korkuya Başvuru (Appeal to Fear)",
-                explanation: "Korku Tellallığı! Paranoyakça komplo teorileriyle kurumsal verimlilik metodolojisini savunmak geçersizdir."
-              },
-              {
-                id: "m3_r3_c3",
-                keyword: "strawman",
-                title: "Özerklik ve Denetim İtirazı",
-                thesisEn: "Remote work proponents demand that employees never report progress or answer emails.",
-                thesisTr: "Uzaktan çalışma taraftarları çalışanların hiçbir zaman rapor vermemesini ve maillere yanıt vermemesini istiyor.",
-                isCorrect: false,
-                fallacyType: "Saman Adam (Strawman)",
-                explanation: "Saman Adam! Performans takibini 'tam başıboşluk' gibi göstererek karşı tezi çarpıtmak mantıksal bir hatadır."
-              },
-              {
-                id: "m3_r3_c4",
-                keyword: "slippery slope",
-                title: "Sosyal Doku Dönüşümü",
-                thesisEn: "Working from home will lead to the extinction of commercial real estate and destroy the entire global banking system.",
-                thesisTr: "Evden çalışmak ticari gayrimenkullerin yok olmasına ve tüm küresel bankacılık sisteminin çökmesine yol açacaktır.",
-                isCorrect: false,
-                fallacyType: "Kaygan Zemin (Slippery Slope)",
-                explanation: "Kaygan Zemin Safsatası! Şirketlerin ofis küçültmesini küresel bankacılığın sonu olarak sunmak felaket tellallığıdır."
-              }
-            ]
-          }
-        ]
-      }
-    ];
-
-    let currentDefenderTopicIdx = 0;
-    let currentDefenderRoundIdx = 0;
-    let defenderScore = 0;
-    let defenderRoundLocked = false;
-    let defenderRoundsWon = 0;
-
-    function initThesisDefender() {
-      const pillsContainer = document.getElementById('defenderTopicPills');
-      if (pillsContainer) {
-        pillsContainer.innerHTML = defenderTopics.map((t, idx) => `
-          <button type="button" onclick="selectDefenderTopic(${idx})" id="defenderTopicPill-${idx}" class="px-3.5 py-1.5 rounded-xl text-xs font-mono transition shrink-0 ${idx === currentDefenderTopicIdx ? 'bg-[#E5F0F2] border border-[#BBD6DC] text-[#142330] shadow-sm ring-1 ring-indigo-400' : 'text-[#687885] hover:text-[#142330]'}">
-            Münazara ${idx + 1}
-          </button>
-        `).join('');
-      }
-      currentDefenderRoundIdx = 0;
-      defenderRoundLocked = false;
-      renderDefenderRound();
-    }
-
-    function selectDefenderTopic(idx) {
-      playAudioTone('click');
-      triggerHaptic('tap');
-      currentDefenderTopicIdx = idx;
-      currentDefenderRoundIdx = 0;
-      defenderRoundLocked = false;
-      renderDefenderRound();
-    }
-
-    function renderDefenderRound() {
-      const match = defenderTopics[currentDefenderTopicIdx];
-      if (!match) return;
-
-      const round = match.rounds[currentDefenderRoundIdx];
-      if (!round) return;
-
-      // Update topic pills
-      defenderTopics.forEach((_, idx) => {
-        const p = document.getElementById('defenderTopicPill-' + idx);
-        if (p) {
-          if (idx === currentDefenderTopicIdx) {
-            p.className = 'px-3.5 py-1.5 rounded-xl text-xs font-mono transition shrink-0 bg-[#E5F0F2] border border-[#BBD6DC] text-[#142330] shadow-sm ring-1 ring-indigo-400 font-bold';
-          } else {
-            p.className = 'px-3.5 py-1.5 rounded-xl text-xs font-mono transition shrink-0 text-[#687885] hover:text-[#142330]';
-          }
-        }
-      });
-
-      const roundText = document.getElementById('defenderRoundText');
-      const scoreText = document.getElementById('defenderScoreText');
-      if (roundText) roundText.textContent = `Raunt ${round.roundNumber} / 3: ${round.phaseName}`;
-      if (scoreText) scoreText.textContent = defenderScore;
-
-      const titleEl = document.getElementById('defenderTopicTitle');
-      const topicEnEl = document.getElementById('defenderTopicEn');
-      if (titleEl) titleEl.textContent = match.topicTitle;
-      if (topicEnEl) topicEnEl.textContent = `"${match.topicEn}"`;
-
-      const rivalAvatar = document.getElementById('defenderRivalAvatar');
-      const rivalName = document.getElementById('defenderRivalName');
-      const rivalClaim = document.getElementById('defenderRivalClaim');
-      const rivalClaimTr = document.getElementById('defenderRivalClaimTr');
-
-      if (rivalAvatar) rivalAvatar.textContent = match.opponentAvatar;
-      if (rivalName) rivalName.textContent = match.opponentName;
-      if (rivalClaim) rivalClaim.textContent = `"${round.opponentClaim}"`;
-      if (rivalClaimTr) rivalClaimTr.textContent = `TR: ${round.opponentClaimTr}`;
-
-      // Reset feedback and action buttons
-      const feedback = document.getElementById('defenderFeedbackCard');
-      if (feedback) {
-        feedback.classList.add('hidden');
-        feedback.innerHTML = '';
-      }
-
-      const nextBtn = document.getElementById('btnNextDefenderRound');
-      const retryBtn = document.getElementById('btnRetryDefenderRound');
-      if (nextBtn) nextBtn.classList.add('hidden');
-      if (retryBtn) retryBtn.classList.add('hidden');
-
-      const scorecardModal = document.getElementById('defenderScorecardModal');
-      if (scorecardModal) scorecardModal.classList.add('hidden');
-
-      const arenaMain = document.getElementById('defenderArenaMainContent');
-      if (arenaMain) arenaMain.classList.remove('hidden');
-
-      defenderRoundLocked = false;
-
-      // Render 4 counter-argument cards
-      const handContainer = document.getElementById('defenderHandCards');
-      if (handContainer) {
-        handContainer.innerHTML = round.cards.map((c, idx) => `
-          <button type="button" onclick="playDefenderCard('${c.id}')" id="defenderCardBtn-${c.id}" class="p-4 rounded-2xl bg-[#F7F6F2] hover:bg-[#ECE9E1] border border-[#DFDBD2] hover:border-[#BBD6DC] text-left transition-all group flex flex-col justify-between space-y-2 relative active:scale-[0.98]">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#142330] group-hover:text-[#2C4A7A] transition font-mono">${c.title}</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#ECE9E1] text-[#2C4A7A]">Koz #${idx + 1}</span>
-              </div>
-              <p class="text-xs sm:text-sm text-[#142330] font-serif-hero leading-snug italic">"${c.thesisEn}"</p>
-              <p class="text-[11px] text-[#687885] leading-snug">${c.thesisTr}</p>
-            </div>
-            <div class="text-[10px] font-mono text-[#2C4A7A] border-t border-[#DFDBD2] pt-1.5 flex items-center justify-between">
-              <span>Akademik Koz:</span> <span class="font-bold text-[#142330]">${c.keyword}</span>
-            </div>
-          </button>
-        `).join('');
-      }
-    }
-
-    function playDefenderCard(cardId) {
-      if (defenderRoundLocked) return;
-      defenderRoundLocked = true; // SINGLE-MOVE LOCKING: Kilitlendi!
-
-      const match = defenderTopics[currentDefenderTopicIdx];
-      if (!match) return;
-      const round = match.rounds[currentDefenderRoundIdx];
-      if (!round) return;
-
-      const card = round.cards.find(c => c.id === cardId);
-      if (!card) return;
-
-      const chosenBtn = document.getElementById('defenderCardBtn-' + cardId);
-      const feedback = document.getElementById('defenderFeedbackCard');
-      const nextBtn = document.getElementById('btnNextDefenderRound');
-      const retryBtn = document.getElementById('btnRetryDefenderRound');
-
-      // Dim non-chosen cards
-      round.cards.forEach(c => {
-        if (c.id !== cardId) {
-          const otherBtn = document.getElementById('defenderCardBtn-' + c.id);
-          if (otherBtn) {
-            otherBtn.classList.add('opacity-40', 'pointer-events-none');
-          }
-        }
-      });
-
-      if (card.isCorrect) {
-        defenderScore += 25;
-        defenderRoundsWon++;
-        playAudioTone('success');
-        triggerHaptic('success');
-        triggerConfetti();
-
-        const scoreText = document.getElementById('defenderScoreText');
-        if (scoreText) scoreText.textContent = defenderScore;
-
-        if (chosenBtn) {
-          chosenBtn.className = 'p-4 rounded-2xl bg-[#EAF5F0] border-2 border-[#1B6B4A] text-left transition-all flex flex-col justify-between space-y-2 relative ring-2 ring-emerald-400 shadow-sm shadow-emerald-950/50';
-        }
-
-        const isLastRound = currentDefenderRoundIdx === 2;
-
-        if (feedback) {
-          feedback.className = 'p-5 rounded-2xl border border-[#B5DEC9] bg-[#EAF5F0] text-[#1B6B4A] text-xs sm:text-sm font-medium space-y-2 animate-in fade-in';
-          feedback.innerHTML = `
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2 font-bold text-sm text-[#1B6B4A]">
-                <span></span> <span>Raunt Kazanıldı! (+25 Münazara Puanı)</span>
-              </div>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EAF5F0] text-[#1B6B4A] border border-[#B5DEC9]">GEÇERLİ SAVUNMA</span>
-            </div>
-            <p class="text-xs sm:text-sm text-[#142330] leading-relaxed">${card.explanation}</p>
-            <div class="p-3 rounded-xl bg-[#F7F6F2] border border-[#B5DEC9] text-[11px] font-mono text-[#1B6B4A] flex items-center gap-2">
-              <span>🔑 Akademik Güç Kalıbı:</span> <strong class="text-[#142330]">${card.academicPowerWord}</strong>
-            </div>
-          `;
-          feedback.classList.remove('hidden');
-        }
-
-        if (isLastRound) {
-          if (nextBtn) {
-            nextBtn.innerHTML = '<span>Münazara Karnesini Gör</span> <span>▶</span>';
-            nextBtn.classList.remove('hidden');
-          }
-        } else {
-          if (nextBtn) {
-            nextBtn.innerHTML = `<span>Sonraki Raunt (${currentDefenderRoundIdx + 2}/3)</span> <span>▶</span>`;
-            nextBtn.classList.remove('hidden');
-          }
-        }
-      } else {
-        // WRONG: Rakip kazandı, -10 puan
-        defenderScore = Math.max(0, defenderScore - 10);
-        playAudioTone('error');
-        triggerHaptic('error');
-
-        const scoreText = document.getElementById('defenderScoreText');
-        if (scoreText) scoreText.textContent = defenderScore;
-
-        if (chosenBtn) {
-          chosenBtn.className = 'p-4 rounded-2xl bg-[#E5F0F2] border-2 border-[#165B68] text-left transition-all flex flex-col justify-between space-y-2 relative ring-2 ring-rose-400 shadow-sm shadow-rose-950/50 animate-pulse';
-        }
-
-        if (feedback) {
-          feedback.className = 'p-5 rounded-2xl border border-[#BBD6DC] bg-[#FAEEEC] text-[#142330] text-xs sm:text-sm font-medium space-y-2 animate-in fade-in';
-          feedback.innerHTML = `
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2 font-bold text-sm text-[#9E3F2E]">
-                <span>Dikkat:</span> <span>Raunt Kaybedildi! (-10 Puan)</span>
-              </div>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#E5F0F2] text-[#9E3F2E] border border-[#BBD6DC]">${card.fallacyType || 'SAFDATA'}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-[#142330] leading-relaxed">${card.explanation}</p>
-            <div class="text-[11px] text-[#945610] font-mono">
-              Münazara Kuralı: Sallamasyon engeli devrede. Bu rauntta tekrar deneyerek doğru karşı tezi bulun.
-            </div>
-          `;
-          feedback.classList.remove('hidden');
-        }
-
-        if (retryBtn) retryBtn.classList.remove('hidden');
-      }
-    }
-
-    function retryDefenderRound() {
-      playAudioTone('click');
-      triggerHaptic('tap');
-      defenderRoundLocked = false;
-      renderDefenderRound();
-    }
-
-    function nextDefenderRound() {
-      playAudioTone('click');
-      triggerHaptic('tap');
-
-      if (currentDefenderRoundIdx < 2) {
-        currentDefenderRoundIdx++;
-        defenderRoundLocked = false;
-        renderDefenderRound();
-      } else {
-        // 3 raunt bitti -> Karneni göster!
-        showDefenderScorecard();
-      }
-    }
-
-    function showDefenderScorecard() {
-      triggerConfetti();
-      playAudioTone('success');
-      const arenaMain = document.getElementById('defenderArenaMainContent');
-      const scorecard = document.getElementById('defenderScorecardModal');
-
-      if (arenaMain) arenaMain.classList.add('hidden');
-      if (scorecard) {
-        const accuracy = Math.round((defenderRoundsWon / 3) * 100);
-        let titleBadge = "Oxford Onur Derecesi Münazara Şampiyonu 🏅";
-        let titleColor = "text-[#945610]";
-        if (accuracy < 60) {
-          titleBadge = "Gelişmekte Olan Münazır (Junior Debater) ";
-          titleColor = "text-[#2C4A7A]";
-        } else if (accuracy < 100) {
-          titleBadge = "Yetkin Akademik Hatip (Senior Debater) 🎓";
-          titleColor = "text-[#1B6B4A]";
-        }
-
-        scorecard.innerHTML = `
-          <div class="space-y-3">
-            <div class="text-4xl"></div>
-            <div class="text-xs font-mono uppercase tracking-widest text-[#945610] font-bold">Münazara Karnesi (Official Scorecard)</div>
-            <h3 class="font-serif-hero text-2xl sm:text-3xl font-bold text-[#142330]">Münazara Karşılaşması Tamamlandı!</h3>
-            <div class="text-sm ${titleColor} font-bold font-mono">${titleBadge}</div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
-            <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] text-center">
-              <div class="text-2xl font-bold font-mono text-[#2C4A7A]">${defenderScore}</div>
-              <div class="text-[10px] text-[#687885] mt-0.5">Toplam Puan</div>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] text-center">
-              <div class="text-2xl font-bold font-mono text-[#1B6B4A]">${defenderRoundsWon} / 3</div>
-              <div class="text-[10px] text-[#687885] mt-0.5">Kazanılan Raunt</div>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] text-center">
-              <div class="text-2xl font-bold font-mono text-[#945610]">%${accuracy}</div>
-              <div class="text-[10px] text-[#687885] mt-0.5">Başarı Oranı</div>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
-            <button type="button" onclick="restartDefenderMatch()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#142330] text-xs font-medium transition border border-[#DFDBD2] flex items-center justify-center gap-2">
-              <span>🔄</span> <span>Bu Münazarayı Baştan Oyna</span>
-            </button>
-            <button type="button" onclick="advanceNextDefenderMatch()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#165B68] hover:from-indigo-500 hover:to-indigo-400 text-white text-xs font-bold transition shadow-xs shadow-indigo-950/50 flex items-center justify-center gap-2">
-              <span>Sıradaki Münazaraya Geç</span> <span>➔</span>
-            </button>
-          </div>
-        `;
-        scorecard.classList.remove('hidden');
-      }
-    }
-
-    function restartDefenderMatch() {
-      playAudioTone('click');
-      currentDefenderRoundIdx = 0;
-      defenderRoundLocked = false;
-      renderDefenderRound();
-    }
-
-    function advanceNextDefenderMatch() {
-      playAudioTone('click');
-      currentDefenderTopicIdx = (currentDefenderTopicIdx + 1) % defenderTopics.length;
-      currentDefenderRoundIdx = 0;
-      defenderRoundLocked = false;
-      renderDefenderRound();
-    }
-
-    function speakDefenderClaim() {
-      const match = defenderTopics[currentDefenderTopicIdx];
-      if (!match) return;
-      const round = match.rounds[currentDefenderRoundIdx];
-      if (round) speakText(round.opponentClaim);
-    }
-
 
     // Attach Enter key listener to Cloze Type-In input
     document.addEventListener('keydown', (e) => {
