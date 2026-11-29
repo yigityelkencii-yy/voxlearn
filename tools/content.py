@@ -160,6 +160,42 @@ def check(verbose=True):
             if same / len(tr_tokens) > 0.4:
                 warns.append(f'ex-tr: "{k}" çeviri İngilizce kalmış olabilir: {t}')
 
+    # data/senses.js (elle yazılır; node ile okunur)
+    senses_path = os.path.join(ROOT, 'data', 'senses.js')
+    if os.path.exists(senses_path):
+        import subprocess
+        js = ("const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);"
+              "vm.runInContext(fs.readFileSync(process.argv[1],'utf8').replace(/^const /gm,'var '),c);"
+              "process.stdout.write(JSON.stringify(c.WORD_SENSES))")
+        try:
+            out = subprocess.run(['node', '-e', js, senses_path], capture_output=True, text=True, check=True).stdout
+            ws = json.loads(out)
+        except Exception as e:
+            errors.append(f'senses: dosya okunamadı ({e})'); ws = {}
+        for k, v in ws.items():
+            if k not in by:
+                errors.append(f'senses: "{k}" allWords içinde yok'); continue
+            if k in ek:
+                warns.append(f'senses: "{k}" enrich.js içinde de var; enrich öncelikli olduğu için bu kayıt kullanılmaz')
+            ss = v.get('senses') or []
+            if len(ss) < 2:
+                errors.append(f'senses: "{k}" en az iki anlam olmalı')
+            for i, s in enumerate(ss, 1):
+                for f in ('p', 'tr', 'd', 'ex', 'exTr'):
+                    if not str(s.get(f, '')).strip():
+                        errors.append(f'senses: "{k}" {i}. anlamda {f} boş')
+                t, ex = s.get('exTr', ''), s.get('ex', '')
+                if t and not TR_UPPER_OK.match(t):
+                    errors.append(f'senses: "{k}" {i}. çeviri büyük harfle başlamıyor: {t}')
+                if t and t.rstrip('"\'”’)')[-1:] not in '.?!…':
+                    errors.append(f'senses: "{k}" {i}. çeviri noktalama ile bitmiyor: {t}')
+                if ex and ex.rstrip('"\'”’)')[-1:] in '?!' and t.rstrip('"\'”’)')[-1:] != ex.rstrip('"\'”’)')[-1:]:
+                    errors.append(f'senses: "{k}" {i}. noktalama uyuşmuyor: {t}')
+                if ex and ex[0].islower():
+                    errors.append(f'senses: "{k}" {i}. İngilizce örnek küçük harfle başlıyor')
+        if verbose:
+            print(f'Anlam listesi: senses.js {len(ws)} kelime, enrich.js {len(ek)} kelime')
+
     try:
         for k in js_object_keys(PATTERNS, 'WORD_PATTERNS'):
             pass
