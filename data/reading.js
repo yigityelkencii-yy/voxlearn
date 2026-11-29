@@ -426,6 +426,170 @@ const READING_PRESETS = [
     ]
   },
   {
+    "id": "a1-favourite-season",
+    "level": "A1",
+    "shortTitle": "A1 • En Sevdiğim Mevsim",
+    "levelBadge": "A1 • Başlangıç Seviyesi (Beginner)",
+    "title": "My Favourite Season",
+    "text": "My favourite season is autumn. In autumn, the weather is not too hot and not too cold. The leaves on the trees turn yellow, orange and red, and they fall on the ground. I like walking in the park and listening to the sound of the dry leaves under my feet. Autumn is also the start of the school year, so I meet my friends again after the long summer holiday. My mother makes hot soup almost every evening, and we eat roasted chestnuts on the street. Sometimes it rains, but I do not mind. I wear my warm jacket and take my blue umbrella. For me, autumn is calm and beautiful.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What is the writer's favourite season?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Summer."
+          },
+          {
+            "key": "B",
+            "text": "Winter."
+          },
+          {
+            "key": "C",
+            "text": "Spring."
+          },
+          {
+            "key": "D",
+            "text": "Autumn."
+          }
+        ],
+        "answer": "D",
+        "explanation": "İlk cümle: 'My favourite season is autumn.'"
+      },
+      {
+        "id": 2,
+        "prompt": "What colour do the leaves turn in autumn?",
+        "options": [
+          {
+            "key": "A",
+            "text": "White and grey."
+          },
+          {
+            "key": "B",
+            "text": "Blue and purple."
+          },
+          {
+            "key": "C",
+            "text": "Yellow, orange and red."
+          },
+          {
+            "key": "D",
+            "text": "Dark green."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'The leaves on the trees turn yellow, orange and red' cümlesi geçiyor."
+      },
+      {
+        "id": 3,
+        "prompt": "What does the writer do when it rains?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Stays at home all day."
+          },
+          {
+            "key": "B",
+            "text": "Wears a warm jacket and takes an umbrella."
+          },
+          {
+            "key": "C",
+            "text": "Goes swimming in the sea."
+          },
+          {
+            "key": "D",
+            "text": "Cooks soup for the family."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'I wear my warm jacket and take my blue umbrella' cümlesi bunu söylüyor. Çorbayı annesi yapıyor."
+      }
+    ]
+  },
+  {
+    "id": "a1-doctor-visit",
+    "level": "A1",
+    "shortTitle": "A1 • Doktor Ziyareti",
+    "levelBadge": "A1 • Başlangıç Seviyesi (Beginner)",
+    "title": "A Visit to the Doctor",
+    "text": "Yesterday morning, Ayşe woke up with a headache and a sore throat. She also felt very tired, so she did not go to school. Her father called the doctor and made an appointment for eleven o'clock. At the clinic, Ayşe waited for twenty minutes. Then the doctor checked her throat and took her temperature. She had a small fever. The doctor said, 'You have a cold. It is not serious. Drink a lot of water, eat some soup and rest for two or three days.' He also gave her some medicine for the headache. Ayşe went home and slept all afternoon. Today she feels a little better, and she wants to go back to school on Monday.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Why did Ayşe not go to school yesterday?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It was a holiday."
+          },
+          {
+            "key": "B",
+            "text": "She missed the bus."
+          },
+          {
+            "key": "C",
+            "text": "She was ill and felt very tired."
+          },
+          {
+            "key": "D",
+            "text": "Her school was closed."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Baş ağrısı, boğaz ağrısı ve yorgunluk yüzünden okula gitmedi: 'She also felt very tired, so she did not go to school.'"
+      },
+      {
+        "id": 2,
+        "prompt": "What did the doctor say about Ayşe's illness?",
+        "options": [
+          {
+            "key": "A",
+            "text": "She must stay in hospital."
+          },
+          {
+            "key": "B",
+            "text": "She needs an operation."
+          },
+          {
+            "key": "C",
+            "text": "She can go to school tomorrow."
+          },
+          {
+            "key": "D",
+            "text": "It is a cold and it is not serious."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Doktor 'You have a cold. It is not serious.' diyor."
+      },
+      {
+        "id": 3,
+        "prompt": "When does Ayşe want to go back to school?",
+        "options": [
+          {
+            "key": "A",
+            "text": "On Monday."
+          },
+          {
+            "key": "B",
+            "text": "This afternoon."
+          },
+          {
+            "key": "C",
+            "text": "Next month."
+          },
+          {
+            "key": "D",
+            "text": "In two weeks."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Son cümle: 'she wants to go back to school on Monday.'"
+      }
+    ]
+  },
+  {
     "id": "a2-vacation-plan",
     "level": "A2",
     "shortTitle": "A2 • Tatil Planı & Ulaşım",
@@ -866,6 +1030,218 @@ const READING_PRESETS = [
         ],
         "answer": "D",
         "explanation": "'Concentrate' dikkatini bir şeye vermek, odaklanmak demektir."
+      }
+    ]
+  },
+  {
+    "id": "a2-dormitory-life",
+    "level": "A2",
+    "shortTitle": "A2 • Yurt Hayatı",
+    "levelBadge": "A2 • Temel Seviye (Elementary)",
+    "title": "Life in a Student Dormitory",
+    "text": "When Burak started university in Eskişehir, he moved into a student dormitory. At first, he was nervous because he had never lived away from his family before. He shares a room with two other students: Kerem, who studies engineering, and Ali, who studies medicine. The room is not very big, but each student has a bed, a desk and a wardrobe. The dormitory has a kitchen on every floor, a laundry room and a quiet study hall that is open twenty-four hours a day. There are also some rules. For example, students must keep the kitchen clean, and guests must leave before ten in the evening. Living with other people is not always easy. Sometimes Ali studies late at night with the light on, and Burak cannot sleep. However, they talk about their problems and find solutions together. Now Burak says that dormitory life has made him more independent.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Why was Burak nervous at first?",
+        "options": [
+          {
+            "key": "A",
+            "text": "He did not like his roommates."
+          },
+          {
+            "key": "B",
+            "text": "He had never lived away from his family before."
+          },
+          {
+            "key": "C",
+            "text": "The dormitory was very far from the university."
+          },
+          {
+            "key": "D",
+            "text": "He could not find a room."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'He was nervous because he had never lived away from his family before' cümlesi nedeni veriyor."
+      },
+      {
+        "id": 2,
+        "prompt": "Which of these is a rule in the dormitory?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Students cannot use the kitchen."
+          },
+          {
+            "key": "B",
+            "text": "Guests must leave before ten in the evening."
+          },
+          {
+            "key": "C",
+            "text": "The study hall closes at six."
+          },
+          {
+            "key": "D",
+            "text": "Students must study medicine."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Metinde iki kural geçiyor: mutfağı temiz tutmak ve misafirlerin akşam onda ayrılması."
+      },
+      {
+        "id": 3,
+        "prompt": "What problem does Burak sometimes have with Ali?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Ali studies late with the light on, so Burak cannot sleep."
+          },
+          {
+            "key": "B",
+            "text": "Ali never cleans the kitchen."
+          },
+          {
+            "key": "C",
+            "text": "Ali brings too many guests."
+          },
+          {
+            "key": "D",
+            "text": "Ali takes Burak's desk."
+          }
+        ],
+        "answer": "A",
+        "explanation": "'Sometimes Ali studies late at night with the light on, and Burak cannot sleep' cümlesi sorunu anlatıyor."
+      },
+      {
+        "id": 4,
+        "prompt": "In the text, the word 'independent' means:",
+        "options": [
+          {
+            "key": "A",
+            "text": "very lonely and sad"
+          },
+          {
+            "key": "B",
+            "text": "afraid of new places"
+          },
+          {
+            "key": "C",
+            "text": "always late"
+          },
+          {
+            "key": "D",
+            "text": "able to do things without help from others"
+          }
+        ],
+        "answer": "D",
+        "explanation": "'Independent' başkasına bağlı olmadan kendi işini yapabilen, bağımsız demektir."
+      }
+    ]
+  },
+  {
+    "id": "a2-making-menemen",
+    "level": "A2",
+    "shortTitle": "A2 • Menemen Tarifi",
+    "levelBadge": "A2 • Temel Seviye (Elementary)",
+    "title": "How to Make Menemen",
+    "text": "Menemen is a popular Turkish breakfast dish made with eggs, tomatoes and green peppers. It is quick, cheap and delicious, so many students love it. First, wash two green peppers and cut them into small pieces. Then, heat a little olive oil in a pan and cook the peppers for about three minutes. Next, peel and chop three ripe tomatoes and add them to the pan. Cook everything for five more minutes, until the tomatoes become soft. After that, break three eggs into the pan and stir them gently. Add a little salt and black pepper. Some people also add onions, but this is a famous discussion in Turkey: many people say that real menemen has no onions! When the eggs are cooked, your menemen is ready. Serve it hot with fresh bread.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What are the main ingredients of menemen?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Rice, chicken and onions."
+          },
+          {
+            "key": "B",
+            "text": "Potatoes, cheese and milk."
+          },
+          {
+            "key": "C",
+            "text": "Eggs, tomatoes and green peppers."
+          },
+          {
+            "key": "D",
+            "text": "Pasta, garlic and mushrooms."
+          }
+        ],
+        "answer": "C",
+        "explanation": "İlk cümle: 'made with eggs, tomatoes and green peppers.'"
+      },
+      {
+        "id": 2,
+        "prompt": "What should you do after you add the tomatoes?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Wash the peppers."
+          },
+          {
+            "key": "B",
+            "text": "Serve it with bread immediately."
+          },
+          {
+            "key": "C",
+            "text": "Put the pan in the fridge."
+          },
+          {
+            "key": "D",
+            "text": "Cook everything for five more minutes."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Domatesler eklendikten sonra: 'Cook everything for five more minutes, until the tomatoes become soft.'"
+      },
+      {
+        "id": 3,
+        "prompt": "Why does the text mention onions?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because people in Turkey often disagree about adding them."
+          },
+          {
+            "key": "B",
+            "text": "Because onions are the most important ingredient."
+          },
+          {
+            "key": "C",
+            "text": "Because onions make the dish cheaper."
+          },
+          {
+            "key": "D",
+            "text": "Because you must cook onions first."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Metin soğanın ünlü bir tartışma konusu olduğunu söylüyor: 'this is a famous discussion in Turkey.'"
+      },
+      {
+        "id": 4,
+        "prompt": "In the text, the word 'ripe' describes tomatoes that are:",
+        "options": [
+          {
+            "key": "A",
+            "text": "very small"
+          },
+          {
+            "key": "B",
+            "text": "ready to eat"
+          },
+          {
+            "key": "C",
+            "text": "green and hard"
+          },
+          {
+            "key": "D",
+            "text": "frozen"
+          }
+        ],
+        "answer": "B",
+        "explanation": "'Ripe' olgun, yenmeye hazır demektir; olgun domates yumuşak ve kırmızıdır."
       }
     ]
   },
@@ -1554,6 +1930,266 @@ const READING_PRESETS = [
     ]
   },
   {
+    "id": "b1-spaced-repetition",
+    "level": "B1",
+    "shortTitle": "B1 • Aralıklı Tekrar",
+    "levelBadge": "B1 • Orta Seviye (Intermediate)",
+    "title": "Remembering New Words: The Power of Spaced Repetition",
+    "text": "Most language learners know the frustration of studying a list of words in the evening and forgetting half of them by the next morning. This is not a sign of a poor memory; it is simply how human memory works. In the 1880s, the German psychologist Hermann Ebbinghaus tested his own memory and found that we forget new information very quickly unless we review it. He described this pattern as the 'forgetting curve'. The good news is that each time we successfully recall a piece of information, it is forgotten more slowly. This is the idea behind spaced repetition: instead of studying a word ten times in one evening, you review it several times over longer and longer intervals, for example after one day, three days, a week and a month. Many studies have shown that spacing out reviews leads to better long-term memory than 'cramming', or studying everything at once. Testing yourself is also more effective than simply rereading. When you try to remember a meaning before you look at the answer, your brain works harder, and the memory becomes stronger. Digital flashcard apps use these principles to decide which words you should review each day.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What is the main idea of the passage?",
+        "options": [
+          {
+            "key": "A",
+            "text": "People with poor memories cannot learn languages."
+          },
+          {
+            "key": "B",
+            "text": "Studying for many hours in one evening is the best method."
+          },
+          {
+            "key": "C",
+            "text": "Reviewing information at increasing intervals helps us remember it longer."
+          },
+          {
+            "key": "D",
+            "text": "Ebbinghaus invented the first flashcard app."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Metin unutma eğrisini anlatıp aralıklı tekrarın uzun süreli hafızayı nasıl güçlendirdiğini açıklıyor."
+      },
+      {
+        "id": 2,
+        "prompt": "What did Ebbinghaus discover?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Adults remember more than children."
+          },
+          {
+            "key": "B",
+            "text": "Languages are easier to learn in the evening."
+          },
+          {
+            "key": "C",
+            "text": "We forget new information quickly unless we review it."
+          },
+          {
+            "key": "D",
+            "text": "Rereading is better than testing yourself."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'Found that we forget new information very quickly unless we review it' cümlesi bulguyu veriyor."
+      },
+      {
+        "id": 3,
+        "prompt": "Which review plan best follows the idea of spaced repetition?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Reviewing a word ten times in one evening."
+          },
+          {
+            "key": "B",
+            "text": "Reviewing all the words only on the day of the exam."
+          },
+          {
+            "key": "C",
+            "text": "Never reviewing a word after you learn it."
+          },
+          {
+            "key": "D",
+            "text": "Reviewing a word after one day, three days, a week and a month."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Metin aralıkların giderek uzamasını öneriyor ve örnek olarak 'after one day, three days, a week and a month' veriyor."
+      },
+      {
+        "id": 4,
+        "prompt": "Why is testing yourself more effective than rereading?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Testing takes less time than reading."
+          },
+          {
+            "key": "B",
+            "text": "Trying to recall the meaning makes the brain work harder and strengthens memory."
+          },
+          {
+            "key": "C",
+            "text": "Rereading is not allowed in most apps."
+          },
+          {
+            "key": "D",
+            "text": "Tests are always easier than reading."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'When you try to remember a meaning before you look at the answer, your brain works harder, and the memory becomes stronger' cümlesi gerekçeyi veriyor."
+      },
+      {
+        "id": 5,
+        "prompt": "In the text, the word 'cramming' means:",
+        "options": [
+          {
+            "key": "A",
+            "text": "studying a lot of information in a short time just before you need it"
+          },
+          {
+            "key": "B",
+            "text": "taking regular breaks while studying"
+          },
+          {
+            "key": "C",
+            "text": "studying with a group of friends"
+          },
+          {
+            "key": "D",
+            "text": "reading only easy texts"
+          }
+        ],
+        "answer": "A",
+        "explanation": "Metin 'cramming'i 'studying everything at once' (her şeyi bir kerede çalışmak) olarak açıklıyor; Türkçede 'son dakika ezberi'ne karşılık gelir."
+      }
+    ]
+  },
+  {
+    "id": "b1-volunteering",
+    "level": "B1",
+    "shortTitle": "B1 • Gönüllülük",
+    "levelBadge": "B1 • Orta Seviye (Intermediate)",
+    "title": "Why Volunteer?",
+    "text": "Every year, millions of people around the world give their time to help others without being paid. Some volunteers teach children to read, while others clean beaches, work in animal shelters or help older people with their shopping. Although the main aim of volunteering is to help the community, research suggests that volunteers themselves also benefit in many ways. First, volunteering can improve mental health. Helping others often gives people a sense of purpose and reduces feelings of loneliness, especially for those who have recently moved to a new city or retired from work. Second, it is an excellent way to develop practical skills. A university student who volunteers at a festival, for example, may learn how to solve problems, communicate with different people and work under pressure. Employers often value this kind of experience. Finally, volunteering helps people build new friendships with others who share their interests. However, experts advise choosing an activity that matches your schedule and abilities. If you take on too much, volunteering can become stressful rather than rewarding.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What is the main point of the passage?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Volunteering helps the community and also benefits the volunteers."
+          },
+          {
+            "key": "B",
+            "text": "Volunteers should always be paid for their work."
+          },
+          {
+            "key": "C",
+            "text": "Only retired people should volunteer."
+          },
+          {
+            "key": "D",
+            "text": "Volunteering is mainly useful for finding a job."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Metin gönüllülüğün topluma yardımının yanında gönüllülere de sağladığı faydaları sıralıyor."
+      },
+      {
+        "id": 2,
+        "prompt": "According to the text, how can volunteering improve mental health?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It helps people earn extra money."
+          },
+          {
+            "key": "B",
+            "text": "It allows people to sleep longer."
+          },
+          {
+            "key": "C",
+            "text": "It stops people from working too hard."
+          },
+          {
+            "key": "D",
+            "text": "It gives people a sense of purpose and reduces loneliness."
+          }
+        ],
+        "answer": "D",
+        "explanation": "'Helping others often gives people a sense of purpose and reduces feelings of loneliness' cümlesi bunu söylüyor."
+      },
+      {
+        "id": 3,
+        "prompt": "Why does the writer mention a university student at a festival?",
+        "options": [
+          {
+            "key": "A",
+            "text": "To show that festivals are often stressful."
+          },
+          {
+            "key": "B",
+            "text": "To show how volunteering can develop practical skills."
+          },
+          {
+            "key": "C",
+            "text": "To explain why students have little free time."
+          },
+          {
+            "key": "D",
+            "text": "To criticise employers who ignore experience."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Örnek, gönüllülüğün problem çözme ve iletişim gibi pratik beceriler kazandırdığını göstermek için veriliyor."
+      },
+      {
+        "id": 4,
+        "prompt": "What advice do experts give?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Volunteer in as many places as possible."
+          },
+          {
+            "key": "B",
+            "text": "Only volunteer during summer holidays."
+          },
+          {
+            "key": "C",
+            "text": "Choose an activity that matches your schedule and abilities."
+          },
+          {
+            "key": "D",
+            "text": "Avoid volunteering with people you do not know."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'Experts advise choosing an activity that matches your schedule and abilities' cümlesi tavsiyeyi veriyor."
+      },
+      {
+        "id": 5,
+        "prompt": "In the last sentence, 'rewarding' means:",
+        "options": [
+          {
+            "key": "A",
+            "text": "very expensive"
+          },
+          {
+            "key": "B",
+            "text": "extremely tiring"
+          },
+          {
+            "key": "C",
+            "text": "giving satisfaction"
+          },
+          {
+            "key": "D",
+            "text": "boring and slow"
+          }
+        ],
+        "answer": "C",
+        "explanation": "'Rewarding' tatmin edici, insana iyi hissettiren demektir; burada 'stressful'ın karşıtı olarak kullanılmış."
+      }
+    ]
+  },
+  {
     "id": "b2-ai-ethics",
     "level": "B2",
     "shortTitle": "B2 • Yapay Zeka & Algoritmik Etik",
@@ -2238,6 +2874,266 @@ const READING_PRESETS = [
     ]
   },
   {
+    "id": "b2-urban-heat-islands",
+    "level": "B2",
+    "shortTitle": "B2 • Kentsel Isı Adaları",
+    "levelBadge": "B2 • Yetkin (Upper-Intermediate)",
+    "title": "Why Cities Are Getting Hotter",
+    "text": "On a summer evening, the centre of a large city can be several degrees warmer than the countryside just a few kilometres away. This phenomenon is known as the urban heat island effect. It occurs mainly because cities replace natural vegetation with materials such as asphalt, concrete and brick, which absorb the sun's heat during the day and release it slowly at night. Tall buildings can also trap warm air and reduce wind flow, while cars, air conditioners and factories add further heat to the urban environment. The consequences go far beyond discomfort. During heatwaves, higher urban temperatures increase the risk of heat-related illness, particularly among older people and those with chronic health conditions. They also raise energy consumption, as more people rely on air conditioning, which in turn produces more waste heat and emissions. Fortunately, there are well-tested ways to cool cities down. Planting trees provides shade and releases moisture into the air, while parks create cooler zones in dense neighbourhoods. 'Green roofs', covered with plants, and 'cool roofs', painted in light colours that reflect sunlight, can significantly reduce the temperature of buildings. As climate change makes heatwaves more frequent, urban planners increasingly see such measures not as luxuries but as necessities.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What is the urban heat island effect?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cities being noticeably warmer than the surrounding countryside."
+          },
+          {
+            "key": "B",
+            "text": "Islands becoming hotter because of the sea."
+          },
+          {
+            "key": "C",
+            "text": "Countryside areas heating up faster than cities."
+          },
+          {
+            "key": "D",
+            "text": "The cooling effect of parks in summer."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Metin bunu şehir merkezinin birkaç kilometre ötedeki kırsaldan birkaç derece daha sıcak olması olarak tanımlıyor."
+      },
+      {
+        "id": 2,
+        "prompt": "Why do materials such as asphalt and concrete make cities warmer?",
+        "options": [
+          {
+            "key": "A",
+            "text": "They produce heat by themselves."
+          },
+          {
+            "key": "B",
+            "text": "They absorb heat during the day and release it slowly at night."
+          },
+          {
+            "key": "C",
+            "text": "They block sunlight completely."
+          },
+          {
+            "key": "D",
+            "text": "They make the wind stronger."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'Absorb the sun's heat during the day and release it slowly at night' ifadesi nedeni açıklıyor."
+      },
+      {
+        "id": 3,
+        "prompt": "According to the text, why can air conditioning make the problem worse?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It makes people feel colder outside."
+          },
+          {
+            "key": "B",
+            "text": "It reduces the number of trees."
+          },
+          {
+            "key": "C",
+            "text": "It reflects sunlight onto the streets."
+          },
+          {
+            "key": "D",
+            "text": "It produces more waste heat and emissions."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Klimaya artan ihtiyaç 'more waste heat and emissions' üretiyor; bu da sorunu besliyor."
+      },
+      {
+        "id": 4,
+        "prompt": "What is the difference between a green roof and a cool roof?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A green roof is painted green; a cool roof has air conditioners."
+          },
+          {
+            "key": "B",
+            "text": "A green roof is used only in winter; a cool roof only in summer."
+          },
+          {
+            "key": "C",
+            "text": "A green roof is covered with plants; a cool roof is painted a light colour to reflect sunlight."
+          },
+          {
+            "key": "D",
+            "text": "There is no difference; they are two names for the same thing."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Metin yeşil çatıyı bitkilerle kaplı, serin çatıyı ise güneş ışığını yansıtan açık renkli çatı olarak tanımlıyor."
+      },
+      {
+        "id": 5,
+        "prompt": "The final sentence suggests that cooling measures are now seen as:",
+        "options": [
+          {
+            "key": "A",
+            "text": "too expensive to be useful"
+          },
+          {
+            "key": "B",
+            "text": "only important for rich cities"
+          },
+          {
+            "key": "C",
+            "text": "less important than before"
+          },
+          {
+            "key": "D",
+            "text": "essential rather than optional"
+          }
+        ],
+        "answer": "D",
+        "explanation": "'Not as luxuries but as necessities' ifadesi bu önlemlerin artık zorunlu görüldüğünü anlatıyor."
+      }
+    ]
+  },
+  {
+    "id": "b2-fast-fashion",
+    "level": "B2",
+    "shortTitle": "B2 • Hızlı Moda",
+    "levelBadge": "B2 • Yetkin (Upper-Intermediate)",
+    "title": "The Hidden Cost of Fast Fashion",
+    "text": "Over the past few decades, clothing has become cheaper and more disposable than ever before. Many retailers now release new collections every few weeks, encouraging consumers to buy more items and wear them fewer times. This business model, known as fast fashion, has made trends accessible to millions of people, but it carries significant environmental and social costs. Producing textiles requires large amounts of water, energy and chemicals. Cotton, for instance, is a water-intensive crop, while synthetic fibres such as polyester are made from fossil fuels. The textile industry is also responsible for a considerable share of global greenhouse gas emissions, and much of the clothing it produces ends up in landfills or is burned within a short time of being bought. The human cost is equally troubling. To keep prices low, production is often outsourced to countries where wages are low and labour protections are weak. The collapse of the Rana Plaza factory building in Bangladesh in 2013, which killed more than 1,100 garment workers, drew global attention to unsafe working conditions in the industry. In response, some consumers are turning to second-hand shopping, clothing repair and rental services, while some governments are considering stricter rules on textile waste. Critics argue, however, that individual choices alone cannot solve a problem rooted in the economics of an entire industry.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What is 'fast fashion' according to the text?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A business model based on frequent new collections and cheap clothing."
+          },
+          {
+            "key": "B",
+            "text": "A type of sportswear designed for running."
+          },
+          {
+            "key": "C",
+            "text": "Clothing that is made by hand and lasts for years."
+          },
+          {
+            "key": "D",
+            "text": "A fashion show that takes place very quickly."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Metin hızlı modayı birkaç haftada bir yeni koleksiyon çıkarıp tüketiciyi daha çok almaya teşvik eden iş modeli olarak tanımlıyor."
+      },
+      {
+        "id": 2,
+        "prompt": "Why is polyester mentioned in the second paragraph?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because it requires more water than cotton."
+          },
+          {
+            "key": "B",
+            "text": "Because it is made from fossil fuels."
+          },
+          {
+            "key": "C",
+            "text": "Because it is the most expensive fibre."
+          },
+          {
+            "key": "D",
+            "text": "Because it cannot be burned."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'Synthetic fibres such as polyester are made from fossil fuels' cümlesi gerekçeyi veriyor."
+      },
+      {
+        "id": 3,
+        "prompt": "What does the example of Rana Plaza illustrate?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The unsafe working conditions in parts of the clothing industry."
+          },
+          {
+            "key": "B",
+            "text": "The success of clothing factories in Bangladesh."
+          },
+          {
+            "key": "C",
+            "text": "The popularity of second-hand shopping."
+          },
+          {
+            "key": "D",
+            "text": "The environmental damage caused by cotton farming."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Rana Plaza faciası, sektördeki güvensiz çalışma koşullarına dünyanın dikkatini çeken örnek olarak veriliyor."
+      },
+      {
+        "id": 4,
+        "prompt": "What do critics argue in the final sentence?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Consumers should stop buying clothes completely."
+          },
+          {
+            "key": "B",
+            "text": "Individual consumer choices are not enough to solve the problem."
+          },
+          {
+            "key": "C",
+            "text": "Governments should not regulate textile waste."
+          },
+          {
+            "key": "D",
+            "text": "Second-hand shopping has solved the problem."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Eleştirmenler sorunun tüm sektörün ekonomisine dayandığını, bu yüzden bireysel tercihlerin tek başına yetmeyeceğini söylüyor."
+      },
+      {
+        "id": 5,
+        "prompt": "In the text, the word 'disposable' is closest in meaning to:",
+        "options": [
+          {
+            "key": "A",
+            "text": "extremely valuable"
+          },
+          {
+            "key": "B",
+            "text": "easy to repair"
+          },
+          {
+            "key": "C",
+            "text": "designed to be thrown away after short use"
+          },
+          {
+            "key": "D",
+            "text": "made by machines"
+          }
+        ],
+        "answer": "C",
+        "explanation": "'Disposable' kısa süre kullanılıp atılmak üzere yapılan, kullan-at demektir."
+      }
+    ]
+  },
+  {
     "id": "c1-marine-ecosystems",
     "level": "C1",
     "shortTitle": "C1 • İklim Kriz & Okyanuslar",
@@ -2918,6 +3814,266 @@ const READING_PRESETS = [
         ],
         "answer": "A",
         "explanation": "'Compound' burada bir sorunu daha da ağırlaştırmak anlamındadır."
+      }
+    ]
+  },
+  {
+    "id": "c1-attention-economy",
+    "level": "C1",
+    "shortTitle": "C1 • Dikkat Ekonomisi",
+    "levelBadge": "C1 • İleri Düzey (Advanced Academic)",
+    "title": "The Attention Economy",
+    "text": "As early as 1971, the economist and cognitive scientist Herbert Simon observed that 'a wealth of information creates a poverty of attention'. Half a century later, his remark reads almost as a prophecy. In digital environments where content is abundant and effectively free, the scarce resource is no longer information but the finite capacity of human beings to attend to it. Consequently, many of the most profitable technology companies operate within what scholars term the attention economy: their revenue depends less on selling products to users than on capturing users' attention and selling access to it, chiefly through advertising. This business model creates powerful incentives to maximise engagement. Features such as infinite scrolling, autoplay and variable rewards, in which users never know whether the next refresh will bring something interesting, draw on well-documented principles of behavioural psychology. Critics contend that such designs exploit cognitive vulnerabilities and may contribute to fragmented concentration, although researchers continue to debate the strength of the evidence linking heavy technology use to measurable cognitive harm. Proposed responses range from the individual to the structural. At the individual level, users can disable notifications or set deliberate limits on their usage. At the structural level, some scholars advocate 'humane design' principles and regulatory frameworks that would require platforms to prioritise users' long-term well-being over short-term engagement metrics. Whether market incentives can be realigned in this way remains one of the defining questions of the digital age.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "According to the passage, what has become the scarce resource in digital environments?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Information."
+          },
+          {
+            "key": "B",
+            "text": "Advertising space."
+          },
+          {
+            "key": "C",
+            "text": "Technology companies."
+          },
+          {
+            "key": "D",
+            "text": "Human attention."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Metin kıt kaynağın artık bilgi değil, insanların sınırlı dikkat kapasitesi olduğunu söylüyor ('the finite capacity of human beings to attend to it')."
+      },
+      {
+        "id": 2,
+        "prompt": "How do companies in the attention economy mainly make money?",
+        "options": [
+          {
+            "key": "A",
+            "text": "By selling expensive devices to users."
+          },
+          {
+            "key": "B",
+            "text": "By charging users for every piece of content."
+          },
+          {
+            "key": "C",
+            "text": "By capturing users' attention and selling access to it, mostly through advertising."
+          },
+          {
+            "key": "D",
+            "text": "By selling users' devices to other companies."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'Their revenue depends less on selling products ... than on capturing users' attention and selling access to it, chiefly through advertising' cümlesi cevabı veriyor."
+      },
+      {
+        "id": 3,
+        "prompt": "Why does the author mention infinite scrolling and autoplay?",
+        "options": [
+          {
+            "key": "A",
+            "text": "As evidence that users prefer shorter content."
+          },
+          {
+            "key": "B",
+            "text": "As solutions to the problem of fragmented attention."
+          },
+          {
+            "key": "C",
+            "text": "As features that have been banned by regulators."
+          },
+          {
+            "key": "D",
+            "text": "As examples of design features that maximise engagement."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Bu özellikler etkileşimi en üst düzeye çıkarmak için kullanılan tasarım örnekleri olarak veriliyor."
+      },
+      {
+        "id": 4,
+        "prompt": "Which statement best reflects the author's view of the evidence about cognitive harm?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The evidence is still debated among researchers."
+          },
+          {
+            "key": "B",
+            "text": "It has been conclusively proven."
+          },
+          {
+            "key": "C",
+            "text": "It has been completely disproven."
+          },
+          {
+            "key": "D",
+            "text": "It is irrelevant to the discussion."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Yazar, yoğun teknoloji kullanımı ile bilişsel zarar arasındaki kanıtın gücünün hâlâ tartışıldığını belirtiyor ('researchers continue to debate')."
+      },
+      {
+        "id": 5,
+        "prompt": "In the passage, the word 'scarce' is closest in meaning to:",
+        "options": [
+          {
+            "key": "A",
+            "text": "freely available"
+          },
+          {
+            "key": "B",
+            "text": "limited in supply"
+          },
+          {
+            "key": "C",
+            "text": "highly valuable"
+          },
+          {
+            "key": "D",
+            "text": "easily replaced"
+          }
+        ],
+        "answer": "B",
+        "explanation": "'Scarce' az bulunan, kıt demektir; metinde 'abundant' (bol) kelimesinin karşıtı olarak kullanılıyor."
+      }
+    ]
+  },
+  {
+    "id": "c1-placebo-effect",
+    "level": "C1",
+    "shortTitle": "C1 • Plasebo Etkisi",
+    "levelBadge": "C1 • İleri Düzey (Advanced Academic)",
+    "title": "The Curious Power of Placebos",
+    "text": "In clinical research, a placebo is a treatment with no active ingredient, such as a sugar pill or a saline injection, given to a control group so that the genuine effects of a drug can be distinguished from other influences. Yet placebos are far from inert in their consequences. Patients who receive them frequently report measurable improvements, particularly for subjective symptoms such as pain, nausea and fatigue. This phenomenon, the placebo effect, is thought to arise from a combination of expectation, conditioning and the reassurance that comes from being cared for. Neuroimaging studies have shown, for instance, that placebo analgesia can be accompanied by changes in brain activity in regions involved in processing pain. The effect also has a less benign counterpart. In the nocebo effect, negative expectations produce adverse outcomes: patients warned about possible side effects sometimes report experiencing them even when they have received an inactive substance. More surprisingly, several studies have reported benefits from 'open-label' placebos, in which participants are told explicitly that they are receiving an inert pill. Such findings challenge the assumption that deception is necessary for a placebo to work. Nevertheless, researchers caution against overstating the phenomenon. Placebos do not shrink tumours or cure infections, and some apparent placebo responses reflect natural fluctuations in symptoms rather than any genuine effect. Understanding these limits is essential if the insights of placebo research are to be applied ethically in clinical practice.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Why are placebos used in clinical research?",
+        "options": [
+          {
+            "key": "A",
+            "text": "To replace real drugs that are too expensive."
+          },
+          {
+            "key": "B",
+            "text": "To cure infections without side effects."
+          },
+          {
+            "key": "C",
+            "text": "To distinguish a drug's real effects from other influences."
+          },
+          {
+            "key": "D",
+            "text": "To deceive patients about their treatment."
+          }
+        ],
+        "answer": "C",
+        "explanation": "İlk cümle plasebonun kontrol grubuna, ilacın gerçek etkisini diğer etkenlerden ayırt etmek için verildiğini söylüyor."
+      },
+      {
+        "id": 2,
+        "prompt": "For which kinds of symptoms is the placebo effect particularly noticeable?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Subjective symptoms such as pain, nausea and fatigue."
+          },
+          {
+            "key": "B",
+            "text": "Bacterial infections and tumours."
+          },
+          {
+            "key": "C",
+            "text": "Broken bones and injuries."
+          },
+          {
+            "key": "D",
+            "text": "Genetic conditions."
+          }
+        ],
+        "answer": "A",
+        "explanation": "'Particularly for subjective symptoms such as pain, nausea and fatigue' ifadesi cevabı veriyor."
+      },
+      {
+        "id": 3,
+        "prompt": "What is the nocebo effect?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A placebo that contains an active ingredient."
+          },
+          {
+            "key": "B",
+            "text": "The disappearance of side effects after treatment."
+          },
+          {
+            "key": "C",
+            "text": "A method of testing new drugs on animals."
+          },
+          {
+            "key": "D",
+            "text": "Negative expectations leading to adverse outcomes."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Metin nocebo etkisini 'negative expectations produce adverse outcomes' olarak tanımlıyor."
+      },
+      {
+        "id": 4,
+        "prompt": "Why are the findings on open-label placebos described as surprising?",
+        "options": [
+          {
+            "key": "A",
+            "text": "They show that placebos can cure serious diseases."
+          },
+          {
+            "key": "B",
+            "text": "They suggest a placebo can work even when patients know it is inactive."
+          },
+          {
+            "key": "C",
+            "text": "They prove that all placebo effects are imaginary."
+          },
+          {
+            "key": "D",
+            "text": "They show that patients prefer real drugs."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Katılımcılara hapın etkisiz olduğu açıkça söylendiği hâlde fayda görülmesi, aldatmanın şart olduğu varsayımını sarsıyor."
+      },
+      {
+        "id": 5,
+        "prompt": "In the passage, the word 'inert' is closest in meaning to:",
+        "options": [
+          {
+            "key": "A",
+            "text": "extremely dangerous"
+          },
+          {
+            "key": "B",
+            "text": "very expensive"
+          },
+          {
+            "key": "C",
+            "text": "having no active effect"
+          },
+          {
+            "key": "D",
+            "text": "newly discovered"
+          }
+        ],
+        "answer": "C",
+        "explanation": "'Inert' etkisiz, etken maddesi olmayan demektir; metinde 'no active ingredient' ifadesiyle aynı anlamda kullanılıyor."
       }
     ]
   }

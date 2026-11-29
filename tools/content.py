@@ -3,6 +3,7 @@
 
   python3 tools/content.py check                 -> tüm veri dosyalarını denetler (hata varsa çıkış kodu 1)
   python3 tools/content.py apply FIX.json EXTR.tsv -> bir içerik partisini uygular, sonra check çalıştırır
+  python3 tools/content.py reading-add NEW.json    -> data/reading.js'e yeni okuma metinleri ekler (doğru şık ilk sırada yazılır)
 
 FIX.json  : {"kelime": {"tr": "...", "ex": "...", "cloze_sent": "...", "cloze_word": "..."}}
             Her düzeltmede "_old" alanı varsa ({"tr": "eski"}) eski değer tutmuyorsa parti reddedilir.
@@ -324,7 +325,55 @@ def apply(fix_path, extr_path):
     sys.exit(1 if errors else 0)
 
 
+def reading_add(new_path):
+    """Yeni okuma metinlerini data/reading.js'e ekler.
+    NEW.json: [{id, level, shortTitle, title, text, questions: [{prompt, options: [doğru, yanlış, yanlış, yanlış], explanation}]}]
+    Her sorunun DOĞRU cevabı options listesinin İLK öğesi olarak yazılır; bu komut doğru şıkkı A-D arasında
+    dengeli bir yere taşır. Açıklamada şık harfi kullanma."""
+    import hashlib, subprocess
+    path = os.path.join(ROOT, 'data', 'reading.js')
+    src = open(path, encoding='utf-8').read()
+    head = src[:src.index('const READING_PRESETS = ') + len('const READING_PRESETS = ')]
+    js = ("const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);"
+          "vm.runInContext(fs.readFileSync(process.argv[1],'utf8').replace(/^const /gm,'var '),c);"
+          "process.stdout.write(JSON.stringify(c.READING_PRESETS))")
+    arr = json.loads(subprocess.run(['node', '-e', js, path], capture_output=True, text=True, check=True).stdout)
+    badge = {p['level']: p['levelBadge'] for p in arr}
+    counts = {L: 0 for L in 'ABCD'}
+    for p in arr:
+        for q in p['questions']:
+            counts[q['answer']] += 1
+    ids = {p['id'] for p in arr}
+    for n in json.load(open(new_path, encoding='utf-8')):
+        if n['id'] in ids:
+            sys.exit(f'reading-add: {n["id"]} zaten var')
+        qs = []
+        for k, q in enumerate(n['questions'], 1):
+            if len(q['options']) != 4 or len(set(q['options'])) != 4:
+                sys.exit(f'reading-add: {n["id"]} soru {k}: 4 farklı şık olmalı')
+            correct, others = q['options'][0], q['options'][1:]
+            lo = min(counts.values())
+            cands = [L for L in 'ABCD' if counts[L] == lo]
+            tgt = cands[int(hashlib.md5((n['id'] + str(k)).encode()).hexdigest(), 16) % len(cands)]
+            ti = 'ABCD'.index(tgt)
+            opts = others[:ti] + [correct] + others[ti:]
+            counts[tgt] += 1
+            qs.append({'id': k, 'prompt': q['prompt'], 'options': [{'key': L, 'text': t} for L, t in zip('ABCD', opts)],
+                       'answer': tgt, 'explanation': q['explanation']})
+        arr.append({'id': n['id'], 'level': n['level'], 'shortTitle': n['shortTitle'],
+                    'levelBadge': badge[n['level']], 'title': n['title'], 'text': n['text'], 'questions': qs})
+        ids.add(n['id'])
+    order = {'A1': 0, 'A2': 1, 'B1': 2, 'B2': 3, 'C1': 4}
+    arr.sort(key=lambda p: order[p['level']])
+    open(path, 'w', encoding='utf-8').write(head + json.dumps(arr, ensure_ascii=False, indent=2) + ';\n')
+    print(f'reading-add: toplam {len(arr)} metin, doğru şık dağılımı {counts}')
+    errors, _ = check()
+    sys.exit(1 if errors else 0)
+
+
 if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == 'reading-add':
+        reading_add(sys.argv[2])
     if len(sys.argv) >= 2 and sys.argv[1] == 'check':
         e, _ = check()
         sys.exit(1 if e else 0)
