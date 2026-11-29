@@ -3,12 +3,12 @@
   "short_name": "VoxLearn",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0c0406",
-  "theme_color": "#0c0406",
-  "description": "Üniversite Hazırlık & Akademik İngilizce Platformu",
+  "background_color": "#F7F6F2",
+  "theme_color": "#165B68",
+  "description": "Üniversite Hazırlık & Akademik İngilizce Çalışma Sistemi",
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23e11d48'/><text x='50' y='65' font-size='50' text-anchor='middle' fill='white'>V</text></svg>",
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23165B68'/><text x='50' y='67' font-size='52' font-family='Georgia,serif' font-weight='600' text-anchor='middle' fill='white'>V</text></svg>",
       "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
