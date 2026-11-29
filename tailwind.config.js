@@ -1,15 +1,15 @@
 /** VoxLearn - Tailwind derleme ayarı.
  * index.html'de yeni Tailwind sınıfı kullandıktan sonra tw.css'i yeniden üret:
- *   npx tailwindcss@3.4.17 -c tailwind.config.js -o tw.css --minify
+ *   npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind.input.css -o tw.css --minify
  */
 module.exports = {
   content: ['./index.html', './data/*.js'],
   safelist: [
-    // Okuma Laboratuvarı lazer butonları sınıfı JS içinde birleştirerek üretiyor
+    // Okuma Laboratuvarı lazer ve gramer gözlüğü butonları sınıfı JS içinde birleştirerek üretiyor
+    { pattern: /^(border|bg)-(sky|amber|purple|emerald|rose|cyan|teal)-(100|200|300|500|600|700)$/ },
     { pattern: /^(border|bg)-(blue|rose|emerald|amber)-500\/(50|20)$/ },
-    { pattern: /^text-(blue|rose|emerald|amber)-300$/ },
-    // Kelime Anatomisi kartları: `${c.title}/80`
-    { pattern: /^text-(blue|sky|rose|emerald)-300\/80$/ },
+    { pattern: /^text-(sky|amber|purple|emerald|rose|cyan|teal|blue)-(700|800|900|300)$/ },
+    { pattern: /^bg-(sky|amber|purple|emerald|rose|cyan)-(50|100)$/ },
   ],
   theme: { extend: {} },
   plugins: [],
