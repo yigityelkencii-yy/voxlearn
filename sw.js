@@ -1,5 +1,5 @@
 // VoxLearn Service Worker - Network-First Cache Strategy & PWA Support
-const CACHE_NAME = 'voxlearn-cache-v66';
+const CACHE_NAME = 'voxlearn-cache-v67';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -12,7 +12,8 @@ const ASSETS_TO_CACHE = [
   './data/senses.js',
   './data/grammar.js',
   './data/grammar-practice.js',
-  './data/patterns.js'
+  './data/patterns.js',
+  './data/reading.js'
 ];
 
 self.addEventListener('install', (event) => {

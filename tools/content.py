@@ -196,6 +196,51 @@ def check(verbose=True):
         if verbose:
             print(f'Anlam listesi: senses.js {len(ws)} kelime, enrich.js {len(ek)} kelime')
 
+    # data/reading.js: okuma metinleri ve soruları
+    reading_path = os.path.join(ROOT, 'data', 'reading.js')
+    if os.path.exists(reading_path):
+        import subprocess
+        js = ("const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);"
+              "vm.runInContext(fs.readFileSync(process.argv[1],'utf8').replace(/^const /gm,'var '),c);"
+              "process.stdout.write(JSON.stringify(c.READING_PRESETS))")
+        try:
+            rp = json.loads(subprocess.run(['node', '-e', js, reading_path], capture_output=True, text=True, check=True).stdout)
+        except Exception as e:
+            errors.append(f'reading: dosya okunamadı ({e})'); rp = []
+        seen_ids, dist, nq = set(), {L: 0 for L in 'ABCD'}, 0
+        order = ['A1', 'A2', 'B1', 'B2', 'C1']
+        last = -1
+        for p in rp:
+            pid = p.get('id', '?')
+            if pid in seen_ids: errors.append(f'reading: yinelenen id {pid}')
+            seen_ids.add(pid)
+            if p.get('level') not in order:
+                errors.append(f'reading: {pid} geçersiz seviye'); continue
+            if order.index(p['level']) < last: errors.append(f'reading: {pid} seviye sırası bozuk')
+            last = order.index(p['level'])
+            for f in ('shortTitle', 'levelBadge', 'title', 'text'):
+                if not str(p.get(f, '')).strip(): errors.append(f'reading: {pid} {f} boş')
+            qs = p.get('questions') or []
+            if len(qs) < 2: errors.append(f'reading: {pid} en az iki soru olmalı')
+            for q in qs:
+                nq += 1
+                keys = [o.get('key') for o in q.get('options', [])]
+                if keys != list('ABCD'): errors.append(f'reading: {pid} soru {q.get("id")} şıkları A-D olmalı')
+                texts = [o.get('text', '').strip() for o in q.get('options', [])]
+                if len(set(texts)) != len(texts) or not all(texts): errors.append(f'reading: {pid} soru {q.get("id")} boş ya da aynı şık var')
+                if q.get('answer') not in 'ABCD' or not q.get('answer'): errors.append(f'reading: {pid} soru {q.get("id")} cevap geçersiz')
+                else: dist[q['answer']] += 1
+                ex = q.get('explanation', '')
+                if not ex.strip(): errors.append(f'reading: {pid} soru {q.get("id")} açıklama boş')
+                if re.search(r"\b[A-D] (şık|seçene)|\b[A-D]['’]dır", ex): errors.append(f'reading: {pid} soru {q.get("id")} açıklamada şık harfi var (şık yeri değişince yanlış olur)')
+                if not str(q.get('prompt', '')).strip(): errors.append(f'reading: {pid} soru {q.get("id")} soru metni boş')
+        if nq and max(dist.values()) / nq > 0.35:
+            warns.append(f'reading: doğru şık dağılımı dengesiz {dist}')
+        if verbose:
+            from collections import Counter
+            lv = Counter(p.get('level') for p in rp)
+            print(f'Okuma: {len(rp)} metin, {nq} soru ' + ' '.join(f'{k} {lv[k]}' for k in order) + f' | doğru şık dağılımı {dist}')
+
     # data/patterns.js: kelime kartındaki "Kalıp" satırı
     try:
         import subprocess
