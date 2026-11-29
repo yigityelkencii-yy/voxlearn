@@ -534,6 +534,47 @@
     .card-flipper.vx-card-again { animation: vx-card-again .24s ease both; border-color: #c9988c !important; }
     #goalToast { bottom: 24px !important; }
 
+    /* Surface hierarchy: canvas < navigation < ordinary sheets < current exercise. */
+    body {
+      background:
+        radial-gradient(900px 520px at 12% -16%, rgba(255,255,255,.5), transparent 62%),
+        linear-gradient(140deg, #e6e5df 0%, #dcddda 100%) !important;
+    }
+    .bg-white { background-color: #f8f7f3 !important; }
+    [class*="bg-[#F7F6F2]"] { background-color: #efeee9 !important; }
+    [class*="bg-[#ECE9E1]"] { background-color: #e5e4de !important; }
+    [class*="bg-[#E5F0F2]"] { background-color: #deecea !important; }
+    [class*="border-[#DFDBD2]"], [class*="border-[#ECE9E1]"] { border-color: #d3d3cc !important; }
+    [class*="border-[#C5BFB3]"] { border-color: #bfc1ba !important; }
+    [class*="text-[#142330]"] { color: #243238 !important; }
+    [class*="text-[#465866]"] { color: #53646a !important; }
+    [class*="text-[#687885]"] { color: #6f7c80 !important; }
+    .btn-primary-glow, .vx-btn-primary, #fcControls button:last-child {
+      background-color: #39736f !important;
+      border-color: #39736f !important;
+      color: #fff !important;
+      box-shadow: 0 5px 12px rgba(57,115,111,.16) !important;
+    }
+    .btn-primary-glow:hover, .vx-btn-primary:hover, #fcControls button:last-child:hover { background-color: #2d605d !important; border-color: #2d605d !important; }
+    #fcControls button:first-child { background: #f8f7f3 !important; border-color: #d4aaa0 !important; color: #984c3e !important; }
+    #fcControls button:first-child:hover { background: #f5e9e5 !important; }
+    #fcProgressBarContainer { background: #d3d8d4 !important; }
+    #sectionSubNav .vx-subtab.active { color: #2f6966 !important; border-bottom-color: #2f6966 !important; }
+    .vx-site-header { box-shadow: 0 1px 0 rgba(39,50,56,.05); }
+    .vx-explore-header { border-bottom-color: #c9ccc6; }
+    .vx-explore-item { border-bottom-color: #cdd0ca; }
+    .vx-explore-item:hover { background: rgba(255,255,255,.28); }
+    #fcPlayArea { position: relative; }
+    #fcPlayArea::before {
+      content: '';
+      position: absolute;
+      inset: 40px -34px auto;
+      height: 280px;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(71,122,120,.13), transparent 68%);
+    }
+
     /* Dark is a true alternate canvas, not an inverted afterthought. */
     html[data-vx-theme="dark"] {
       --vx-ink: #e0e3de;
@@ -545,7 +586,12 @@
       --vx-coral: #d9a08a;
       --vx-sky: #2d383a;
     }
-    html[data-vx-theme="dark"] body { background: var(--vx-ground) !important; color: var(--vx-ink) !important; }
+    html[data-vx-theme="dark"] body {
+      background:
+        radial-gradient(760px 480px at 10% -16%, rgba(109,139,135,.12), transparent 66%),
+        linear-gradient(140deg, #1d2325 0%, #171c1e 100%) !important;
+      color: var(--vx-ink) !important;
+    }
     html[data-vx-theme="dark"] .vx-site-header,
     html[data-vx-theme="dark"] #sectionSubNav,
     html[data-vx-theme="dark"] #levelFilterBar { background: rgba(37,44,46,.95) !important; border-color: var(--vx-line) !important; }
@@ -556,10 +602,10 @@
     html[data-vx-theme="dark"] .vx-mobile-menu__links button,
     html[data-vx-theme="dark"] .vx-mobile-menu__tools button { color: var(--vx-ink); border-color: var(--vx-line); background: #2c3436; }
     html[data-vx-theme="dark"] .vx-explore-item:hover { background: rgba(255,255,255,.035); }
-    html[data-vx-theme="dark"] .bg-white,
+    html[data-vx-theme="dark"] .bg-white { background-color: #2b3436 !important; }
     html[data-vx-theme="dark"] [class*="bg-[#F7F6F2]"],
-    html[data-vx-theme="dark"] [class*="bg-[#FCFBF8]"],
-    html[data-vx-theme="dark"] [class*="bg-[#ECE9E1]"] { background-color: #2b3335 !important; }
+    html[data-vx-theme="dark"] [class*="bg-[#FCFBF8]"] { background-color: #242c2e !important; }
+    html[data-vx-theme="dark"] [class*="bg-[#ECE9E1]"] { background-color: #313b3d !important; }
     html[data-vx-theme="dark"] [class*="border-[#DFDBD2]"],
     html[data-vx-theme="dark"] [class*="border-[#ECE9E1]"],
     html[data-vx-theme="dark"] [class*="border-[#C5BFB3]"] { border-color: var(--vx-line) !important; }
@@ -567,10 +613,16 @@
     html[data-vx-theme="dark"] [class*="text-[#465866]"],
     html[data-vx-theme="dark"] [class*="text-[#687885]"] { color: var(--vx-muted) !important; }
     html[data-vx-theme="dark"] .card-flipper { box-shadow: 0 14px 32px rgba(0,0,0,.22) !important; }
-    html[data-vx-theme="dark"] .card-front { background: #252c2e !important; border-color: var(--vx-line) !important; }
-    html[data-vx-theme="dark"] .card-back { background: #202729 !important; border-color: var(--vx-line) !important; }
+    html[data-vx-theme="dark"] .card-front { background: #2b3436 !important; border-color: var(--vx-line) !important; }
+    html[data-vx-theme="dark"] .card-back { background: #222a2c !important; border-color: var(--vx-line) !important; }
     html[data-vx-theme="dark"] .btn-glass-subtle,
     html[data-vx-theme="dark"] .vx-btn-secondary { background: #2c3436 !important; border-color: var(--vx-line) !important; color: var(--vx-ink) !important; }
+    html[data-vx-theme="dark"] .btn-primary-glow,
+    html[data-vx-theme="dark"] .vx-btn-primary,
+    html[data-vx-theme="dark"] #fcControls button:last-child { background-color: #548984 !important; border-color: #548984 !important; }
+    html[data-vx-theme="dark"] #fcControls button:first-child { background: #2b3436 !important; border-color: #875f57 !important; color: #e5ada0 !important; }
+    html[data-vx-theme="dark"] #fcProgressBarContainer { background: #3b4748 !important; }
+    html[data-vx-theme="dark"] #fcPlayArea::before { background: radial-gradient(ellipse at center, rgba(115,166,158,.12), transparent 68%); }
     .rounded-2xl { border-radius: 10px !important; }
     .rounded-xl { border-radius: 8px !important; }
     @media (max-width: 760px) {
