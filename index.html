@@ -600,16 +600,27 @@
     html[data-vx-theme="dark"] .vx-mobile-menu__links button,
     html[data-vx-theme="dark"] .vx-mobile-menu__tools button { color: var(--vx-ink); border-color: var(--vx-line); background: #293234; }
     html[data-vx-theme="dark"] .vx-explore-item:hover { background: rgba(255,255,255,.035); }
-    html[data-vx-theme="dark"] .bg-white { background-color: #293234 !important; }
+    /* Tailwind emits both bg-white and bg-white/opacity variants; neither may stay white in dark mode. */
+    html[data-vx-theme="dark"] [class*="bg-white"] { background-color: #293234 !important; }
     html[data-vx-theme="dark"] [class*="bg-[#F7F6F2]"],
     html[data-vx-theme="dark"] [class*="bg-[#FCFBF8]"] { background-color: #202729 !important; }
     html[data-vx-theme="dark"] [class*="bg-[#ECE9E1]"] { background-color: #333e40 !important; }
+    html[data-vx-theme="dark"] [class*="bg-[#EAF5F0]"] { background-color: #243832 !important; }
+    html[data-vx-theme="dark"] [class*="bg-[#FAEEEC]"],
+    html[data-vx-theme="dark"] [class*="bg-[#FCEEEE]"] { background-color: #392a29 !important; }
+    html[data-vx-theme="dark"] [class*="bg-[#FDF4E7]"] { background-color: #352f22 !important; }
+    html[data-vx-theme="dark"] [class*="bg-[#EEF2F6]"] { background-color: #29313a !important; }
     html[data-vx-theme="dark"] [class*="border-[#DFDBD2]"],
     html[data-vx-theme="dark"] [class*="border-[#ECE9E1]"],
     html[data-vx-theme="dark"] [class*="border-[#C5BFB3]"] { border-color: var(--vx-line) !important; }
     html[data-vx-theme="dark"] [class*="text-[#142330]"] { color: var(--vx-ink) !important; }
     html[data-vx-theme="dark"] [class*="text-[#465866]"],
     html[data-vx-theme="dark"] [class*="text-[#687885]"] { color: var(--vx-muted) !important; }
+    html[data-vx-theme="dark"] input,
+    html[data-vx-theme="dark"] textarea,
+    html[data-vx-theme="dark"] select { background-color: #1d2426 !important; color: var(--vx-ink) !important; border-color: var(--vx-line) !important; }
+    html[data-vx-theme="dark"] input::placeholder,
+    html[data-vx-theme="dark"] textarea::placeholder { color: #87928f !important; }
     html[data-vx-theme="dark"] .card-flipper { box-shadow: 0 14px 32px rgba(0,0,0,.22) !important; }
     html[data-vx-theme="dark"] .card-front { background: #2d3739 !important; border-color: #465253 !important; }
     html[data-vx-theme="dark"] .card-back { background: #252e30 !important; border-color: var(--vx-line) !important; }
