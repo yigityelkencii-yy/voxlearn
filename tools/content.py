@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""VoxLearn içerik aracı (site bunu yüklemez; yalnız geliştirme için).
+
+  python3 tools/content.py check                 -> tüm veri dosyalarını denetler (hata varsa çıkış kodu 1)
+  python3 tools/content.py apply FIX.json EXTR.tsv -> bir içerik partisini uygular, sonra check çalıştırır
+
+FIX.json  : {"kelime": {"tr": "...", "ex": "...", "cloze_sent": "...", "cloze_word": "..."}}
+            Her düzeltmede "_old" alanı varsa ({"tr": "eski"}) eski değer tutmuyorsa parti reddedilir.
+EXTR.tsv  : kelime<TAB>örnek cümlenin Türkçesi   (data/ex-tr.js'e yazılır; mevcut çeviri varsa üzerine yazar)
+
+data/ex-tr.js her çeviriyi İngilizce cümlenin parmak iziyle (vxHash) saklar; cümle sonradan değişirse
+çeviri sitede gösterilmez ve check bunu hata olarak bildirir.
+"""
+import json, re, sys, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WORDS = os.path.join(ROOT, 'data', 'words.js')
+EXTR = os.path.join(ROOT, 'data', 'ex-tr.js')
+ENRICH = os.path.join(ROOT, 'data', 'enrich.js')
+PATTERNS = os.path.join(ROOT, 'data', 'patterns.js')
+
+
+def vx_hash(s):
+    """FNV-1a 32 bit, kod noktaları üzerinden; data/ex-tr.js içindeki vxHash ile aynı."""
+    h = 0x811c9dc5
+    for ch in s:
+        h ^= ord(ch)
+        h = (h * 0x01000193) & 0xffffffff
+    return base36(h)
+
+
+def base36(n):
+    d = '0123456789abcdefghijklmnopqrstuvwxyz'
+    out = ''
+    while True:
+        n, r = divmod(n, 36)
+        out = d[r] + out
+        if n == 0:
+            return out
+
+
+# ---------- okuma / yazma ----------
+def load_words():
+    s = open(WORDS, encoding='utf-8').read()
+    i, j = s.index('['), s.rindex(']')
+    return s[:i], json.loads(s[i:j + 1]), s[j + 1:]
+
+
+def save_words(head, arr, tail):
+    open(WORDS, 'w', encoding='utf-8').write(head + json.dumps(arr, ensure_ascii=False) + tail)
+
+
+EXTR_HEAD = '''/* VoxLearn - kelime kartı örnek cümlelerinin Türkçe çevirileri.
+ * ÜRETİLEN DOSYA: elle değil, `python3 tools/content.py apply ...` ile güncelle.
+ * Biçim: "kelime": ["İngilizce cümlenin parmak izi", "Türkçe çeviri"].
+ * Parmak izi tutmazsa (cümle değişmişse) çeviri gösterilmez. enrich.js bundan sonra yüklenir ve önceliklidir.
+ */
+function vxHash(s) {
+  let h = 0x811c9dc5;
+  for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(36);
+}
+const EX_TR = {
+'''
+EXTR_TAIL = '''};
+
+(function applyExampleTranslations() {
+  if (typeof allWords === 'undefined') return;
+  for (const w of allWords) {
+    const e = EX_TR[w.w];
+    if (e && !w.exTr && w.ex && e[0] === vxHash(w.ex)) w.exTr = e[1];
+  }
+})();
+'''
+
+
+def load_extr():
+    if not os.path.exists(EXTR):
+        return {}
+    s = open(EXTR, encoding='utf-8').read()
+    body = s[s.index('const EX_TR = {') + len('const EX_TR = {'):s.index('\n};')]
+    return json.loads('{' + body.strip().rstrip(',') + '}') if body.strip() else {}
+
+
+def save_extr(d, order):
+    lines = []
+    for w in order:
+        if w in d:
+            lines.append(json.dumps(w, ensure_ascii=False) + ': ' + json.dumps(d[w], ensure_ascii=False))
+    open(EXTR, 'w', encoding='utf-8').write(EXTR_HEAD + ',\n'.join(lines) + '\n' + EXTR_TAIL)
+
+
+def enrich_keys():
+    s = open(ENRICH, encoding='utf-8').read()
+    return set(re.findall(r'^  "([^"]+)": \{', s, re.M))
+
+
+def js_object_keys(path, var):
+    s = open(path, encoding='utf-8').read()
+    start = s.index(var)
+    return set(re.findall(r'^\s*["\']?([^"\'\n:]+?)["\']?\s*:', s[start:], re.M))
+
+
+# ---------- denetim ----------
+TR_UPPER_OK = re.compile(r'^[\"“\'‘(¿¡0-9A-ZÇĞİÖŞÜÂÎÛ]')
+WORD_RE = re.compile(r"[A-Za-zÇĞİÖŞÜçğıöşüâîû']+")
+
+
+def check(verbose=True):
+    errors, warns = [], []
+    _, words, _ = load_words()
+    by = {}
+    for w in words:
+        k = w.get('w')
+        if k in by:
+            errors.append(f'words: yinelenen kelime "{k}"')
+        by[k] = w
+        for f in ('pos', 'lvl', 'tr', 'ex', 'cloze_sent', 'cloze_word'):
+            if not str(w.get(f, '')).strip():
+                errors.append(f'words: "{k}" alanı boş: {f}')
+        cs, cw, ex = w.get('cloze_sent', ''), w.get('cloze_word', ''), w.get('ex', '')
+        if cs.count('___') != 1:
+            errors.append(f'words: "{k}" cloze_sent içinde tam bir ___ olmalı')
+        elif cs.replace('___', cw) != ex:
+            warns.append(f'words: "{k}" cloze_sent + cloze_word örnek cümleyi vermiyor')
+        if '  ' in ex or ex != ex.strip():
+            errors.append(f'words: "{k}" örnek cümlede fazla boşluk')
+
+    ek = enrich_keys()
+    for k in ek:
+        if k not in by:
+            errors.append(f'enrich: "{k}" allWords içinde yok')
+
+    extr = load_extr()
+    for k, v in extr.items():
+        if k not in by:
+            errors.append(f'ex-tr: "{k}" allWords içinde yok'); continue
+        if not (isinstance(v, list) and len(v) == 2):
+            errors.append(f'ex-tr: "{k}" biçim hatalı'); continue
+        h, t = v
+        ex = by[k]['ex']
+        if h != vx_hash(ex):
+            errors.append(f'ex-tr: "{k}" örnek cümle değişmiş, çeviri eski kaldı')
+        if not t or t != t.strip() or '  ' in t:
+            errors.append(f'ex-tr: "{k}" boş ya da fazla boşluklu çeviri')
+            continue
+        if not TR_UPPER_OK.match(t):
+            errors.append(f'ex-tr: "{k}" çeviri büyük harfle başlamıyor: {t}')
+        end_en, end_tr = ex.rstrip('"\'”’)')[-1:], t.rstrip('"\'”’)')[-1:]
+        if end_en in '?!' and end_tr != end_en:
+            errors.append(f'ex-tr: "{k}" noktalama uyuşmuyor ({end_en}): {t}')
+        if end_tr not in '.?!…':
+            errors.append(f'ex-tr: "{k}" çeviri noktalama ile bitmiyor: {t}')
+        if t == ex:
+            errors.append(f'ex-tr: "{k}" çeviri İngilizceyle aynı')
+        en_tokens = {x.lower() for x in WORD_RE.findall(ex) if len(x) > 3}
+        tr_tokens = [x.lower() for x in WORD_RE.findall(t)]
+        if tr_tokens:
+            same = sum(1 for x in tr_tokens if x in en_tokens)
+            if same / len(tr_tokens) > 0.4:
+                warns.append(f'ex-tr: "{k}" çeviri İngilizce kalmış olabilir: {t}')
+
+    try:
+        for k in js_object_keys(PATTERNS, 'WORD_PATTERNS'):
+            pass
+    except Exception as e:
+        warns.append(f'patterns: okunamadı ({e})')
+
+    # kapsam raporu
+    n = len(words)
+    have = sum(1 for w in words if w['w'] in extr or w['w'] in ek)
+    lv = {}
+    for w in words:
+        a = lv.setdefault(w['lvl'], [0, 0]); a[1] += 1
+        if w['w'] in extr or w['w'] in ek:
+            a[0] += 1
+    if verbose:
+        print(f'Örnek cümle çevirisi: {have}/{n}  ' + '  '.join(f'{k} {v[0]}/{v[1]}' for k, v in sorted(lv.items())))
+        for x in warns[:40]:
+            print('UYARI', x)
+        if len(warns) > 40:
+            print(f'... {len(warns) - 40} uyarı daha')
+        for x in errors:
+            print('HATA ', x)
+        print(f'{len(errors)} hata, {len(warns)} uyarı')
+    return errors, warns
+
+
+# ---------- parti uygulama ----------
+def apply(fix_path, extr_path):
+    head, words, tail = load_words()
+    by = {w['w']: w for w in words}
+    fixes = json.load(open(fix_path, encoding='utf-8')) if fix_path and fix_path != '-' else {}
+    for k, f in fixes.items():
+        if k not in by:
+            sys.exit(f'FIX: "{k}" yok')
+        old = f.pop('_old', {})
+        for of, ov in old.items():
+            if by[k].get(of) != ov:
+                sys.exit(f'FIX: "{k}".{of} beklenen eski değer değil: {by[k].get(of)!r}')
+        for fld, val in f.items():
+            if fld not in ('tr', 'ex', 'cloze_sent', 'cloze_word', 'colloc', 'syn', 'pos'):
+                sys.exit(f'FIX: "{k}" bilinmeyen alan {fld}')
+            by[k][fld] = val
+        if 'ex' in f and not ('cloze_sent' in f):
+            cw = by[k]['cloze_word']
+            if f['ex'].count(cw) != 1:
+                sys.exit(f'FIX: "{k}" yeni ex için cloze_sent de verilmeli')
+            by[k]['cloze_sent'] = f['ex'].replace(cw, '___')
+    extr = load_extr()
+    ek = enrich_keys()
+    added = 0
+    if extr_path and extr_path != '-':
+        for ln, line in enumerate(open(extr_path, encoding='utf-8'), 1):
+            line = line.rstrip('\n')
+            if not line.strip():
+                continue
+            if line.count('\t') != 1:
+                sys.exit(f'EXTR satır {ln}: tam bir TAB olmalı: {line}')
+            k, t = line.split('\t')
+            if k not in by:
+                sys.exit(f'EXTR satır {ln}: "{k}" yok')
+            if k in ek:
+                continue  # enrich.js kendi çevirisini taşıyor
+            extr[k] = [vx_hash(by[k]['ex']), t.strip()]
+            added += 1
+    # düzeltilen cümlelerin eski çevirilerini tazele (aynı metin kalırsa hash güncellenmez -> check yakalar)
+    save_words(head, words, tail)
+    save_extr(extr, [w['w'] for w in words])
+    print(f'{len(fixes)} düzeltme, {added} çeviri yazıldı')
+    errors, _ = check()
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) >= 2 and sys.argv[1] == 'check':
+        e, _ = check()
+        sys.exit(1 if e else 0)
+    if len(sys.argv) == 4 and sys.argv[1] == 'apply':
+        apply(sys.argv[2], sys.argv[3])
+    print(__doc__)
+    sys.exit(2)

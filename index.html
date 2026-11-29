@@ -3772,6 +3772,7 @@
   <!-- Global JavaScript Logic -->
   <script src="data/words.js"></script>
   <script src="data/extras.js"></script>
+  <script src="data/ex-tr.js"></script>
   <script src="data/enrich.js"></script>
   <script src="data/grammar.js"></script>
   <script src="data/grammar-practice.js"></script>
@@ -6455,7 +6456,7 @@
       } else if (tab === 'note') {
         content.innerHTML = `
           <div class="text-[10px] font-mono tracking-widest text-[#945610] uppercase mb-1 font-bold">Kullanım Notu:</div>
-          <div class="p-2.5 rounded-lg bg-yellow-500/10 border border-yellow-500/25 text-yellow-100 leading-relaxed text-xs sm:text-sm">${escapeHtmlAttr(card.note || '')}</div>
+          <div class="p-2.5 rounded-lg bg-[#FDF4E7] border border-[#EDD0A5] text-[#142330] leading-relaxed text-xs sm:text-sm">${escapeHtmlAttr(card.note || '')}</div>
         `;
       } else if (tab === 'syn') {
         content.innerHTML = `
@@ -8087,7 +8088,7 @@
 
         const awlBadge = item.isAwl ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FAEEEC] text-[#9E3F2E] border border-[#E8C2B9] font-mono">AWL</span>` : '';
         const customBadge = item.isCustom ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FDF4E7] text-[#945610] border border-[#EDD0A5] font-mono">⭐ Özel</span>` : '';
-        const compBadge = item.isComprehensive ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-500/10 text-teal-300 border border-teal-500/20 font-mono">Çeviri</span>` : '';
+        const compBadge = item.isComprehensive ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#E5F0F2] text-[#165B68] border border-[#BBD6DC] font-mono">Çeviri</span>` : '';
         const deleteBtn = item.isCustom ? `
           <button onclick="deleteCustomWord(this.dataset.word)" data-word="${item.w.replace(/"/g, '&quot;')}" title="Özel Kelimeyi Sil" class="text-[#B03535] hover:text-[#9E3F2E] transition p-1 rounded hover:bg-[#0F4550]/10">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
@@ -8098,7 +8099,7 @@
           <button onclick="addComprehensiveWordToDeck(this.dataset.word, this.dataset.pos, this.dataset.tr)" 
                   data-word="${item.w.replace(/"/g, '&quot;')}" data-pos="${item.pos.replace(/"/g, '&quot;')}" data-tr="${item.tr.replace(/"/g, '&quot;')}"
                   title="${isAlreadySaved ? 'Kelimelerinizde kayıtlı' : 'Bu kelimeyi kişisel çalışma kartlarınıza ekleyin'}"
-                  class="text-[11px] px-2 py-0.5 rounded-lg ${isAlreadySaved ? 'bg-[#EAF5F0] text-[#1B6B4A] border border-[#B5DEC9]' : 'bg-teal-500/15 text-teal-300 hover:bg-teal-500/25 border border-teal-500/30'} transition flex items-center gap-1 font-medium shadow-sm ml-auto">
+                  class="text-[11px] px-2 py-0.5 rounded-lg ${isAlreadySaved ? 'bg-[#EAF5F0] text-[#1B6B4A] border border-[#B5DEC9]' : 'bg-[#E5F0F2] text-[#165B68] hover:bg-[#d6e8eb] border border-[#BBD6DC]'} transition flex items-center gap-1 font-medium shadow-sm ml-auto">
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${isAlreadySaved ? 'M5 13l4 4L19 7' : 'M12 4v16m8-8H4'}"></path></svg>
             <span>${isAlreadySaved ? 'Kartlarımda' : 'Kelimelerime Ekle'}</span>
           </button>
@@ -8127,7 +8128,7 @@
             ${item.ex ? `<div class="word-ex mt-2 pt-2 border-t border-[#ECE9E1] text-xs text-[#465866] font-light"><span class="text-[#687885] font-medium">Örnek:</span> "${highlightSearchTerm(item.ex, q)}"</div>` : ''}
             ${item.exTr ? `<div class="mt-0.5 text-[11px] text-[#687885] italic">${escapeHtmlAttr(item.exTr)}</div>` : ''}
             ${Array.isArray(item.senses) && item.senses.length ? `<details class="mt-2 rounded-lg bg-sky-500/[0.06] border border-[#BBD6DC] px-2.5 py-1.5"><summary class="cursor-pointer text-[11px] font-mono font-semibold text-[#165B68] select-none">Tüm anlamlar (${item.senses.length})</summary><div class="pt-2">${renderSensesHtml(item)}</div></details>` : ''}
-            ${item.note ? `<div class="mt-2 p-2 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-[11px] text-yellow-100 leading-snug"><span class="text-[#945610] font-bold">Not:</span> ${escapeHtmlAttr(item.note)}</div>` : ''}
+            ${item.note ? `<div class="mt-2 p-2 rounded-lg bg-[#FDF4E7] border border-[#EDD0A5] text-[11px] text-[#142330] leading-snug"><span class="text-[#945610] font-bold">Not:</span> ${escapeHtmlAttr(item.note)}</div>` : ''}
             ${item.syn ? `<div class="mt-1.5 text-[11px] font-mono text-[#465866]"><span class="text-[#687885]">Eş Anlam:</span> ${highlightSearchTerm(item.syn, q)}</div>` : ''}
             ${item.colloc ? `<div class="mt-2 pt-1.5 border-t border-[#ECE9E1] flex flex-wrap items-center gap-1"><span class="text-[10px] font-mono text-[#687885] mr-0.5">Kalıp:</span>${formatCollocationPillsHtml(item.colloc)}</div>` : ''}
             ${item.fam && Object.keys(item.fam).length >= 2 ? `<div class="mt-1.5 flex flex-wrap items-center gap-1"><span class="text-[10px] font-mono text-[#687885] mr-0.5">Aile:</span>${formatWordFamilyPillsHtml(item.fam, item.w)}</div>` : ''}
