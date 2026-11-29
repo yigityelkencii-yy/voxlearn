@@ -340,6 +340,361 @@ const WORD_SENSES = {
       { p: "verb", tr: "(dosya) kaydetmek", d: "Bilgisayarda bir dosyayı saklamak.", ex: "Don't forget to save your work.", exTr: "Çalışmanı kaydetmeyi unutma." },
       { p: "verb", tr: "(sporda) kurtarış yapmak", d: "Kalecinin golü önlemesi.", ex: "The goalkeeper saved the penalty.", exTr: "Kaleci penaltıyı kurtardı." }
     ]
+  },
+  "sound": {
+    senses: [
+      { p: "noun", tr: "ses", d: "Kulakla duyulan her şey.", ex: "I heard a strange sound outside.", exTr: "Dışarıda tuhaf bir ses duydum." },
+      { p: "verb", tr: "kulağa ... gelmek, ... gibi görünmek", d: "Duyduğun ya da okuduğun şey hakkında izlenim bildirir; ardından sıfat ya da 'like' gelir.", ex: "That sounds like a great idea.", exTr: "Bu harika bir fikir gibi görünüyor." },
+      { p: "adjective", tr: "sağlam, mantıklı, güvenilir", d: "Sağlıklı, kusursuz ya da akla yatkın; 'sound advice' yerinde öğüt demektir.", ex: "She gave me some sound advice.", exTr: "Bana çok yerinde öğütler verdi." }
+    ],
+    note: "'Safe and sound' kalıbı 'sağ salim' demektir: They arrived home safe and sound."
+  },
+  "file": {
+    senses: [
+      { p: "noun", tr: "dosya, klasör", d: "Belgelerin tutulduğu kap ya da bilgisayardaki kayıt.", ex: "Save the file before you close it.", exTr: "Kapatmadan önce dosyayı kaydet." },
+      { p: "verb", tr: "(resmî olarak) sunmak, açmak", d: "Şikâyet, dava ya da başvuruyu resmî yoldan yapmak.", ex: "She filed a complaint against the company.", exTr: "Şirket hakkında şikâyette bulundu." },
+      { p: "noun", tr: "törpü", d: "Tırnak ya da metal düzeltmek için kullanılan pürüzlü alet.", ex: "She used a nail file.", exTr: "Tırnak törpüsü kullandı." },
+      { p: "phrase", tr: "in single file: tek sıra hâlinde", d: "Birbiri ardına dizilerek.", ex: "The children walked in single file.", exTr: "Çocuklar tek sıra hâlinde yürüdü." }
+    ]
+  },
+  "iron": {
+    senses: [
+      { p: "noun", tr: "demir", d: "Sert, gri metal; kanda da bulunan mineral.", ex: "Spinach is rich in iron.", exTr: "Ispanak demir açısından zengindir." },
+      { p: "noun", tr: "ütü", d: "Kıyafetleri düzeltmek için kullanılan ısınan alet.", ex: "Be careful, the iron is hot.", exTr: "Dikkat et, ütü sıcak." },
+      { p: "verb", tr: "ütülemek", d: "Kıyafetin kırışıklarını ütüyle gidermek.", ex: "I need to iron my shirt.", exTr: "Gömleğimi ütülemem gerekiyor." }
+    ],
+    note: "Okunuşu /ˈaɪən/; 'r' sesi neredeyse duyulmaz. 'Iron out' mecazen sorunları gidermek demektir."
+  },
+  "lead": {
+    senses: [
+      { p: "verb", tr: "yönetmek, liderlik etmek; önden gitmek (/liːd/)", d: "Bir grubu yönlendirmek ya da yol göstermek.", ex: "She led the team for five years.", exTr: "Takımı beş yıl yönetti." },
+      { p: "verb", tr: "lead to: yol açmak, neden olmak", d: "Bir sonuca götürmek.", ex: "Stress can lead to health problems.", exTr: "Stres sağlık sorunlarına yol açabilir." },
+      { p: "noun", tr: "önde olma, liderlik", d: "Yarışta ya da maçta önde olma durumu.", ex: "Our team took the lead in the second half.", exTr: "Takımımız ikinci yarıda öne geçti." },
+      { p: "noun", tr: "kurşun (metal) (/led/)", d: "Ağır, yumuşak, zehirli metal.", ex: "Old water pipes were often made of lead.", exTr: "Eski su boruları çoğunlukla kurşundan yapılırdı." }
+    ],
+    note: "Fiil düzensizdir: lead – led – led. Metal anlamındaki 'lead' /led/ okunur, 'led' (fiilin geçmişi) ile aynı sesi verir."
+  },
+  "mine": {
+    senses: [
+      { p: "pronoun", tr: "benimki", d: "Bana ait olanı gösterir; ardından isim gelmez.", ex: "Is this bag yours or mine?", exTr: "Bu çanta seninki mi benimki mi?" },
+      { p: "noun", tr: "maden ocağı", d: "Kömür, altın vb. çıkarılan yer.", ex: "His grandfather worked in a coal mine.", exTr: "Büyükbabası bir kömür madeninde çalışmış." },
+      { p: "noun", tr: "mayın", d: "Toprağa gömülen, basınca patlayan bomba.", ex: "The area is still full of mines.", exTr: "Bölge hâlâ mayınlarla dolu." }
+    ],
+    note: "'A friend of mine' (bir arkadaşım) kalıbında da 'mine' kullanılır: She is a friend of mine."
+  },
+  "nail": {
+    senses: [
+      { p: "noun", tr: "çivi", d: "Tahtaya çekiçle çakılan sivri metal.", ex: "He hit the nail with a hammer.", exTr: "Çiviye çekiçle vurdu." },
+      { p: "noun", tr: "tırnak", d: "El ve ayak parmaklarının ucundaki sert tabaka.", ex: "Stop biting your nails!", exTr: "Tırnaklarını yemeyi bırak!" },
+      { p: "verb", tr: "çivilemek", d: "Bir şeyi çiviyle tutturmak.", ex: "They nailed the sign to the door.", exTr: "Tabelayı kapıya çivilediler." }
+    ],
+    note: "'Hit the nail on the head' deyimi 'tam üstüne basmak, tam isabet etmek' demektir."
+  },
+  "court": {
+    senses: [
+      { p: "noun", tr: "mahkeme", d: "Davaların görüldüğü yer ya da yargı kurumu.", ex: "The case will go to court next month.", exTr: "Dava gelecek ay mahkemeye gidecek." },
+      { p: "noun", tr: "kort, saha", d: "Tenis, basketbol gibi sporların oynandığı alan.", ex: "They play tennis on the court every Sunday.", exTr: "Her pazar kortta tenis oynuyorlar." },
+      { p: "noun", tr: "saray, saray halkı", d: "Bir kralın ya da kraliçenin yaşadığı yer ve çevresi.", ex: "The poet lived at the royal court.", exTr: "Şair kraliyet sarayında yaşadı." }
+    ]
+  },
+  "tear": {
+    senses: [
+      { p: "noun", tr: "gözyaşı (/tɪə/)", d: "Ağlarken gözden akan damla; 'in tears' ağlayarak.", ex: "She was in tears after the film.", exTr: "Filmden sonra gözyaşlarına boğulmuştu." },
+      { p: "verb", tr: "yırtmak, yırtılmak (/teə/)", d: "Kâğıt ya da kumaşı çekerek parçalamak.", ex: "Be careful not to tear the page.", exTr: "Sayfayı yırtmamaya dikkat et." },
+      { p: "noun", tr: "yırtık (/teə/)", d: "Kumaşta ya da kâğıtta oluşan yarık.", ex: "There's a tear in your jacket.", exTr: "Ceketinde bir yırtık var." }
+    ],
+    note: "Aynı yazılır, farklı okunur: gözyaşı /tɪə/, yırtmak /teə/. Fiil düzensizdir: tear – tore – torn."
+  },
+  "novel": {
+    senses: [
+      { p: "noun", tr: "roman", d: "Uzun kurgusal anlatı kitabı.", ex: "She is reading a novel by Orhan Pamuk.", exTr: "Orhan Pamuk'un bir romanını okuyor." },
+      { p: "adjective", tr: "yeni, özgün, alışılmamış", d: "Daha önce görülmemiş, yenilikçi.", ex: "The researchers used a novel approach.", exTr: "Araştırmacılar yeni bir yaklaşım kullandı." }
+    ],
+    note: "Akademik metinlerde 'novel' çoğunlukla 'yeni, özgün' sıfatıdır; 'roman' sanılmamalı."
+  },
+  "sole": {
+    senses: [
+      { p: "adjective", tr: "tek, biricik", d: "Yalnızca bir tane olan.", ex: "She was the sole survivor of the crash.", exTr: "Kazadan sağ kurtulan tek kişi oydu." },
+      { p: "noun", tr: "taban (ayak, ayakkabı)", d: "Ayağın ya da ayakkabının alt yüzü.", ex: "The soles of my shoes are worn out.", exTr: "Ayakkabılarımın tabanları aşınmış." },
+      { p: "noun", tr: "dil balığı", d: "Yassı bir deniz balığı.", ex: "We ordered grilled sole.", exTr: "Izgara dil balığı sipariş ettik." }
+    ]
+  },
+  "grave": {
+    senses: [
+      { p: "noun", tr: "mezar", d: "Ölünün gömüldüğü yer.", ex: "They put flowers on his grave.", exTr: "Mezarına çiçek koydular." },
+      { p: "adjective", tr: "ciddi, vahim", d: "Çok önemli ve endişe verici.", ex: "The patient is in grave danger.", exTr: "Hasta ciddi tehlike altında." }
+    ]
+  },
+  "scale": {
+    senses: [
+      { p: "noun", tr: "ölçek, boyut", d: "Bir şeyin büyüklüğü; 'on a large scale' büyük çapta.", ex: "The project was carried out on a large scale.", exTr: "Proje büyük çapta yürütüldü." },
+      { p: "noun", tr: "tartı, terazi (scales)", d: "Ağırlık ölçme aleti.", ex: "Put the flour on the kitchen scales.", exTr: "Unu mutfak terazisine koy." },
+      { p: "noun", tr: "derecelendirme, cetvel", d: "Bir ölçme sistemi: 1'den 10'a kadar gibi.", ex: "On a scale of 1 to 10, how happy are you?", exTr: "1'den 10'a kadar bir ölçekte ne kadar mutlusun?" },
+      { p: "noun", tr: "(balık) pul", d: "Balığın derisini kaplayan ince sert parçalar.", ex: "Remove the scales before cooking the fish.", exTr: "Balığı pişirmeden önce pullarını temizle." }
+    ]
+  },
+  "spell": {
+    senses: [
+      { p: "verb", tr: "hecelemek, harf harf söylemek", d: "Bir kelimenin harflerini sırayla söylemek ya da yazmak.", ex: "How do you spell your surname?", exTr: "Soyadını nasıl heceliyorsun?" },
+      { p: "noun", tr: "büyü", d: "Sihirli söz ya da etki.", ex: "The witch cast a spell on the prince.", exTr: "Cadı prense büyü yaptı." },
+      { p: "noun", tr: "kısa dönem, süre", d: "Belirli bir hava ya da durumun sürdüğü dönem.", ex: "We had a cold spell in April.", exTr: "Nisanda kısa bir soğuk hava dönemi yaşadık." }
+    ]
+  },
+  "cell": {
+    senses: [
+      { p: "noun", tr: "hücre (canlı)", d: "Canlıların en küçük yapı birimi.", ex: "The human body has trillions of cells.", exTr: "İnsan vücudunda trilyonlarca hücre vardır." },
+      { p: "noun", tr: "(hapishane) hücre, koğuş", d: "Mahkûmun kaldığı küçük oda.", ex: "The prisoner was taken back to his cell.", exTr: "Mahkûm hücresine geri götürüldü." },
+      { p: "noun", tr: "cep telefonu (ABD)", d: "Amerikan İngilizcesinde 'cell phone' ya da kısaca 'cell'.", ex: "Call me on my cell.", exTr: "Beni cep telefonumdan ara." },
+      { p: "noun", tr: "pil, hücre (enerji)", d: "Elektrik üreten birim: solar cell = güneş pili.", ex: "Solar cells turn sunlight into electricity.", exTr: "Güneş pilleri güneş ışığını elektriğe dönüştürür." }
+    ]
+  },
+  "trip": {
+    senses: [
+      { p: "noun", tr: "gezi, yolculuk", d: "Kısa seyahat; 'business trip' iş seyahati.", ex: "We went on a school trip to the museum.", exTr: "Müzeye okul gezisine gittik." },
+      { p: "verb", tr: "tökezlemek, takılmak (trip over)", d: "Ayağı bir şeye takılıp sendelemek.", ex: "I tripped over the cable and fell.", exTr: "Kabloya takılıp düştüm." }
+    ],
+    note: "'Trip' kısa bir gezidir; 'travel' genel olarak seyahat etmek, 'journey' ise A noktasından B noktasına yolculuktur."
+  },
+  "cover": {
+    senses: [
+      { p: "verb", tr: "örtmek, kaplamak", d: "Bir şeyin üstünü kapatmak.", ex: "Snow covered the whole city.", exTr: "Kar bütün şehri kapladı." },
+      { p: "noun", tr: "kapak; örtü", d: "Kitabın kapağı ya da bir şeyi örten şey.", ex: "Don't judge a book by its cover.", exTr: "Bir kitabı kapağına bakarak yargılama." },
+      { p: "verb", tr: "kapsamak, ele almak", d: "Bir konuyu ya da alanı içermek.", ex: "The course covers basic grammar.", exTr: "Kurs temel dilbilgisini kapsıyor." },
+      { p: "verb", tr: "(masrafı) karşılamak; haberini yapmak", d: "Parayı yetirmek ya da bir olayı haber olarak izlemek.", ex: "Will $100 cover the cost?", exTr: "100 dolar masrafı karşılar mı?" }
+    ]
+  },
+  "check": {
+    senses: [
+      { p: "verb", tr: "kontrol etmek", d: "Doğru ya da güvenli olup olmadığına bakmak.", ex: "Check your answers before you hand in the test.", exTr: "Sınavı teslim etmeden önce cevaplarını kontrol et." },
+      { p: "noun", tr: "hesap (restoran, ABD)", d: "Amerikan İngilizcesinde 'bill'.", ex: "Could we have the check, please?", exTr: "Hesabı alabilir miyiz, lütfen?" },
+      { p: "noun", tr: "çek (ABD yazımı)", d: "Banka çeki; İngiliz İngilizcesinde 'cheque' yazılır.", ex: "He paid by check.", exTr: "Çekle ödedi." },
+      { p: "phrasal", tr: "check in / check out: giriş / çıkış yapmak", d: "Otel ya da havaalanında kayıt işlemleri.", ex: "We checked in at the hotel at noon.", exTr: "Öğlen otele giriş yaptık." }
+    ]
+  },
+  "face": {
+    senses: [
+      { p: "noun", tr: "yüz", d: "Başın ön kısmı.", ex: "She has a friendly face.", exTr: "Sevimli bir yüzü var." },
+      { p: "verb", tr: "karşı karşıya olmak, yüzleşmek", d: "Bir sorun ya da zorlukla karşılaşmak.", ex: "The company is facing serious problems.", exTr: "Şirket ciddi sorunlarla karşı karşıya." },
+      { p: "verb", tr: "-e bakmak (yön)", d: "Bir şeyin belirli bir yöne dönük olması.", ex: "Our hotel room faced the sea.", exTr: "Otel odamız denize bakıyordu." },
+      { p: "phrase", tr: "face to face: yüz yüze", d: "Doğrudan, aynı ortamda.", ex: "We need to talk face to face.", exTr: "Yüz yüze konuşmamız gerekiyor." }
+    ]
+  },
+  "hand": {
+    senses: [
+      { p: "noun", tr: "el", d: "Kolun ucundaki parmaklı kısım.", ex: "Raise your hand if you know the answer.", exTr: "Cevabı biliyorsan elini kaldır." },
+      { p: "verb", tr: "vermek, uzatmak", d: "Bir şeyi elden ele vermek.", ex: "Could you hand me the salt?", exTr: "Tuzu bana uzatır mısın?" },
+      { p: "noun", tr: "yardım (give a hand)", d: "'Give someone a hand' birine yardım etmek demektir.", ex: "Can you give me a hand with these boxes?", exTr: "Bu kutular için bana yardım eder misin?" },
+      { p: "noun", tr: "(saat) akrep, yelkovan", d: "Saatin ibresi.", ex: "The hour hand is on the three.", exTr: "Akrep üçün üzerinde." }
+    ],
+    note: "'On the other hand' (öte yandan) karşılaştırma yaparken kullanılan bağlaçtır."
+  },
+  "head": {
+    senses: [
+      { p: "noun", tr: "baş, kafa", d: "Vücudun en üst kısmı.", ex: "He hit his head on the door.", exTr: "Kafasını kapıya çarptı." },
+      { p: "noun", tr: "başkan, yönetici, müdür", d: "Bir kurumun ya da bölümün başındaki kişi.", ex: "She is the head of the science department.", exTr: "Fen bölümünün başkanı o." },
+      { p: "verb", tr: "-e doğru gitmek (head for)", d: "Bir yöne yönelmek.", ex: "Let's head home before it gets dark.", exTr: "Hava kararmadan eve doğru yola çıkalım." },
+      { p: "verb", tr: "başını çekmek, yönetmek", d: "Bir grubu ya da kurumu yönetmek.", ex: "The project is headed by a young scientist.", exTr: "Projeyi genç bir bilim insanı yönetiyor." }
+    ]
+  },
+  "land": {
+    senses: [
+      { p: "noun", tr: "kara", d: "Yeryüzünün denizle kaplı olmayan kısmı.", ex: "After ten days at sea, they saw land.", exTr: "Denizde on günün ardından karayı gördüler." },
+      { p: "noun", tr: "arazi, toprak", d: "Sahip olunan ya da tarım yapılan yer.", ex: "The family owns a lot of land.", exTr: "Ailenin çok arazisi var." },
+      { p: "verb", tr: "(uçak) inmek", d: "Havadan yere inmek.", ex: "Our plane landed in Ankara at 8 p.m.", exTr: "Uçağımız akşam 8'de Ankara'ya indi." }
+    ]
+  },
+  "leave": {
+    senses: [
+      { p: "verb", tr: "ayrılmak, çıkmak", d: "Bir yerden gitmek.", ex: "The train leaves at six.", exTr: "Tren altıda kalkıyor." },
+      { p: "verb", tr: "bırakmak; unutmak", d: "Bir şeyi bir yerde bırakmak ya da yanına almayı unutmak.", ex: "I left my phone at home.", exTr: "Telefonumu evde unuttum." },
+      { p: "verb", tr: "terk etmek; bırakmak (iş, okul)", d: "Bir kişiden ya da kurumdan ayrılmak.", ex: "She left her job last year.", exTr: "Geçen yıl işinden ayrıldı." },
+      { p: "noun", tr: "izin (iş)", d: "İşe gitmeden geçirilen resmî süre.", ex: "He is on sick leave this week.", exTr: "Bu hafta hastalık izninde." }
+    ],
+    note: "Düzensiz fiil: leave – left – left. 'Leave alone' birini rahat bırakmak demektir."
+  },
+  "left": {
+    senses: [
+      { p: "adjective / noun", tr: "sol", d: "Sağın karşıtı yön.", ex: "Take the second street on the left.", exTr: "Soldaki ikinci sokağa gir." },
+      { p: "adjective", tr: "kalan, artan (be left)", d: "Bir şey kullanıldıktan sonra geriye kalan.", ex: "There's no milk left.", exTr: "Hiç süt kalmamış." },
+      { p: "verb", tr: "ayrıldı; bıraktı (leave'in geçmişi)", d: "'Leave' fiilinin geçmiş zaman ve üçüncü hâli.", ex: "He left the room without a word.", exTr: "Tek kelime etmeden odadan çıktı." }
+    ]
+  },
+  "note": {
+    senses: [
+      { p: "noun", tr: "not", d: "Kısa yazılı mesaj ya da hatırlatma.", ex: "I left a note on the fridge.", exTr: "Buzdolabına bir not bıraktım." },
+      { p: "noun", tr: "banknot, kâğıt para", d: "İngiliz İngilizcesinde kâğıt para; ABD'de 'bill'.", ex: "He paid with a twenty-pound note.", exTr: "Yirmi sterlinlik bir banknotla ödedi." },
+      { p: "noun", tr: "nota", d: "Müzikte bir ses ya da onun işareti.", ex: "She can sing very high notes.", exTr: "Çok yüksek notalara çıkabiliyor." },
+      { p: "verb", tr: "dikkat etmek, belirtmek", d: "Bir şeyi fark edip önemine işaret etmek.", ex: "Please note that the office closes at five.", exTr: "Ofisin beşte kapandığını lütfen dikkate alın." }
+    ]
+  },
+  "place": {
+    senses: [
+      { p: "noun", tr: "yer", d: "Herhangi bir mekân ya da konum.", ex: "This is a great place for a picnic.", exTr: "Burası piknik için harika bir yer." },
+      { p: "noun", tr: "ev (gündelik dil)", d: "Birinin oturduğu yer.", ex: "Let's meet at my place.", exTr: "Bende buluşalım." },
+      { p: "noun", tr: "sıra, derece", d: "Yarışmadaki sıralama: first place = birincilik.", ex: "She finished in first place.", exTr: "Birinci oldu." },
+      { p: "verb", tr: "koymak, yerleştirmek", d: "Bir şeyi dikkatle bir yere koymak.", ex: "Place the cups on the table.", exTr: "Fincanları masaya koy." }
+    ],
+    note: "'Take place' (gerçekleşmek, düzenlenmek) çok sık kullanılır: The concert will take place on Friday."
+  },
+  "power": {
+    senses: [
+      { p: "noun", tr: "güç, kuvvet", d: "Bir şeyi yapabilme gücü ya da etkisi.", ex: "Money gives people power.", exTr: "Para insanlara güç verir." },
+      { p: "noun", tr: "elektrik, enerji", d: "Makineleri çalıştıran enerji; 'power cut' elektrik kesintisi.", ex: "There was a power cut last night.", exTr: "Dün gece elektrik kesintisi oldu." },
+      { p: "noun", tr: "iktidar, yönetim", d: "Bir ülkeyi yönetme gücü.", ex: "The party came to power in 2002.", exTr: "Parti 2002'de iktidara geldi." }
+    ]
+  },
+  "press": {
+    senses: [
+      { p: "verb", tr: "basmak, bastırmak", d: "Bir düğmeye ya da yüzeye bastırmak.", ex: "Press the green button to start.", exTr: "Başlamak için yeşil düğmeye bas." },
+      { p: "noun", tr: "basın (the press)", d: "Gazeteler, dergiler ve gazeteciler.", ex: "The minister spoke to the press.", exTr: "Bakan basına açıklama yaptı." },
+      { p: "verb", tr: "ısrar etmek, baskı yapmak (press for)", d: "Bir şeyi elde etmek için zorlamak.", ex: "The workers are pressing for higher pay.", exTr: "İşçiler daha yüksek ücret için baskı yapıyor." }
+    ]
+  },
+  "sign": {
+    senses: [
+      { p: "noun", tr: "işaret, belirti", d: "Bir şeyin varlığını gösteren iz.", ex: "A high temperature is a sign of infection.", exTr: "Yüksek ateş enfeksiyon belirtisidir." },
+      { p: "noun", tr: "tabela, levha", d: "Üzerinde bilgi yazan pano.", ex: "The sign says 'No parking'.", exTr: "Tabelada 'Park yapılmaz' yazıyor." },
+      { p: "verb", tr: "imzalamak", d: "Belgeye adını yazmak.", ex: "Please sign here.", exTr: "Lütfen buraya imza atın." },
+      { p: "noun", tr: "işaret (dili, el hareketi)", d: "Anlam taşıyan el hareketi; 'sign language' işaret dili.", ex: "She is learning sign language.", exTr: "İşaret dili öğreniyor." }
+    ],
+    note: "'İmza' isim olarak 'signature'dır; 'sign' fiildir: Sign the form. / Your signature is missing."
+  },
+  "stand": {
+    senses: [
+      { p: "verb", tr: "ayakta durmak; ayağa kalkmak (stand up)", d: "Ayakları üzerinde dik durmak.", ex: "We had to stand on the bus.", exTr: "Otobüste ayakta durmak zorunda kaldık." },
+      { p: "verb", tr: "dayanmak, katlanmak (can't stand)", d: "Olumsuz cümlelerde 'hiç sevmemek, tahammül edememek'.", ex: "I can't stand loud music.", exTr: "Yüksek sesli müziğe dayanamıyorum." },
+      { p: "noun", tr: "stant, tezgâh", d: "Fuarda ya da pazarda satış yeri.", ex: "We visited every stand at the book fair.", exTr: "Kitap fuarındaki her standı gezdik." },
+      { p: "verb", tr: "(bir şeyi) temsil etmek (stand for)", d: "Bir kısaltmanın açılımı olmak.", ex: "UN stands for United Nations.", exTr: "UN, Birleşmiş Milletler'in kısaltmasıdır." }
+    ],
+    note: "Düzensiz fiil: stand – stood – stood."
+  },
+  "stick": {
+    senses: [
+      { p: "noun", tr: "sopa, değnek, baston", d: "İnce uzun tahta parçası.", ex: "The old man walked with a stick.", exTr: "Yaşlı adam bastonla yürüyordu." },
+      { p: "verb", tr: "yapıştırmak, yapışmak", d: "Bir şeyi tutkal vb. ile bir yüzeye tutturmak.", ex: "Stick the stamp on the envelope.", exTr: "Pulu zarfa yapıştır." },
+      { p: "verb", tr: "takılıp kalmak", d: "Hareket edemez hâle gelmek; 'be stuck' sıkışmak.", ex: "The door is stuck.", exTr: "Kapı sıkışmış." },
+      { p: "phrasal", tr: "stick to: -e bağlı kalmak", d: "Bir plandan ya da kuraldan ayrılmamak.", ex: "Let's stick to the plan.", exTr: "Plana bağlı kalalım." }
+    ],
+    note: "Düzensiz fiil: stick – stuck – stuck."
+  },
+  "term": {
+    senses: [
+      { p: "noun", tr: "terim", d: "Belirli bir alanda kullanılan özel kelime.", ex: "'Photosynthesis' is a scientific term.", exTr: "'Fotosentez' bilimsel bir terimdir." },
+      { p: "noun", tr: "dönem (okul, görev)", d: "Okul yılının bölümleri ya da görev süresi.", ex: "The summer term starts in April.", exTr: "Yaz dönemi nisanda başlıyor." },
+      { p: "noun", tr: "terms: şartlar, koşullar", d: "Bir anlaşmanın maddeleri.", ex: "Read the terms and conditions carefully.", exTr: "Şartları ve koşulları dikkatle okuyun." },
+      { p: "phrase", tr: "in terms of: açısından", d: "Bir şeyi belirli bir yönüyle ele alırken.", ex: "In terms of price, this phone is the best.", exTr: "Fiyat açısından en iyi telefon bu." }
+    ],
+    note: "'Be on good terms with' birisiyle arası iyi olmak demektir."
+  },
+  "trade": {
+    senses: [
+      { p: "noun", tr: "ticaret", d: "Mal ve hizmetlerin alım satımı.", ex: "Trade between the two countries has grown.", exTr: "İki ülke arasındaki ticaret büyüdü." },
+      { p: "noun", tr: "zanaat, meslek", d: "El becerisi gerektiren iş: marangozluk, elektrikçilik vb.", ex: "He is a plumber by trade.", exTr: "Mesleği tesisatçılık." },
+      { p: "verb", tr: "takas etmek, değiş tokuş yapmak", d: "Bir şeyi başka bir şeyle değiştirmek.", ex: "I traded my old bike for a guitar.", exTr: "Eski bisikletimi bir gitarla takas ettim." }
+    ]
+  },
+  "type": {
+    senses: [
+      { p: "noun", tr: "tür, tip", d: "Belirli özellikleri paylaşan grup.", ex: "What type of music do you like?", exTr: "Ne tür müzik seversin?" },
+      { p: "verb", tr: "(klavyede) yazmak", d: "Bilgisayar ya da daktiloda yazı yazmak.", ex: "She can type very fast.", exTr: "Klavyede çok hızlı yazabiliyor." },
+      { p: "phrase", tr: "not my type: tarzım değil", d: "Gündelik dilde 'benim zevkime uygun değil'.", ex: "He's nice, but he's not my type.", exTr: "İyi biri ama benim tarzım değil." }
+    ]
+  },
+  "account": {
+    senses: [
+      { p: "noun", tr: "(banka, kullanıcı) hesap", d: "Bankada ya da bir sitede açılan hesap.", ex: "I opened a bank account.", exTr: "Bir banka hesabı açtım." },
+      { p: "noun", tr: "anlatım, açıklama", d: "Bir olayın sözlü ya da yazılı anlatımı.", ex: "He gave a detailed account of the accident.", exTr: "Kazayı ayrıntılı bir şekilde anlattı." },
+      { p: "phrase", tr: "take into account: hesaba katmak", d: "Bir şeyi karar verirken göz önünde bulundurmak.", ex: "We must take the weather into account.", exTr: "Havayı hesaba katmalıyız." },
+      { p: "phrasal", tr: "account for: oluşturmak; açıklamak", d: "Bir bütünün belirli bir kısmını oluşturmak ya da bir şeyin nedenini açıklamak.", ex: "Women account for 60% of our students.", exTr: "Öğrencilerimizin %60'ını kadınlar oluşturuyor." }
+    ],
+    note: "'On account of' resmî dilde 'yüzünden, nedeniyle' demektir: The match was cancelled on account of the rain."
+  },
+  "balance": {
+    senses: [
+      { p: "noun", tr: "denge", d: "Düşmeden durabilme ya da iki şey arasındaki eşitlik.", ex: "She lost her balance and fell.", exTr: "Dengesini kaybedip düştü." },
+      { p: "noun", tr: "bakiye", d: "Hesapta kalan para miktarı.", ex: "Check your balance before you pay.", exTr: "Ödeme yapmadan önce bakiyeni kontrol et." },
+      { p: "verb", tr: "dengelemek", d: "İki şeyi uyumlu hâle getirmek.", ex: "It's hard to balance work and family life.", exTr: "İş ve aile hayatını dengelemek zor." }
+    ],
+    note: "'Work-life balance' iş ile özel hayat arasındaki dengedir."
+  },
+  "deal": {
+    senses: [
+      { p: "noun", tr: "anlaşma", d: "İki taraf arasında varılan uzlaşma.", ex: "They made a deal to share the costs.", exTr: "Masrafları paylaşmak için anlaştılar." },
+      { p: "phrasal", tr: "deal with: ilgilenmek, ele almak", d: "Bir sorunu ya da kişiyi çözmek, yönetmek.", ex: "I'll deal with this problem tomorrow.", exTr: "Bu sorunla yarın ilgileneceğim." },
+      { p: "phrase", tr: "a great deal (of): çok, büyük miktarda", d: "Sayılamayan isimlerle 'çok' anlamında.", ex: "She spends a great deal of time reading.", exTr: "Okumaya çok zaman ayırıyor." },
+      { p: "verb", tr: "(kâğıt) dağıtmak", d: "İskambil kartlarını oyunculara vermek.", ex: "It's your turn to deal.", exTr: "Kartları dağıtma sırası sende." }
+    ],
+    note: "'Big deal!' alaycı bir şekilde 'Ne olmuş yani!' demektir. Düzensiz fiil: deal – dealt – dealt."
+  },
+  "due": {
+    senses: [
+      { p: "adjective", tr: "(belirli zamanda) olması beklenen", d: "Gelmesi, olması ya da teslim edilmesi gereken.", ex: "The train is due at 10:30.", exTr: "Trenin 10.30'da gelmesi bekleniyor." },
+      { p: "adjective", tr: "(ödemesi, teslimi) gereken", d: "Son tarihi gelmiş ödeme ya da ödev.", ex: "The essay is due on Friday.", exTr: "Kompozisyonun son teslim günü cuma." },
+      { p: "phrase", tr: "due to: -den dolayı, yüzünden", d: "Bir şeyin nedenini belirtir.", ex: "The flight was cancelled due to fog.", exTr: "Uçuş sis nedeniyle iptal edildi." }
+    ]
+  },
+  "even": {
+    senses: [
+      { p: "adverb", tr: "bile, hatta", d: "Beklenmeyen bir durumu vurgular.", ex: "Even my grandmother uses a smartphone.", exTr: "Büyükannem bile akıllı telefon kullanıyor." },
+      { p: "adverb", tr: "(karşılaştırmada) daha da", d: "Karşılaştırma sıfatından önce vurgu yapar.", ex: "Today is even colder than yesterday.", exTr: "Bugün dünden de soğuk." },
+      { p: "adjective", tr: "çift (sayı)", d: "İkiye tam bölünen sayı; tek sayı 'odd'.", ex: "2, 4 and 6 are even numbers.", exTr: "2, 4 ve 6 çift sayılardır." },
+      { p: "adjective", tr: "düz, eşit, dengeli", d: "Pürüzsüz ya da eşit dağılmış.", ex: "The score is now even.", exTr: "Skor artık eşit." }
+    ],
+    note: "'Even if' (-se bile) varsayım, 'even though' (-diği hâlde) gerçek durum bildirir."
+  },
+  "firm": {
+    senses: [
+      { p: "noun", tr: "firma, şirket", d: "Özellikle hukuk ya da danışmanlık şirketi.", ex: "She works for a law firm.", exTr: "Bir hukuk firmasında çalışıyor." },
+      { p: "adjective", tr: "sağlam, sert", d: "Kolay bükülmeyen ya da yerinden oynamayan.", ex: "This mattress is too firm for me.", exTr: "Bu yatak bana fazla sert." },
+      { p: "adjective", tr: "kararlı, kesin", d: "Görüşünden ya da kararından dönmeyen.", ex: "Parents need to be firm with children.", exTr: "Anne babalar çocuklara karşı kararlı olmalı." }
+    ]
+  },
+  "just": {
+    senses: [
+      { p: "adverb", tr: "az önce, henüz", d: "Present perfect ile 'çok kısa süre önce'.", ex: "I've just finished my homework.", exTr: "Ödevimi az önce bitirdim." },
+      { p: "adverb", tr: "sadece, yalnızca", d: "'Only' anlamında.", ex: "It's just a small problem.", exTr: "Sadece küçük bir sorun." },
+      { p: "adverb", tr: "tam, tamamen", d: "Tam olarak, kesinlikle.", ex: "This dress is just right for you.", exTr: "Bu elbise tam sana göre." },
+      { p: "adjective", tr: "adil, hakkaniyetli", d: "Resmî dilde 'fair' anlamında.", ex: "They fought for a just cause.", exTr: "Haklı bir dava uğruna savaştılar." }
+    ],
+    note: "'Just in case' (ne olur ne olmaz) çok sık kullanılır: Take an umbrella, just in case."
+  },
+  "patient": {
+    senses: [
+      { p: "noun", tr: "hasta", d: "Doktorun tedavi ettiği kişi.", ex: "The doctor sees thirty patients a day.", exTr: "Doktor günde otuz hasta muayene ediyor." },
+      { p: "adjective", tr: "sabırlı", d: "Beklemeye ya da zorluğa sakin katlanan.", ex: "Be patient, the bus will come soon.", exTr: "Sabırlı ol, otobüs birazdan gelir." }
+    ],
+    note: "Sabır isim olarak 'patience'tır: You need a lot of patience to teach children."
+  },
+  "odd": {
+    senses: [
+      { p: "adjective", tr: "tuhaf, garip", d: "Alışılmadık, beklenmedik.", ex: "It's odd that she hasn't called.", exTr: "Aramamış olması tuhaf." },
+      { p: "adjective", tr: "tek (sayı)", d: "İkiye tam bölünmeyen sayı.", ex: "1, 3 and 5 are odd numbers.", exTr: "1, 3 ve 5 tek sayılardır." },
+      { p: "adjective", tr: "eşi olmayan, teki kayıp", d: "Bir çiftin yalnız kalmış parçası.", ex: "I always lose odd socks in the wash.", exTr: "Yıkamada hep çorapların teki kayboluyor." },
+      { p: "phrase", tr: "the odd one out: farklı olan", d: "Bir gruptaki uymayan öğe.", ex: "Find the odd one out: apple, pear, carrot.", exTr: "Farklı olanı bul: elma, armut, havuç." }
+    ]
+  },
+  "plot": {
+    senses: [
+      { p: "noun", tr: "olay örgüsü", d: "Bir romanın ya da filmin olaylarının akışı.", ex: "The film has a very simple plot.", exTr: "Filmin çok basit bir olay örgüsü var." },
+      { p: "noun / verb", tr: "komplo; komplo kurmak", d: "Gizli ve kötü niyetli plan.", ex: "They were plotting against the king.", exTr: "Krala karşı komplo kuruyorlardı." },
+      { p: "noun", tr: "arsa, küçük toprak parçası", d: "Ev yapmak ya da ekim için ayrılmış toprak.", ex: "They bought a plot of land near the sea.", exTr: "Denizin yakınında bir arsa aldılar." },
+      { p: "verb", tr: "(grafikte) işaretlemek, çizmek", d: "Verileri bir grafikte göstermek.", ex: "Plot the results on a graph.", exTr: "Sonuçları bir grafikte göster." }
+    ]
+  },
+  "range": {
+    senses: [
+      { p: "noun", tr: "çeşit, yelpaze", d: "Aynı türden pek çok farklı şey.", ex: "The shop sells a wide range of books.", exTr: "Dükkânda çok çeşitli kitaplar satılıyor." },
+      { p: "noun", tr: "aralık", d: "En düşük ile en yüksek değer arasındaki alan.", ex: "The price range is $20 to $50.", exTr: "Fiyat aralığı 20 ile 50 dolar arası." },
+      { p: "verb", tr: "(arasında) değişmek", d: "'Range from ... to ...' kalıbıyla iki uç arasında değişmek.", ex: "Prices range from $10 to $100.", exTr: "Fiyatlar 10 ile 100 dolar arasında değişiyor." },
+      { p: "noun", tr: "sıradağ; menzil", d: "Dağ sırası ya da bir şeyin ulaşabildiği uzaklık.", ex: "The Taurus range is in southern Turkey.", exTr: "Toros Dağları Türkiye'nin güneyindedir." }
+    ]
+  },
+  "treat": {
+    senses: [
+      { p: "verb", tr: "davranmak", d: "Birine belirli bir şekilde davranmak.", ex: "She treats everyone with respect.", exTr: "Herkese saygıyla davranır." },
+      { p: "verb", tr: "tedavi etmek", d: "Bir hastalığı ya da hastayı iyileştirmeye çalışmak.", ex: "The infection was treated with antibiotics.", exTr: "Enfeksiyon antibiyotiklerle tedavi edildi." },
+      { p: "verb / noun", tr: "ısmarlamak; ikram, sürpriz", d: "Birinin masrafını üstlenmek ya da onu özel bir şeyle sevindirmek.", ex: "Put your money away — this is my treat.", exTr: "Paranı cebine koy, bu benden." }
+    ]
   }
 };
 
