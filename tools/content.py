@@ -242,6 +242,33 @@ def check(verbose=True):
             lv = Counter(p.get('level') for p in rp)
             print(f'Okuma: {len(rp)} metin, {nq} soru ' + ' '.join(f'{k} {lv[k]}' for k in order) + f' | doğru şık dağılımı {dist}')
 
+    # data/idioms.js: deyimler
+    idioms_path = os.path.join(ROOT, 'data', 'idioms.js')
+    if os.path.exists(idioms_path):
+        import subprocess
+        js = ("const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);"
+              "vm.runInContext(fs.readFileSync(process.argv[1],'utf8').replace(/^const /gm,'var '),c);"
+              "process.stdout.write(JSON.stringify(c.IDIOMS_DATA))")
+        try:
+            idi = json.loads(subprocess.run(['node', '-e', js, idioms_path], capture_output=True, text=True, check=True).stdout)
+        except Exception as e:
+            errors.append(f'idioms: dosya okunamadı ({e})'); idi = []
+        groups = {'cesaret', 'zaman', 'iletisim', 'para', 'şans'}
+        ids_seen, names_seen = set(), set()
+        for it in idi:
+            i = it.get('id')
+            if i in ids_seen: errors.append(f'idioms: yinelenen id {i}')
+            ids_seen.add(i)
+            nm = str(it.get('idiom', '')).lower().strip()
+            if nm in names_seen: errors.append(f'idioms: yinelenen deyim "{nm}"')
+            names_seen.add(nm)
+            for f in ('idiom', 'literal', 'meaning', 'origin', 'example', 'exampleTr', 'category'):
+                if not str(it.get(f, '')).strip(): errors.append(f'idioms: {i} {f} boş')
+            if it.get('group') not in groups: errors.append(f'idioms: {i} geçersiz grup {it.get("group")}')
+        if verbose:
+            from collections import Counter
+            print(f'Deyim: {len(idi)} ' + str(dict(Counter(x.get("group") for x in idi))))
+
     # data/patterns.js: kelime kartındaki "Kalıp" satırı
     try:
         import subprocess

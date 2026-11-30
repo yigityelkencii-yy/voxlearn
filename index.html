@@ -3772,6 +3772,7 @@
   <!-- Global JavaScript Logic -->
   <script src="data/words.js"></script>
   <script src="data/extras.js"></script>
+  <script src="data/idioms.js"></script>
   <script src="data/ex-tr.js"></script>
   <script src="data/enrich.js"></script>
   <script src="data/senses.js"></script>
@@ -16734,7 +16735,7 @@
     function getFilteredIdioms() {
       let list = IDIOMS_DATA;
       if (idiomActiveFilter !== 'all') {
-        list = list.filter(x => x.group === idiomActiveFilter || x.category.toLowerCase().includes(idiomActiveFilter.toLowerCase()));
+        list = list.filter(x => x.group === idiomActiveFilter);
       }
       if (idiomSearchQuery && idiomSearchQuery.trim()) {
         const q = idiomSearchQuery.toLowerCase().trim();
@@ -17007,7 +17008,19 @@
       if (nextBtn) nextBtn.classList.remove('hidden');
     }
 
+    // Kategori düğmelerinin etiketleri ve sayıları veriden hesaplanır
+    function updateIdiomFilterCounts() {
+      const labels = { all: 'Tümü', cesaret: 'Cesaret & Risk', zaman: 'Zaman & Karar', iletisim: 'İletişim & İlişkiler', para: 'İş & Para', 'şans': 'Duygu & Hayat' };
+      Object.keys(labels).forEach(g => {
+        const btn = document.getElementById('idiomFilter-' + g);
+        if (!btn) return;
+        const n = g === 'all' ? IDIOMS_DATA.length : IDIOMS_DATA.filter(x => x.group === g).length;
+        btn.textContent = `${labels[g]} (${n})`;
+      });
+    }
+
     function initIdiomsArena() {
+      updateIdiomFilterCounts();
       setIdiomMode('library');
       renderIdiomLibrary();
     }
