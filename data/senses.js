@@ -2390,6 +2390,433 @@ const WORD_SENSES = {
       { p: "noun", tr: "sosyal yardım (ABD)", d: "Devletin yoksullara verdiği para.", ex: "Many families depend on welfare.", exTr: "Birçok aile sosyal yardıma muhtaç." },
       { p: "phrase", tr: "animal welfare: hayvan hakları/refahı", d: "Hayvanların iyi bakılması.", ex: "She works for an animal welfare charity.", exTr: "Bir hayvan refahı derneğinde çalışıyor." }
     ]
+  },
+  "great": {
+    senses: [
+      { p: "adjective", tr: "harika, çok iyi", d: "Gündelik dilde çok beğenilen şey için.", ex: "We had a great time at the party.", exTr: "Partide harika vakit geçirdik." },
+      { p: "adjective", tr: "büyük (miktar, önem)", d: "Miktarı, derecesi ya da önemi büyük.", ex: "The project was a great success.", exTr: "Proje büyük bir başarıydı." },
+      { p: "adjective", tr: "büyük, ünlü, önemli (kişi)", d: "Çok önemli ya da ünlü.", ex: "Atatürk was a great leader.", exTr: "Atatürk büyük bir liderdi." }
+    ],
+    note: "Akrabalıkta 'great-grandmother' büyük büyükanne (babaannenin/anneannenin annesi) demektir."
+  },
+  "could": {
+    senses: [
+      { p: "modal verb", tr: "-ebildi (geçmişte yetenek)", d: "'Can'in geçmiş zaman hâli.", ex: "I could swim when I was five.", exTr: "Beş yaşındayken yüzebiliyordum." },
+      { p: "modal verb", tr: "-ebilir misin? (kibar rica)", d: "'Can'den daha kibar rica.", ex: "Could you open the window, please?", exTr: "Pencereyi açabilir misiniz, lütfen?" },
+      { p: "modal verb", tr: "-ebilir (olasılık)", d: "Bir şeyin mümkün olduğunu anlatır.", ex: "It could rain this afternoon.", exTr: "Bu öğleden sonra yağmur yağabilir." },
+      { p: "phrase", tr: "could have + V3: -ebilirdi (ama olmadı)", d: "Geçmişte mümkün olan ama gerçekleşmeyen.", ex: "You could have told me earlier!", exTr: "Bana daha önce söyleyebilirdin!" }
+    ]
+  },
+  "like": {
+    senses: [
+      { p: "verb", tr: "sevmek, hoşlanmak", d: "Bir şeyden zevk almak.", ex: "I like reading in bed.", exTr: "Yatakta kitap okumayı severim." },
+      { p: "preposition", tr: "gibi", d: "Benzerlik bildirir.", ex: "She sings like a professional.", exTr: "Bir profesyonel gibi şarkı söylüyor." },
+      { p: "phrase", tr: "would like: istemek (kibar)", d: "'Want'ın kibar hâli; ardından 'to V1' ya da isim gelir.", ex: "I would like a cup of tea, please.", exTr: "Bir fincan çay rica ediyorum." },
+      { p: "phrase", tr: "What is ... like?: nasıl biri/bir şey?", d: "Birinin ya da bir şeyin özelliklerini sorar.", ex: "What's your new teacher like?", exTr: "Yeni öğretmenin nasıl biri?" }
+    ],
+    note: "'What does he like?' (Neyi sever?) ile 'What is he like?' (Nasıl biri?) farklı sorulardır."
+  },
+  "all right": {
+    senses: [
+      { p: "adjective", tr: "iyi, sağ salim", d: "Bir sorun yok, iyi durumda.", ex: "Are you all right? You look pale.", exTr: "İyi misin? Solgun görünüyorsun." },
+      { p: "adjective", tr: "fena değil, idare eder", d: "Çok iyi değil ama kabul edilebilir.", ex: "The film was all right, but not great.", exTr: "Film fena değildi ama harika da değildi." },
+      { p: "exclamation", tr: "tamam, peki", d: "Onay bildirir.", ex: "'Let's meet at six.' 'All right.'", exTr: "'Saat altıda buluşalım.' 'Tamam.'" }
+    ]
+  },
+  "sadly": {
+    senses: [
+      { p: "adverb", tr: "üzgün bir şekilde", d: "Üzüntü içinde.", ex: "She looked sadly at the empty house.", exTr: "Boş eve üzgün üzgün baktı." },
+      { p: "adverb", tr: "ne yazık ki", d: "Cümle başında üzücü bir durumu bildirir.", ex: "Sadly, the museum is closed on Mondays.", exTr: "Ne yazık ki müze pazartesileri kapalı." }
+    ]
+  },
+  "shall": {
+    senses: [
+      { p: "modal verb", tr: "-elim mi? (öneri)", d: "Öneri ya da teklif için soru biçiminde.", ex: "Shall we go for a walk?", exTr: "Yürüyüşe çıkalım mı?" },
+      { p: "modal verb", tr: "-eyim mi? (teklif)", d: "Yardım teklif ederken.", ex: "Shall I open the window?", exTr: "Pencereyi açayım mı?" },
+      { p: "modal verb", tr: "-ecek (resmî gelecek, kural)", d: "Resmî dilde ya da yasalarda zorunluluk.", ex: "The tenant shall pay the rent on the first day of each month.", exTr: "Kiracı kirayı her ayın ilk günü ödeyecektir." }
+    ]
+  },
+  "pick up": {
+    senses: [
+      { p: "phrasal", tr: "(yerden) almak, kaldırmak", d: "Bir şeyi elle alıp kaldırmak.", ex: "Please pick up your clothes from the floor.", exTr: "Lütfen kıyafetlerini yerden topla." },
+      { p: "phrasal", tr: "(birini arabayla) almak", d: "Birini bir yerden alıp götürmek.", ex: "I'll pick you up at the airport.", exTr: "Seni havalimanından alırım." },
+      { p: "phrasal", tr: "(dil, beceri) kendiliğinden öğrenmek", d: "Ders çalışmadan, ortamda öğrenmek.", ex: "She picked up Spanish while living in Madrid.", exTr: "Madrid'de yaşarken İspanyolcayı kaptı." },
+      { p: "phrasal", tr: "canlanmak, artmak", d: "Ekonominin ya da işlerin iyileşmesi.", ex: "Sales usually pick up before the holidays.", exTr: "Satışlar genellikle bayramlardan önce canlanır." }
+    ]
+  },
+  "absent": {
+    senses: [
+      { p: "adjective", tr: "yok, bulunmayan (absent from)", d: "Bir yerde olması gerekirken orada olmayan.", ex: "Three students were absent from class today.", exTr: "Bugün üç öğrenci derste yoktu." },
+      { p: "adjective", tr: "dalgın", d: "Düşüncelere dalmış, ilgisiz (absent-minded = dalgın).", ex: "He gave me an absent look.", exTr: "Bana dalgın bir bakış attı." }
+    ]
+  },
+  "ambition": {
+    senses: [
+      { p: "noun", tr: "hedef, büyük istek", d: "Çok istenen ve ulaşılmak istenen şey.", ex: "Her ambition is to become a pilot.", exTr: "Hayali pilot olmak." },
+      { p: "noun", tr: "hırs, azim", d: "Başarılı olma konusundaki güçlü istek.", ex: "He has talent but no ambition.", exTr: "Yeteneği var ama hırsı yok." }
+    ],
+    note: "İngilizcede 'ambition' ve 'ambitious' çoğunlukla olumlu anlamdadır (hevesli, azimli); Türkçedeki 'hırslı'nın olumsuz tonunu taşımaz."
+  },
+  "association": {
+    senses: [
+      { p: "noun", tr: "dernek, birlik", d: "Ortak amaçlı kişilerin kurduğu kuruluş.", ex: "She joined the students' association.", exTr: "Öğrenci derneğine katıldı." },
+      { p: "noun", tr: "ilişki, bağlantı", d: "İki şey arasındaki bağ: in association with = ile birlikte.", ex: "The study found an association between sleep and memory.", exTr: "Çalışma uyku ile hafıza arasında bir ilişki buldu." },
+      { p: "noun", tr: "çağrışım", d: "Bir şeyin akla getirdiği duygu ya da düşünce.", ex: "The smell has happy associations for me.", exTr: "Bu koku bana mutlu anılar çağrıştırıyor." }
+    ]
+  },
+  "bend": {
+    senses: [
+      { p: "verb", tr: "bükmek, eğmek", d: "Düz bir şeyi eğri hâle getirmek.", ex: "Don't bend the card.", exTr: "Kartı bükme." },
+      { p: "verb", tr: "eğilmek (bend down)", d: "Vücudunu öne doğru eğmek.", ex: "He bent down to tie his shoes.", exTr: "Ayakkabısını bağlamak için eğildi." },
+      { p: "noun", tr: "viraj, dönemeç", d: "Yolda ya da nehirde kıvrım.", ex: "Drive slowly; there's a sharp bend ahead.", exTr: "Yavaş sür, ileride keskin bir viraj var." },
+      { p: "phrase", tr: "bend the rules: kuralları esnetmek", d: "Bir kurala tam uymamak.", ex: "The teacher bent the rules and let us leave early.", exTr: "Öğretmen kuralları esnetip erken çıkmamıza izin verdi." }
+    ],
+    note: "Düzensiz fiil: bend – bent – bent."
+  },
+  "blow": {
+    senses: [
+      { p: "verb", tr: "(rüzgâr) esmek", d: "Havanın hareket etmesi.", ex: "A cold wind was blowing.", exTr: "Soğuk bir rüzgâr esiyordu." },
+      { p: "verb", tr: "üflemek", d: "Ağızdan hava çıkarmak: blow out = üfleyip söndürmek.", ex: "Make a wish and blow out the candles.", exTr: "Bir dilek tut ve mumları üfle." },
+      { p: "noun", tr: "darbe; (mecaz) büyük kayıp", d: "Sert vuruş ya da ani kötü haber.", ex: "Losing the final was a big blow for the team.", exTr: "Finali kaybetmek takım için büyük bir darbe oldu." }
+    ],
+    note: "Düzensiz fiil: blow – blew – blown. 'Blow up' havaya uçurmak ya da balonu şişirmek demektir."
+  },
+  "bring up": {
+    senses: [
+      { p: "phrasal", tr: "büyütmek, yetiştirmek", d: "Bir çocuğu büyütmek.", ex: "She was brought up by her grandparents.", exTr: "Büyükannesiyle büyükbabası tarafından büyütüldü." },
+      { p: "phrasal", tr: "(konu) açmak, gündeme getirmek", d: "Bir konudan söz etmeye başlamak.", ex: "Don't bring up politics at dinner.", exTr: "Akşam yemeğinde siyaset konusunu açma." }
+    ]
+  },
+  "build up": {
+    senses: [
+      { p: "phrasal", tr: "birikmek, artmak", d: "Zamanla çoğalmak.", ex: "Traffic builds up after five o'clock.", exTr: "Saat beşten sonra trafik yoğunlaşıyor." },
+      { p: "phrasal", tr: "geliştirmek, güçlendirmek", d: "Bir şeyi yavaş yavaş artırmak.", ex: "Regular exercise builds up your strength.", exTr: "Düzenli egzersiz gücünü artırır." }
+    ]
+  },
+  "call up": {
+    senses: [
+      { p: "phrasal", tr: "telefonla aramak (ABD)", d: "Birine telefon etmek.", ex: "I'll call you up tomorrow.", exTr: "Seni yarın ararım." },
+      { p: "phrasal", tr: "(anı) canlandırmak, hatırlatmak", d: "Bir anıyı akla getirmek.", ex: "The song called up memories of my childhood.", exTr: "Şarkı çocukluk anılarımı canlandırdı." },
+      { p: "phrasal", tr: "(askere, millî takıma) çağırmak", d: "Birini resmen göreve çağırmak.", ex: "He was called up to the national team.", exTr: "Millî takıma çağrıldı." }
+    ]
+  },
+  "come off": {
+    senses: [
+      { p: "phrasal", tr: "(parça) çıkmak, kopmak", d: "Bir şeyden ayrılmak.", ex: "A button came off my shirt.", exTr: "Gömleğimden bir düğme koptu." },
+      { p: "phrasal", tr: "başarılı olmak, gerçekleşmek", d: "Bir planın istenen sonucu vermesi.", ex: "The surprise party came off perfectly.", exTr: "Sürpriz parti kusursuz geçti." }
+    ]
+  },
+  "come up": {
+    senses: [
+      { p: "phrasal", tr: "(konu) açılmak, gündeme gelmek", d: "Bir konunun konuşulmaya başlanması.", ex: "Your name came up in the meeting.", exTr: "Toplantıda senin adın geçti." },
+      { p: "phrasal", tr: "(beklenmedik şekilde) çıkmak", d: "Bir sorun ya da fırsatın ortaya çıkması.", ex: "Something has come up, so I can't meet you tonight.", exTr: "Bir iş çıktı, bu akşam buluşamıyorum." },
+      { p: "phrasal", tr: "yaklaşmak (come up to)", d: "Birinin yanına gelmek.", ex: "A stranger came up to me and asked for directions.", exTr: "Bir yabancı yanıma gelip yol sordu." },
+      { p: "phrasal", tr: "(güneş) doğmak", d: "Güneşin yükselmesi.", ex: "We watched the sun come up.", exTr: "Güneşin doğuşunu izledik." }
+    ],
+    note: "'Come up with' (bir fikir/çözüm bulmak) ayrı bir phrasal verb'dür."
+  },
+  "conceive": {
+    senses: [
+      { p: "verb", tr: "tasarlamak, düşünmek (conceive of)", d: "Bir fikri ya da planı zihinde oluşturmak.", ex: "The idea for the app was conceived in a café.", exTr: "Uygulama fikri bir kafede doğdu." },
+      { p: "verb", tr: "gebe kalmak", d: "Bir bebeğe hamile kalmak.", ex: "She conceived her first child at 30.", exTr: "İlk çocuğuna 30 yaşında hamile kaldı." }
+    ],
+    note: "İsmi 'concept' (kavram) ve 'conception' (kavrayış; gebe kalma)'dır."
+  },
+  "concerned": {
+    senses: [
+      { p: "adjective", tr: "endişeli (concerned about)", d: "Bir şey hakkında kaygılı.", ex: "Doctors are concerned about her health.", exTr: "Doktorlar onun sağlığından endişe ediyor." },
+      { p: "adjective", tr: "ilgili (concerned with)", d: "Bir konuyu ele alan ya da konuyla ilgisi olan.", ex: "The book is concerned with climate change.", exTr: "Kitap iklim değişikliğini ele alıyor." },
+      { p: "phrase", tr: "the people concerned: ilgili kişiler", d: "İsimden sonra gelince 'söz konusu, ilgili'.", ex: "The teacher spoke to the students concerned.", exTr: "Öğretmen ilgili öğrencilerle konuştu." }
+    ]
+  },
+  "confer": {
+    senses: [
+      { p: "verb", tr: "(unvan, derece) vermek (confer on)", d: "Resmî olarak bir unvan ya da hak vermek.", ex: "The university conferred an honorary degree on her.", exTr: "Üniversite ona fahri doktora unvanı verdi." },
+      { p: "verb", tr: "görüşmek, danışmak (confer with)", d: "Karar vermeden önce başkalarıyla konuşmak.", ex: "The judge conferred with the lawyers.", exTr: "Hâkim avukatlarla görüştü." }
+    ]
+  },
+  "conflict": {
+    senses: [
+      { p: "noun", tr: "çatışma, anlaşmazlık", d: "Gruplar ya da ülkeler arasında savaş ya da kavga.", ex: "The conflict lasted for ten years.", exTr: "Çatışma on yıl sürdü." },
+      { p: "verb", tr: "çelişmek (conflict with)", d: "İki bilginin ya da planın birbiriyle uyuşmaması.", ex: "His story conflicts with the evidence.", exTr: "Anlattıkları kanıtlarla çelişiyor." },
+      { p: "phrase", tr: "conflict of interest: çıkar çatışması", d: "Kişisel çıkarın görevle çelişmesi.", ex: "Judging his own son's case would be a conflict of interest.", exTr: "Kendi oğlunun davasına bakmak çıkar çatışması olur." }
+    ],
+    note: "İsim /ˈkɒnflɪkt/, fiil /kənˈflɪkt/ okunur."
+  },
+  "contact": {
+    senses: [
+      { p: "verb", tr: "iletişime geçmek, ulaşmak", d: "Birine telefon, e-posta vb. ile ulaşmak (edat almaz).", ex: "Please contact us if you have any questions.", exTr: "Sorunuz olursa lütfen bizimle iletişime geçin." },
+      { p: "noun", tr: "temas, irtibat", d: "Biriyle iletişim hâlinde olma; 'keep in contact' görüşmeyi sürdürmek.", ex: "We lost contact after school.", exTr: "Okuldan sonra irtibatımız koptu." },
+      { p: "noun", tr: "tanıdık, bağlantı", d: "İşine yarayabilecek tanıdık kişi.", ex: "She has useful contacts in the film industry.", exTr: "Film sektöründe işe yarar tanıdıkları var." },
+      { p: "noun", tr: "contact lenses: kontakt lens", d: "Göze takılan lens.", ex: "I wear contact lenses instead of glasses.", exTr: "Gözlük yerine kontakt lens takıyorum." }
+    ]
+  },
+  "correspond": {
+    senses: [
+      { p: "verb", tr: "uymak, karşılık gelmek (correspond to/with)", d: "Bir şeyle eşleşmek ya da ona denk olmak.", ex: "The numbers on the map correspond to the photos below.", exTr: "Haritadaki numaralar aşağıdaki fotoğraflara karşılık geliyor." },
+      { p: "verb", tr: "yazışmak", d: "Biriyle düzenli mektuplaşmak.", ex: "They corresponded for years before they met.", exTr: "Tanışmadan önce yıllarca yazıştılar." }
+    ],
+    note: "'Correspondent' muhabir, 'correspondence' yazışma demektir."
+  },
+  "crash": {
+    senses: [
+      { p: "noun / verb", tr: "kaza; çarpmak", d: "Araçların çarpışması.", ex: "The car crashed into a wall.", exTr: "Araba bir duvara çarptı." },
+      { p: "verb", tr: "(bilgisayar) çökmek", d: "Programın aniden durması.", ex: "My laptop crashed and I lost my work.", exTr: "Dizüstü bilgisayarım çöktü ve çalışmamı kaybettim." },
+      { p: "noun", tr: "(borsa) çöküş", d: "Fiyatların aniden düşmesi.", ex: "Many people lost money in the stock market crash.", exTr: "Borsa çöküşünde pek çok kişi para kaybetti." },
+      { p: "phrase", tr: "crash course: hızlandırılmış kurs", d: "Kısa sürede çok şey öğreten kurs.", ex: "I took a crash course in Italian before the trip.", exTr: "Geziden önce hızlandırılmış İtalyanca kursuna gittim." }
+    ]
+  },
+  "deny": {
+    senses: [
+      { p: "verb", tr: "inkâr etmek, yalanlamak", d: "Bir şeyin doğru olmadığını söylemek (deny + V-ing).", ex: "He denied taking the money.", exTr: "Parayı aldığını inkâr etti." },
+      { p: "verb", tr: "(hak, izin) vermemek, esirgemek", d: "Birinin bir şeye sahip olmasına izin vermemek.", ex: "They were denied entry to the country.", exTr: "Ülkeye girişlerine izin verilmedi." }
+    ]
+  },
+  "depend on": {
+    senses: [
+      { p: "phrasal", tr: "-e bağlı olmak", d: "Bir sonucun bir şeye göre değişmesi.", ex: "The price depends on the size.", exTr: "Fiyat büyüklüğe göre değişiyor." },
+      { p: "phrasal", tr: "-e güvenmek; -e muhtaç olmak", d: "Birinin desteğine ihtiyaç duymak ya da ona güvenmek.", ex: "You can depend on me.", exTr: "Bana güvenebilirsin." },
+      { p: "phrase", tr: "It depends: Duruma göre değişir", d: "Kesin cevap verilemeyen sorularda.", ex: "'Are you coming tomorrow?' 'It depends on the weather.'", exTr: "'Yarın geliyor musun?' 'Havaya bağlı.'" }
+    ]
+  },
+  "depress": {
+    senses: [
+      { p: "verb", tr: "moralini bozmak, üzmek", d: "Birini mutsuz etmek.", ex: "Rainy weather depresses me.", exTr: "Yağmurlu hava moralimi bozuyor." },
+      { p: "verb", tr: "(fiyat, talep) düşürmek, durgunlaştırmak", d: "Ekonomik etkinliği azaltmak.", ex: "High interest rates can depress the housing market.", exTr: "Yüksek faizler konut piyasasını durgunlaştırabilir." },
+      { p: "verb", tr: "(düğmeye) basmak", d: "Resmî dilde bir düğmeyi bastırmak.", ex: "Depress the pedal slowly.", exTr: "Pedala yavaşça bas." }
+    ]
+  },
+  "dissolve": {
+    senses: [
+      { p: "verb", tr: "erimek, çözünmek", d: "Katı bir maddenin sıvıda dağılması.", ex: "Sugar dissolves in hot water.", exTr: "Şeker sıcak suda çözünür." },
+      { p: "verb", tr: "(meclis, şirket, evlilik) feshetmek, dağıtmak", d: "Resmî olarak sona erdirmek.", ex: "Parliament was dissolved before the election.", exTr: "Seçimden önce meclis feshedildi." }
+    ]
+  },
+  "ease": {
+    senses: [
+      { p: "verb", tr: "hafifletmek, azaltmak", d: "Acıyı, sıkıntıyı ya da sorunu azaltmak.", ex: "This medicine will ease the pain.", exTr: "Bu ilaç ağrıyı hafifletecek." },
+      { p: "noun", tr: "kolaylık (with ease)", d: "Zorlanmadan.", ex: "She passed the test with ease.", exTr: "Sınavı kolaylıkla geçti." },
+      { p: "phrase", tr: "at ease: rahat", d: "Kendini rahat hissetmek.", ex: "Her smile put me at ease.", exTr: "Gülümsemesi beni rahatlattı." }
+    ]
+  },
+  "faint": {
+    senses: [
+      { p: "verb", tr: "bayılmak", d: "Kısa süreliğine bilincini kaybetmek.", ex: "He fainted because of the heat.", exTr: "Sıcaktan bayıldı." },
+      { p: "adjective", tr: "belli belirsiz, zayıf, hafif", d: "Zor görülen, duyulan ya da hissedilen.", ex: "I heard a faint noise downstairs.", exTr: "Alt kattan belli belirsiz bir ses duydum." },
+      { p: "adjective", tr: "baygın, başı dönen", d: "Bayılacakmış gibi hisseden.", ex: "She felt faint after the long run.", exTr: "Uzun koşudan sonra başı döndü." }
+    ],
+    note: "'I haven't the faintest idea' hiçbir fikrim yok demektir."
+  },
+  "fairly": {
+    senses: [
+      { p: "adverb", tr: "adil bir şekilde", d: "Hakkaniyetle.", ex: "All students must be treated fairly.", exTr: "Tüm öğrencilere adil davranılmalı." },
+      { p: "adverb", tr: "oldukça, epey", d: "Orta düzeyde; 'very'den zayıf.", ex: "The exam was fairly easy.", exTr: "Sınav oldukça kolaydı." }
+    ]
+  },
+  "forthcoming": {
+    senses: [
+      { p: "adjective", tr: "yaklaşan, önümüzdeki", d: "Yakında gerçekleşecek.", ex: "Details of the forthcoming exams will be announced soon.", exTr: "Yaklaşan sınavların ayrıntıları yakında açıklanacak." },
+      { p: "adjective", tr: "açık sözlü, istekli (bilgi vermeye)", d: "Bilgi vermeye hazır.", ex: "He wasn't very forthcoming about his plans.", exTr: "Planları hakkında pek bir şey anlatmadı." },
+      { p: "adjective", tr: "(yardım, para) sağlanan, gelen", d: "Olumsuz cümlelerde gereken şeyin gelmemesi.", ex: "No help was forthcoming.", exTr: "Hiçbir yardım gelmedi." }
+    ]
+  },
+  "give out": {
+    senses: [
+      { p: "phrasal", tr: "dağıtmak", d: "Bir şeyi birçok kişiye vermek.", ex: "The teacher gave out the exam papers.", exTr: "Öğretmen sınav kâğıtlarını dağıttı." },
+      { p: "phrasal", tr: "(güç, malzeme) tükenmek; (makine) bozulmak", d: "Çalışmayı ya da yetmeyi bırakmak.", ex: "After ten kilometres, my legs gave out.", exTr: "On kilometreden sonra bacaklarım beni taşımadı." },
+      { p: "phrasal", tr: "(ışık, ses, ısı) yaymak", d: "Bir şeyi çevresine salmak.", ex: "The heater gives out a lot of heat.", exTr: "Isıtıcı çok ısı yayıyor." }
+    ]
+  },
+  "go through": {
+    senses: [
+      { p: "phrasal", tr: "(zor bir dönem) yaşamak, geçirmek", d: "Zor bir deneyimden geçmek.", ex: "She went through a difficult time after her divorce.", exTr: "Boşandıktan sonra zor bir dönem geçirdi." },
+      { p: "phrasal", tr: "dikkatle incelemek, gözden geçirmek", d: "Bir şeyi ayrıntılı olarak kontrol etmek.", ex: "Let's go through the answers together.", exTr: "Cevapları birlikte gözden geçirelim." },
+      { p: "phrasal", tr: "(yasa, anlaşma) kabul edilmek", d: "Resmî olarak onaylanmak.", ex: "The new law went through parliament last week.", exTr: "Yeni yasa geçen hafta meclisten geçti." }
+    ]
+  },
+  "harbor": {
+    senses: [
+      { p: "noun", tr: "liman", d: "Gemilerin güvenle durduğu kıyı alanı (UK: harbour).", ex: "Fishing boats were anchored in the harbor.", exTr: "Balıkçı tekneleri limanda demirliydi." },
+      { p: "verb", tr: "(duygu, şüphe) beslemek, taşımak", d: "Bir duyguyu uzun süre içinde tutmak.", ex: "She harbored doubts about the plan.", exTr: "Plan hakkında içinde şüpheler taşıyordu." },
+      { p: "verb", tr: "barındırmak, saklamak", d: "Bir suçluyu ya da mikrobu barındırmak.", ex: "Dirty kitchen cloths can harbor bacteria.", exTr: "Kirli mutfak bezleri bakteri barındırabilir." }
+    ]
+  },
+  "hold up": {
+    senses: [
+      { p: "phrasal", tr: "geciktirmek", d: "Birini ya da bir şeyi bekletmek.", ex: "Sorry I'm late; I was held up in traffic.", exTr: "Kusura bakma, geç kaldım; trafikte takıldım." },
+      { p: "phrasal", tr: "(silahla) soymak", d: "Bir yeri silah zoruyla soymak.", ex: "Two men held up the bank.", exTr: "İki adam bankayı soydu." },
+      { p: "phrasal", tr: "(kanıt, iddia) sağlam kalmak, dayanmak", d: "İncelendiğinde doğru çıkmak.", ex: "His argument doesn't hold up.", exTr: "Argümanı inceleyince çürük çıkıyor." },
+      { p: "phrasal", tr: "kaldırmak, havaya tutmak", d: "Bir şeyi yukarı kaldırmak.", ex: "Hold up your hand if you agree.", exTr: "Katılıyorsan elini kaldır." }
+    ]
+  },
+  "impact": {
+    senses: [
+      { p: "noun", tr: "etki (impact on)", d: "Bir şeyin başka bir şey üzerindeki güçlü etkisi.", ex: "Social media has a huge impact on young people.", exTr: "Sosyal medyanın gençler üzerinde büyük bir etkisi var." },
+      { p: "noun", tr: "çarpma, çarpışma", d: "İki şeyin sertçe çarpışması.", ex: "The car was destroyed on impact.", exTr: "Araba çarpmanın etkisiyle hurdaya döndü." },
+      { p: "verb", tr: "etkilemek (impact on)", d: "Bir şeyi etkilemek (özellikle ABD ve iş dili).", ex: "The new rules will impact on small businesses.", exTr: "Yeni kurallar küçük işletmeleri etkileyecek." }
+    ]
+  },
+  "implication": {
+    senses: [
+      { p: "noun", tr: "olası sonuç, etki", d: "Bir karar ya da olayın gelecekteki sonucu.", ex: "We need to consider the implications of the new law.", exTr: "Yeni yasanın olası sonuçlarını göz önüne almalıyız." },
+      { p: "noun", tr: "ima, dolaylı anlam", d: "Açıkça söylenmeden anlatılan şey.", ex: "The implication was that he had lied.", exTr: "İma edilen, onun yalan söylediğiydi." }
+    ],
+    note: "Fiili 'imply' (ima etmek)dir. Akademik metinlerde 'implications' çoğunlukla 'sonuçlar' anlamında kullanılır."
+  },
+  "incline": {
+    senses: [
+      { p: "phrase", tr: "be inclined to: -meye eğilimli olmak", d: "Bir şeyi yapmaya yatkın olmak ya da bir şeyi düşünmeye meyletmek.", ex: "I'm inclined to agree with you.", exTr: "Sana katılmaya meyilliyim." },
+      { p: "noun", tr: "yokuş, eğim (/ˈɪŋklaɪn/)", d: "Eğimli yüzey.", ex: "The road goes up a steep incline.", exTr: "Yol dik bir yokuştan çıkıyor." },
+      { p: "verb", tr: "eğmek (başını)", d: "Başını ya da vücudu hafifçe eğmek.", ex: "She inclined her head in agreement.", exTr: "Onaylarcasına başını eğdi." }
+    ]
+  },
+  "index": {
+    senses: [
+      { p: "noun", tr: "dizin (kitap sonu)", d: "Kitabın sonundaki alfabetik konu listesi.", ex: "Look up the word in the index.", exTr: "Kelimeyi dizinde ara." },
+      { p: "noun", tr: "endeks, gösterge", d: "Değişimi ölçen sayı: price index = fiyat endeksi.", ex: "The consumer price index rose by 3%.", exTr: "Tüketici fiyat endeksi %3 arttı." },
+      { p: "noun", tr: "index finger: işaret parmağı", d: "Başparmaktan sonraki parmak.", ex: "He pointed with his index finger.", exTr: "İşaret parmağıyla gösterdi." }
+    ],
+    note: "Çoğulu 'indexes' ya da (teknik dilde) 'indices'tir."
+  },
+  "interior": {
+    senses: [
+      { p: "noun / adjective", tr: "iç kısım; iç", d: "Bir binanın ya da aracın içi.", ex: "The interior of the car is very comfortable.", exTr: "Arabanın içi çok rahat." },
+      { p: "phrase", tr: "interior design: iç mimarlık, dekorasyon", d: "Bina içlerinin tasarımı.", ex: "She studies interior design.", exTr: "İç mimarlık okuyor." },
+      { p: "noun", tr: "(ülkenin) iç kesimleri", d: "Kıyıdan uzak bölgeler; Ministry of the Interior = İçişleri Bakanlığı.", ex: "Few people live in the interior of the island.", exTr: "Adanın iç kesimlerinde çok az insan yaşıyor." }
+    ]
+  },
+  "lack": {
+    senses: [
+      { p: "noun", tr: "eksiklik, yokluk (lack of)", d: "Bir şeyin yeterince olmaması.", ex: "I feel tired because of lack of sleep.", exTr: "Uykusuzluktan yorgun hissediyorum." },
+      { p: "verb", tr: "-den yoksun olmak (edat almaz)", d: "Bir şeye sahip olmamak.", ex: "He lacks confidence.", exTr: "Kendine güveni eksik." }
+    ],
+    note: "Fiil olarak 'lack' edat almaz: He lacks experience (lacks of değil). İsim olarak 'a lack of' kullanılır."
+  },
+  "lay": {
+    senses: [
+      { p: "verb", tr: "koymak, yatırmak", d: "Bir şeyi düz bir şekilde bir yere koymak (nesne alır).", ex: "She laid the baby on the bed.", exTr: "Bebeği yatağa yatırdı." },
+      { p: "verb", tr: "yumurtlamak", d: "Tavuk ya da kuşun yumurta bırakması.", ex: "Our hens lay an egg every day.", exTr: "Tavuklarımız her gün yumurtluyor." },
+      { p: "verb", tr: "(sofrayı) kurmak", d: "'Lay the table' sofrayı kurmak.", ex: "Can you lay the table for dinner?", exTr: "Akşam yemeği için sofrayı kurabilir misin?" },
+      { p: "verb", tr: "uzandı (lie'ın geçmişi)", d: "'Lie' (uzanmak) fiilinin geçmiş hâli de 'lay'dir.", ex: "He lay on the sofa and fell asleep.", exTr: "Kanepeye uzanıp uyuyakaldı." }
+    ],
+    note: "Çok karıştırılır: lay – laid – laid (koymak, nesne alır) / lie – lay – lain (uzanmak) / lie – lied – lied (yalan söylemek)."
+  },
+  "lower": {
+    senses: [
+      { p: "verb", tr: "alçaltmak, indirmek, düşürmek", d: "Bir şeyi aşağı indirmek ya da azaltmak.", ex: "Please lower your voice.", exTr: "Lütfen sesini alçalt." },
+      { p: "adjective", tr: "daha alçak; alt", d: "'Low'un karşılaştırma hâli: lower floor = alt kat.", ex: "The lower shelves are for children's books.", exTr: "Alt raflar çocuk kitapları için." }
+    ]
+  },
+  "mad": {
+    senses: [
+      { p: "adjective", tr: "kızgın (mad at)", d: "Gündelik (özellikle ABD) dilde 'angry'.", ex: "Mom will be mad at me if I'm late.", exTr: "Geç kalırsam annem bana kızar." },
+      { p: "adjective", tr: "deli, çılgın", d: "Mantıksız ya da aklını kaçırmış.", ex: "You're mad to go out in this weather!", exTr: "Bu havada dışarı çıkmak delilik!" },
+      { p: "adjective", tr: "mad about: -e deli olmak", d: "Bir şeyi çok sevmek.", ex: "He's mad about football.", exTr: "Futbola deli oluyor." }
+    ]
+  },
+  "make up": {
+    senses: [
+      { p: "phrasal", tr: "oluşturmak", d: "Bir bütünün parçalarını oluşturmak.", ex: "Women make up 60% of the students.", exTr: "Öğrencilerin %60'ını kadınlar oluşturuyor." },
+      { p: "phrasal", tr: "uydurmak", d: "Bir hikâye ya da bahane icat etmek.", ex: "He made up an excuse for being late.", exTr: "Geç kaldığı için bir bahane uydurdu." },
+      { p: "phrasal", tr: "barışmak", d: "Kavgadan sonra yeniden dost olmak.", ex: "They argued, but they made up the next day.", exTr: "Tartıştılar ama ertesi gün barıştılar." },
+      { p: "phrasal", tr: "make up for: telafi etmek", d: "Bir eksikliği ya da hatayı gidermek.", ex: "I'll work late to make up for the lost time.", exTr: "Kaybedilen zamanı telafi etmek için geç saate kadar çalışacağım." }
+    ],
+    note: "İsim olarak 'make-up' makyaj demektir."
+  },
+  "manual": {
+    senses: [
+      { p: "adjective", tr: "elle yapılan, bedensel", d: "Makine değil insan eliyle yapılan: manual work = beden işi.", ex: "The car has a manual gearbox.", exTr: "Arabanın vites kutusu manuel." },
+      { p: "noun", tr: "kılavuz, el kitabı", d: "Bir cihazın nasıl kullanılacağını anlatan kitapçık.", ex: "Read the manual before you use the machine.", exTr: "Makineyi kullanmadan önce kılavuzu oku." }
+    ]
+  },
+  "monitor": {
+    senses: [
+      { p: "noun", tr: "monitör, ekran", d: "Bilgisayar ya da tıbbi cihaz ekranı.", ex: "I need a bigger computer monitor.", exTr: "Daha büyük bir bilgisayar monitörüne ihtiyacım var." },
+      { p: "verb", tr: "izlemek, takip etmek, denetlemek", d: "Bir şeyi düzenli olarak gözlemlemek.", ex: "Doctors are monitoring his condition closely.", exTr: "Doktorlar durumunu yakından takip ediyor." }
+    ]
+  },
+  "mount": {
+    senses: [
+      { p: "verb", tr: "artmak, birikmek", d: "Yavaş yavaş çoğalmak.", ex: "Pressure was mounting on the government.", exTr: "Hükümet üzerindeki baskı artıyordu." },
+      { p: "verb", tr: "(duvara vb.) monte etmek, takmak", d: "Bir şeyi bir yere sabitlemek.", ex: "The TV is mounted on the wall.", exTr: "Televizyon duvara monte edilmiş." },
+      { p: "verb", tr: "düzenlemek, başlatmak", d: "Bir kampanya ya da sergi düzenlemek.", ex: "The museum mounted an exhibition of Ottoman art.", exTr: "Müze bir Osmanlı sanatı sergisi düzenledi." },
+      { p: "noun", tr: "Mount: dağ (isimlerde)", d: "Dağ adlarında kullanılır: Mount Everest.", ex: "Mount Ararat is the highest mountain in Turkey.", exTr: "Ağrı Dağı Türkiye'nin en yüksek dağıdır." }
+    ]
+  },
+  "move": {
+    senses: [
+      { p: "verb", tr: "taşınmak", d: "Başka bir eve ya da şehre geçmek: move house.", ex: "We moved to Izmir last year.", exTr: "Geçen yıl İzmir'e taşındık." },
+      { p: "verb", tr: "hareket etmek, kımıldamak; taşımak", d: "Yerini değiştirmek.", ex: "Don't move! There's a bee on your arm.", exTr: "Kıpırdama! Kolunda bir arı var." },
+      { p: "verb", tr: "duygulandırmak", d: "Birini derinden etkilemek; 'moving' dokunaklı.", ex: "The film moved me to tears.", exTr: "Film beni ağlattı." },
+      { p: "noun", tr: "hamle, adım", d: "Bir oyunda ya da planda yapılan hareket.", ex: "It was a clever move to sell the shares early.", exTr: "Hisseleri erkenden satmak akıllıca bir hamleydi." }
+    ]
+  },
+  "pass out": {
+    senses: [
+      { p: "phrasal", tr: "bayılmak", d: "Bilincini kaybetmek.", ex: "He passed out from the heat.", exTr: "Sıcaktan bayıldı." },
+      { p: "phrasal", tr: "dağıtmak (ABD)", d: "Bir şeyi birçok kişiye vermek.", ex: "The teacher passed out the worksheets.", exTr: "Öğretmen çalışma kâğıtlarını dağıttı." }
+    ]
+  },
+  "pay off": {
+    senses: [
+      { p: "phrasal", tr: "meyvesini vermek, karşılığını almak", d: "Bir çabanın sonunda başarı getirmesi.", ex: "All her hard work paid off when she got the scholarship.", exTr: "Bursu kazanınca bütün emeklerinin karşılığını aldı." },
+      { p: "phrasal", tr: "(borcu) tamamen ödemek", d: "Borcun hepsini kapatmak.", ex: "It took them twenty years to pay off the mortgage.", exTr: "Konut kredisini kapatmaları yirmi yıl sürdü." }
+    ]
+  },
+  "plug": {
+    senses: [
+      { p: "noun", tr: "fiş", d: "Elektrikli aleti prize bağlayan parça.", ex: "Pull out the plug before you clean it.", exTr: "Temizlemeden önce fişini çek." },
+      { p: "noun", tr: "tıkaç, tapa", d: "Lavabo ya da küvetin deliğini kapatan parça.", ex: "Put the plug in and fill the bath.", exTr: "Tıkacı tak ve küveti doldur." },
+      { p: "phrasal", tr: "plug in: prize takmak", d: "Bir cihazı elektriğe bağlamak.", ex: "Is the printer plugged in?", exTr: "Yazıcı prize takılı mı?" }
+    ]
+  },
+  "plus": {
+    senses: [
+      { p: "preposition", tr: "artı", d: "Toplama işlemi.", ex: "Five plus three is eight.", exTr: "Beş artı üç sekiz eder." },
+      { p: "conjunction", tr: "ayrıca, üstelik (gündelik)", d: "Ek bir bilgi verirken.", ex: "The flat is cheap, plus it's close to the university.", exTr: "Daire ucuz, üstelik üniversiteye de yakın." },
+      { p: "noun", tr: "artı, avantaj", d: "Olumlu yön: a big plus.", ex: "Speaking English is a big plus for this job.", exTr: "İngilizce konuşmak bu iş için büyük bir artı." }
+    ]
+  },
+  "pressure": {
+    senses: [
+      { p: "noun", tr: "baskı", d: "Birini bir şeyi yapmaya zorlama ya da stres.", ex: "Students are under a lot of pressure before exams.", exTr: "Öğrenciler sınavlardan önce büyük baskı altında." },
+      { p: "noun", tr: "basınç", d: "Bir yüzeye uygulanan kuvvet: blood pressure = tansiyon.", ex: "The nurse checked my blood pressure.", exTr: "Hemşire tansiyonumu ölçtü." },
+      { p: "verb", tr: "baskı yapmak (pressure into)", d: "Birini bir şeyi yapmaya zorlamak.", ex: "Don't let anyone pressure you into smoking.", exTr: "Kimsenin seni sigara içmeye zorlamasına izin verme." }
+    ]
+  },
+  "put off": {
+    senses: [
+      { p: "phrasal", tr: "ertelemek", d: "Bir şeyi daha sonraya bırakmak (put off + V-ing).", ex: "Stop putting off your homework!", exTr: "Ödevini ertelemeyi bırak!" },
+      { p: "phrasal", tr: "soğutmak, caydırmak", d: "Birinin bir şeye karşı isteğini azaltmak.", ex: "The long queue put me off going to the museum.", exTr: "Uzun kuyruk müzeye gitme hevesimi kaçırdı." }
+    ]
+  },
+  "put out": {
+    senses: [
+      { p: "phrasal", tr: "(ateş) söndürmek", d: "Yangını ya da sigarayı söndürmek.", ex: "Firefighters put out the fire in an hour.", exTr: "İtfaiyeciler yangını bir saatte söndürdü." },
+      { p: "phrasal", tr: "yayımlamak, piyasaya sürmek", d: "Bir açıklama ya da ürün çıkarmak.", ex: "The band put out a new album.", exTr: "Grup yeni bir albüm çıkardı." },
+      { p: "phrasal", tr: "be put out: gücenmek", d: "Bir şeyden rahatsız ve kırgın olmak.", ex: "She was a bit put out that nobody called her.", exTr: "Kimsenin onu aramamasına biraz gücendi." }
+    ]
+  },
+  "related": {
+    senses: [
+      { p: "adjective", tr: "akraba", d: "Aynı aileden olan.", ex: "Are you related to Ahmet?", exTr: "Ahmet'le akraba mısınız?" },
+      { p: "adjective", tr: "ilgili, bağlantılı (related to)", d: "Bir şeyle bağlantısı olan.", ex: "Many health problems are related to stress.", exTr: "Birçok sağlık sorunu stresle bağlantılıdır." }
+    ]
+  },
+  "rise": {
+    senses: [
+      { p: "verb", tr: "(güneş) doğmak", d: "Güneşin ufuktan yükselmesi.", ex: "The sun rises in the east.", exTr: "Güneş doğudan doğar." },
+      { p: "verb / noun", tr: "artmak, yükselmek; artış", d: "Miktarın ya da seviyenin artması (nesne almaz).", ex: "Prices rose by 10% last year.", exTr: "Fiyatlar geçen yıl %10 arttı." },
+      { p: "noun", tr: "(UK) maaş zammı (pay rise)", d: "Maaşa yapılan artış; ABD'de 'raise'.", ex: "She asked her boss for a pay rise.", exTr: "Patronundan zam istedi." }
+    ],
+    note: "'Rise' nesne almaz (fiyatlar yükselir), 'raise' nesne alır (birini/bir şeyi yükseltmek): Prices rose. / They raised prices. Düzensiz fiil: rise – rose – risen."
+  },
+  "run into": {
+    senses: [
+      { p: "phrasal", tr: "(sorun) ile karşılaşmak", d: "Beklenmedik bir zorlukla karşılaşmak.", ex: "We ran into problems with the software.", exTr: "Yazılımla ilgili sorunlarla karşılaştık." },
+      { p: "phrasal", tr: "(birine) tesadüfen rastlamak", d: "Birini beklenmedik bir yerde görmek.", ex: "I ran into my old teacher at the supermarket.", exTr: "Süpermarkette eski öğretmenime rastladım." },
+      { p: "phrasal", tr: "çarpmak", d: "Araçla ya da koşarken bir şeye çarpmak.", ex: "The bus ran into a tree.", exTr: "Otobüs bir ağaca çarptı." }
+    ]
   }
 };
 
