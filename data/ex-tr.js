@@ -2473,7 +2473,7 @@ const EX_TR = {
 "play down": ["1cyrdb2", "Sözcü güvenlik ihlalinin ciddiyetini önemsiz gibi göstermeye çalıştı."],
 "player": ["am789d", "Oyuncu bir gol attı."],
 "pleasant": ["18bm80w", "Hoş bir sohbet ettiler."],
-"please": ["ftd2sy", "Gülümsemesi onu memnun etti."],
+"please": ["wmoczq", "Lütfen kapıyı kapat."],
 "pleasure": ["yzoljw", "Sizinle tanışmak bir zevkti."],
 "plenty": ["z8mihw", "Herkese yetecek kadar bol yemek var."],
 "plot": ["t8i6tx", "Hükümeti devirmeye yönelik bir komployu ortaya çıkardılar."],
