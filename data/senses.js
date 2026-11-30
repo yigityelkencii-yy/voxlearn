@@ -2817,6 +2817,446 @@ const WORD_SENSES = {
       { p: "phrasal", tr: "(birine) tesadüfen rastlamak", d: "Birini beklenmedik bir yerde görmek.", ex: "I ran into my old teacher at the supermarket.", exTr: "Süpermarkette eski öğretmenime rastladım." },
       { p: "phrasal", tr: "çarpmak", d: "Araçla ya da koşarken bir şeye çarpmak.", ex: "The bus ran into a tree.", exTr: "Otobüs bir ağaca çarptı." }
     ]
+  },
+  "account for": {
+    senses: [
+      { p: "phrasal", tr: "oluşturmak (oran)", d: "Bir bütünün belirli bir kısmını oluşturmak.", ex: "Students account for half of the city's population.", exTr: "Şehir nüfusunun yarısını öğrenciler oluşturuyor." },
+      { p: "phrasal", tr: "açıklamak, hesabını vermek", d: "Bir şeyin nedenini açıklamak.", ex: "How do you account for the missing money?", exTr: "Kayıp parayı nasıl açıklıyorsun?" }
+    ]
+  },
+  "add up to": {
+    senses: [
+      { p: "phrasal", tr: "toplamı ... etmek", d: "Sayıların toplamının belirli bir miktar olması.", ex: "The bills add up to 500 lira.", exTr: "Faturaların toplamı 500 lira ediyor." },
+      { p: "phrasal", tr: "sonucunu doğurmak, anlamına gelmek", d: "Küçük şeylerin birleşip büyük bir sonuç oluşturması.", ex: "Small savings can add up to a lot of money.", exTr: "Küçük tasarruflar birikip büyük bir paraya dönüşebilir." }
+    ],
+    note: "'It doesn't add up' mantıklı gelmiyor, tutarsız demektir."
+  },
+  "arms": {
+    senses: [
+      { p: "noun", tr: "silahlar", d: "Savaşta kullanılan silahlar: arms race = silahlanma yarışı.", ex: "The country stopped selling arms to its neighbour.", exTr: "Ülke komşusuna silah satmayı durdurdu." },
+      { p: "noun", tr: "kollar", d: "'Arm' kelimesinin çoğulu.", ex: "She held the baby in her arms.", exTr: "Bebeği kollarında tuttu." }
+    ]
+  },
+  "catch up with": {
+    senses: [
+      { p: "phrasal", tr: "yetişmek", d: "Önde giden birine ya da bir seviyeye ulaşmak.", ex: "Go ahead; I'll catch up with you later.", exTr: "Sen git, sonra sana yetişirim." },
+      { p: "phrasal", tr: "hasret gidermek, haberleşmek", d: "Uzun süredir görmediğin biriyle görüşüp haberleşmek.", ex: "It was great to catch up with old friends.", exTr: "Eski arkadaşlarla hasret gidermek harikaydı." },
+      { p: "phrasal", tr: "(sonuç) birinin peşini bulmak", d: "Kötü davranışların sonunda karşılığının gelmesi.", ex: "His lies finally caught up with him.", exTr: "Yalanları sonunda onun peşini buldu." }
+    ]
+  },
+  "come on": {
+    senses: [
+      { p: "exclamation", tr: "Hadi!", d: "Birini acele ettirmek ya da cesaretlendirmek için.", ex: "Come on, we'll miss the train!", exTr: "Hadi, treni kaçıracağız!" },
+      { p: "exclamation", tr: "Hadi ama! (inanmama)", d: "Birinin söylediğine inanmadığını göstermek için.", ex: "Oh, come on! That can't be true.", exTr: "Hadi ama! Bu doğru olamaz." },
+      { p: "phrasal", tr: "(ışık, cihaz) yanmak, açılmak", d: "Bir cihazın çalışmaya başlaması.", ex: "The lights came on at six.", exTr: "Işıklar saat altıda yandı." }
+    ]
+  },
+  "complement": {
+    senses: [
+      { p: "verb", tr: "tamamlamak, bütünlemek", d: "Bir şeyi daha iyi ya da eksiksiz hâle getirmek.", ex: "The wine complements the fish perfectly.", exTr: "Şarap balığı mükemmel tamamlıyor." },
+      { p: "noun", tr: "(dilbilgisi) tümleç", d: "Fiili tamamlayan öğe.", ex: "In 'She is a doctor', 'a doctor' is the complement.", exTr: "'She is a doctor' cümlesinde 'a doctor' tümleçtir." }
+    ],
+    note: "'Complement' (tamamlamak) ile 'compliment' (iltifat) aynı okunur ama farklı kelimelerdir."
+  },
+  "converse": {
+    senses: [
+      { p: "verb", tr: "sohbet etmek (/kənˈvɜːs/)", d: "Resmî dilde konuşmak.", ex: "They conversed in French.", exTr: "Fransızca sohbet ettiler." },
+      { p: "noun / adjective", tr: "ters, karşıt (/ˈkɒnvɜːs/)", d: "Bir şeyin tersi; 'conversely' tersine.", ex: "The converse is also true.", exTr: "Tersi de doğrudur." }
+    ]
+  },
+  "failure": {
+    senses: [
+      { p: "noun", tr: "başarısızlık", d: "Bir şeyi başaramama.", ex: "The plan was a complete failure.", exTr: "Plan tam bir başarısızlıktı." },
+      { p: "noun", tr: "(organ, makine) yetmezlik, arıza", d: "Bir organın ya da sistemin çalışmaması: heart failure = kalp yetmezliği.", ex: "The accident was caused by engine failure.", exTr: "Kazaya motor arızası neden oldu." },
+      { p: "noun", tr: "failure to V1: -memesi, -mama", d: "Bir şeyi yapmama durumu.", ex: "His failure to reply was rude.", exTr: "Cevap vermemesi kabaca bir davranıştı." }
+    ]
+  },
+  "flesh": {
+    senses: [
+      { p: "noun", tr: "et (vücut)", d: "İnsan ya da hayvan vücudundaki yumuşak doku.", ex: "The knife cut into his flesh.", exTr: "Bıçak etine saplandı." },
+      { p: "noun", tr: "meyve eti", d: "Meyvenin yenilen yumuşak kısmı.", ex: "The flesh of a mango is sweet and orange.", exTr: "Manganın eti tatlı ve turuncudur." },
+      { p: "phrase", tr: "in the flesh: bizzat, canlı canlı", d: "Fotoğrafta değil gerçekte.", ex: "I saw my favourite singer in the flesh!", exTr: "En sevdiğim şarkıcıyı canlı canlı gördüm!" }
+    ]
+  },
+  "get around": {
+    senses: [
+      { p: "phrasal", tr: "dolaşmak, gezmek", d: "Bir yerde bir yerden başka yere gitmek.", ex: "The easiest way to get around Istanbul is by ferry and metro.", exTr: "İstanbul'da dolaşmanın en kolay yolu vapur ve metro." },
+      { p: "phrasal", tr: "(sorun, kural) aşmak, etrafından dolaşmak", d: "Bir engeli çözmenin yolunu bulmak.", ex: "We found a way to get around the problem.", exTr: "Sorunu aşmanın bir yolunu bulduk." },
+      { p: "phrasal", tr: "(haber) yayılmak", d: "Bir haberin birçok kişiye ulaşması.", ex: "News gets around fast in a small town.", exTr: "Küçük bir kasabada haber çabuk yayılır." }
+    ],
+    note: "'Get around to + V-ing' sonunda bir şeyi yapmaya fırsat bulmak demektir."
+  },
+  "hardware": {
+    senses: [
+      { p: "noun", tr: "(bilgisayar) donanım", d: "Bilgisayarın fiziksel parçaları; 'software' yazılım.", ex: "The problem is with the hardware, not the software.", exTr: "Sorun yazılımda değil, donanımda." },
+      { p: "noun", tr: "hırdavat", d: "Çekiç, çivi gibi alet ve malzemeler.", ex: "You can buy screws at the hardware store.", exTr: "Vidaları hırdavatçıdan alabilirsin." }
+    ]
+  },
+  "hold back": {
+    senses: [
+      { p: "phrasal", tr: "(gelişmeyi) engellemek", d: "Birinin ya da bir şeyin ilerlemesini durdurmak.", ex: "Fear of making mistakes can hold you back.", exTr: "Hata yapma korkusu ilerlemeni engelleyebilir." },
+      { p: "phrasal", tr: "(duygu) tutmak, bastırmak", d: "Bir duyguyu göstermemek.", ex: "She couldn't hold back her tears.", exTr: "Gözyaşlarını tutamadı." },
+      { p: "phrasal", tr: "(bilgi) saklamak", d: "Bir bilgiyi söylememek.", ex: "I think he's holding something back.", exTr: "Bence bir şey saklıyor." }
+    ]
+  },
+  "judgement": {
+    senses: [
+      { p: "noun", tr: "sağduyu, muhakeme", d: "Doğru karar verme yeteneği.", ex: "I trust your judgement.", exTr: "Muhakemene güveniyorum." },
+      { p: "noun", tr: "görüş, değerlendirme", d: "Bir şey hakkında varılan kanaat.", ex: "In my judgement, the plan will work.", exTr: "Bence plan işe yarayacak." },
+      { p: "noun", tr: "(mahkeme) karar, hüküm", d: "Mahkemenin verdiği karar.", ex: "The court will give its judgement next week.", exTr: "Mahkeme kararını gelecek hafta verecek." }
+    ],
+    note: "ABD'de genellikle 'judgment' yazılır."
+  },
+  "lay down": {
+    senses: [
+      { p: "phrasal", tr: "(kural, ilke) koymak, belirlemek", d: "Resmî olarak kural koymak.", ex: "The rules are laid down in the student handbook.", exTr: "Kurallar öğrenci el kitabında belirtilmiştir." },
+      { p: "phrasal", tr: "yere koymak; (silah) bırakmak", d: "Bir şeyi yere bırakmak ya da savaşmayı bırakmak.", ex: "The soldiers laid down their weapons.", exTr: "Askerler silahlarını bıraktı." }
+    ]
+  },
+  "license": {
+    senses: [
+      { p: "noun", tr: "ehliyet, ruhsat, lisans", d: "Bir şeyi yapma izni veren resmî belge: driving licence.", ex: "You need a license to sell alcohol.", exTr: "Alkol satmak için ruhsat gerekir." },
+      { p: "verb", tr: "ruhsat vermek, izin vermek", d: "Resmî olarak yetki vermek.", ex: "The restaurant is licensed to serve wine.", exTr: "Restoranın şarap servisi yapma izni var." }
+    ],
+    note: "İngiliz İngilizcesinde isim 'licence', fiil 'license' yazılır; Amerikan İngilizcesinde ikisi de 'license'."
+  },
+  "military": {
+    senses: [
+      { p: "noun", tr: "ordu, silahlı kuvvetler (the military)", d: "Bir ülkenin askeri gücü.", ex: "He joined the military after school.", exTr: "Okuldan sonra orduya katıldı." },
+      { p: "adjective", tr: "askeri", d: "Ordu ile ilgili: military service = askerlik.", ex: "Military service is compulsory in some countries.", exTr: "Bazı ülkelerde askerlik zorunludur." }
+    ]
+  },
+  "orange": {
+    senses: [
+      { p: "noun", tr: "portakal", d: "Turuncu renkli turunçgil meyvesi.", ex: "I drink orange juice every morning.", exTr: "Her sabah portakal suyu içerim." },
+      { p: "adjective / noun", tr: "turuncu", d: "Portakal rengi.", ex: "She painted the door orange.", exTr: "Kapıyı turuncuya boyadı." }
+    ]
+  },
+  "passing": {
+    senses: [
+      { p: "phrase", tr: "in passing: laf arasında, geçerken", d: "Ana konu değilken kısaca.", ex: "She mentioned her new job in passing.", exTr: "Yeni işinden laf arasında bahsetti." },
+      { p: "adjective", tr: "geçici, kısa süreli", d: "Uzun sürmeyen: a passing interest.", ex: "It was just a passing interest.", exTr: "Bu sadece geçici bir ilgiydi." },
+      { p: "noun", tr: "(zaman) geçmesi; vefat", d: "Zamanın ilerlemesi ya da birinin ölümü (kibar dil).", ex: "We were sad to hear of his passing.", exTr: "Vefat haberine çok üzüldük." },
+      { p: "adjective", tr: "geçen (araç, kişi)", d: "Yanından geçip giden.", ex: "She waved at a passing car.", exTr: "Geçen bir arabaya el salladı." }
+    ]
+  },
+  "phase": {
+    senses: [
+      { p: "noun", tr: "aşama, evre", d: "Bir sürecin bölümlerinden biri.", ex: "The first phase of the project is complete.", exTr: "Projenin ilk aşaması tamamlandı." },
+      { p: "noun", tr: "geçici dönem (hevesi)", d: "Özellikle gençlerin geçici davranışları: It's just a phase.", ex: "Don't worry, it's just a phase.", exTr: "Merak etme, bu geçici bir dönem." },
+      { p: "phrasal", tr: "phase in / phase out: aşamalı başlatmak / kaldırmak", d: "Bir şeyi kademeli olarak uygulamaya koymak ya da bırakmak.", ex: "Plastic bags will be phased out by 2030.", exTr: "Plastik poşetler 2030'a kadar aşamalı olarak kaldırılacak." }
+    ]
+  },
+  "pick": {
+    senses: [
+      { p: "verb", tr: "seçmek", d: "Birkaç seçenek arasından birini almak.", ex: "Pick a number between one and ten.", exTr: "Birle on arasında bir sayı seç." },
+      { p: "verb", tr: "(meyve, çiçek) toplamak, koparmak", d: "Bir bitkiden koparmak.", ex: "We picked cherries in the garden.", exTr: "Bahçede kiraz topladık." },
+      { p: "phrase", tr: "take your pick: istediğini seç", d: "Seçimi birine bırakmak.", ex: "There are three cakes; take your pick.", exTr: "Üç pasta var; istediğini seç." }
+    ],
+    note: "'Pick a fight' kavga çıkarmak, 'pick someone's pocket' yankesicilik yapmak demektir."
+  },
+  "pin": {
+    senses: [
+      { p: "noun / verb", tr: "toplu iğne, raptiye; iğnelemek, tutturmak", d: "Kâğıt ya da kumaşı tutturmaya yarayan ince metal.", ex: "She pinned the notice to the board.", exTr: "Duyuruyu panoya tutturdu." },
+      { p: "noun", tr: "PIN (şifre)", d: "Banka kartı şifresi (Personal Identification Number).", ex: "Never tell anyone your PIN.", exTr: "Şifreni asla kimseye söyleme." },
+      { p: "phrasal", tr: "pin down: kesin olarak belirlemek", d: "Bir şeyi tam olarak tespit etmek.", ex: "Doctors couldn't pin down the cause of the pain.", exTr: "Doktorlar ağrının nedenini kesin olarak saptayamadı." }
+    ]
+  },
+  "possession": {
+    senses: [
+      { p: "noun", tr: "sahip olma, elde bulundurma", d: "Bir şeyin birinin elinde olması: in possession of.", ex: "He was arrested for possession of drugs.", exTr: "Uyuşturucu bulundurmaktan tutuklandı." },
+      { p: "noun", tr: "possessions: eşyalar, mal mülk", d: "Birine ait şeyler.", ex: "She lost all her possessions in the fire.", exTr: "Yangında bütün eşyalarını kaybetti." },
+      { p: "noun", tr: "(sporda) top hâkimiyeti", d: "Topun bir takımda olması.", ex: "Our team had 60% possession.", exTr: "Takımımız %60 topa sahip oldu." }
+    ]
+  },
+  "pot": {
+    senses: [
+      { p: "noun", tr: "tencere", d: "Yemek pişirmek için derin kap.", ex: "She made a big pot of soup.", exTr: "Büyük bir tencere çorba yaptı." },
+      { p: "noun", tr: "saksı", d: "Bitki yetiştirilen kap.", ex: "Put the plant in a bigger pot.", exTr: "Bitkiyi daha büyük bir saksıya koy." },
+      { p: "noun", tr: "demlik; (çay, kahve) bir demlik dolusu", d: "Çay ya da kahve kabı.", ex: "I'll make a pot of tea.", exTr: "Bir demlik çay yapayım." }
+    ]
+  },
+  "put aside": {
+    senses: [
+      { p: "phrasal", tr: "(para, zaman) ayırmak, biriktirmek", d: "Bir amaç için bir kenara koymak.", ex: "I put aside a little money every month.", exTr: "Her ay biraz para biriktiriyorum." },
+      { p: "phrasal", tr: "(sorun, fark) bir kenara bırakmak", d: "Bir şeyi şimdilik göz ardı etmek.", ex: "Let's put aside our differences and work together.", exTr: "Farklılıklarımızı bir kenara bırakıp birlikte çalışalım." }
+    ]
+  },
+  "refer to": {
+    senses: [
+      { p: "phrasal", tr: "-den söz etmek, -e değinmek", d: "Bir şeyden bahsetmek.", ex: "In her speech, she referred to the economic crisis.", exTr: "Konuşmasında ekonomik krize değindi." },
+      { p: "phrasal", tr: "anlamına gelmek, kastetmek", d: "Bir kelimenin bir şeyi ifade etmesi.", ex: "The term 'flora' refers to plant life.", exTr: "'Flora' terimi bitki örtüsünü ifade eder." },
+      { p: "phrasal", tr: "-e başvurmak, bakmak", d: "Bilgi için bir kaynağa bakmak.", ex: "You may refer to your notes during the exam.", exTr: "Sınav sırasında notlarına bakabilirsin." },
+      { p: "verb", tr: "refer someone to: (birini) yönlendirmek", d: "Birini bir uzmana göndermek.", ex: "My doctor referred me to a specialist.", exTr: "Doktorum beni bir uzmana yönlendirdi." }
+    ]
+  },
+  "relate": {
+    senses: [
+      { p: "verb", tr: "relate to: kendini özdeşleştirmek, anlamak", d: "Birinin duygularını anlamak ya da benzer deneyimi paylaşmak.", ex: "I can relate to how you feel.", exTr: "Ne hissettiğini anlayabiliyorum." },
+      { p: "verb", tr: "ilişkilendirmek, ilgili olmak", d: "İki şey arasında bağlantı kurmak.", ex: "The report relates poor health to low income.", exTr: "Rapor kötü sağlığı düşük gelirle ilişkilendiriyor." },
+      { p: "verb", tr: "anlatmak (resmî)", d: "Bir hikâyeyi anlatmak.", ex: "He related the story of his journey.", exTr: "Yolculuğunun hikâyesini anlattı." }
+    ]
+  },
+  "reverse": {
+    senses: [
+      { p: "verb", tr: "tersine çevirmek, geri almak", d: "Bir kararı ya da durumu tam tersine çevirmek.", ex: "The court reversed the earlier decision.", exTr: "Mahkeme önceki kararı bozdu." },
+      { p: "noun / adjective", tr: "ters; tersi", d: "Bir şeyin tam karşıtı: in reverse order.", ex: "Read the names in reverse order.", exTr: "İsimleri ters sırayla oku." },
+      { p: "verb", tr: "(araba) geri geri gitmek", d: "Aracı geriye sürmek.", ex: "She reversed the car out of the garage.", exTr: "Arabayı garajdan geri geri çıkardı." }
+    ]
+  },
+  "ruler": {
+    senses: [
+      { p: "noun", tr: "cetvel", d: "Düz çizgi çizmeye ve ölçmeye yarayan araç.", ex: "Use a ruler to draw a straight line.", exTr: "Düz bir çizgi çizmek için cetvel kullan." },
+      { p: "noun", tr: "hükümdar, yönetici", d: "Bir ülkeyi yöneten kişi.", ex: "Suleiman the Magnificent was a powerful ruler.", exTr: "Kanuni Sultan Süleyman güçlü bir hükümdardı." }
+    ]
+  },
+  "sack": {
+    senses: [
+      { p: "noun", tr: "çuval, torba", d: "Büyük kaba kumaştan torba.", ex: "He carried a sack of potatoes.", exTr: "Bir çuval patates taşıdı." },
+      { p: "verb / noun", tr: "(UK) işten kovmak; kovulma", d: "Gündelik dilde 'fire'; 'get the sack' kovulmak.", ex: "He got the sack for being late every day.", exTr: "Her gün geç kaldığı için kovuldu." }
+    ],
+    note: "'Hit the sack' yatıp uyumak demektir."
+  },
+  "scheme": {
+    senses: [
+      { p: "noun", tr: "(resmî) plan, program", d: "UK'de devletin ya da kurumun düzenli programı.", ex: "The government started a new scheme to help young workers.", exTr: "Hükümet genç çalışanlara yardım için yeni bir program başlattı." },
+      { p: "noun / verb", tr: "dolap, entrika; entrika çevirmek", d: "Gizli, hileli plan.", ex: "He was caught in a scheme to cheat investors.", exTr: "Yatırımcıları dolandırma planıyla yakalandı." },
+      { p: "phrase", tr: "colour scheme: renk düzeni", d: "Bir yerde kullanılan renklerin uyumu.", ex: "I like the colour scheme of your living room.", exTr: "Oturma odanın renk düzenini beğendim." }
+    ]
+  },
+  "secondary": {
+    senses: [
+      { p: "adjective", tr: "ikincil, ikinci derecede", d: "Daha az önemli.", ex: "Price is a secondary issue; quality comes first.", exTr: "Fiyat ikincil bir mesele; kalite önce gelir." },
+      { p: "adjective", tr: "ortaöğretim (secondary school)", d: "11-18 yaş arası okul (UK).", ex: "She teaches at a secondary school.", exTr: "Bir ortaöğretim okulunda öğretmen." },
+      { p: "adjective", tr: "ikincil (kaynak)", d: "Başka kaynakları yorumlayan: secondary source.", ex: "A textbook is a secondary source.", exTr: "Ders kitabı ikincil bir kaynaktır." }
+    ]
+  },
+  "see through": {
+    senses: [
+      { p: "phrasal", tr: "(hilesini) anlamak, kanmamak", d: "Birinin gerçek niyetini fark etmek.", ex: "I saw through his lies immediately.", exTr: "Yalanlarını hemen anladım." },
+      { p: "phrasal", tr: "sonuna kadar götürmek", d: "Bir işi bitene kadar sürdürmek.", ex: "She promised to see the project through.", exTr: "Projeyi sonuna kadar götüreceğine söz verdi." }
+    ],
+    note: "'See-through' sıfat olarak şeffaf, içi görünen demektir."
+  },
+  "select": {
+    senses: [
+      { p: "verb", tr: "seçmek", d: "Dikkatle seçmek ('choose'dan daha resmî).", ex: "Select the correct answer.", exTr: "Doğru cevabı seçin." },
+      { p: "adjective", tr: "seçkin, seçilmiş", d: "Az sayıda ve özel.", ex: "Only a select group of students was invited.", exTr: "Yalnızca seçilmiş bir öğrenci grubu davet edildi." }
+    ]
+  },
+  "set aside": {
+    senses: [
+      { p: "phrasal", tr: "(para, zaman) ayırmak", d: "Belirli bir amaç için saklamak.", ex: "Set aside an hour every day for reading.", exTr: "Her gün okumaya bir saat ayır." },
+      { p: "phrasal", tr: "bir kenara bırakmak", d: "Bir şeyi şimdilik görmezden gelmek.", ex: "Let's set aside our personal feelings.", exTr: "Kişisel duygularımızı bir kenara bırakalım." },
+      { p: "phrasal", tr: "(mahkeme kararını) bozmak", d: "Bir kararı geçersiz kılmak.", ex: "The higher court set aside the verdict.", exTr: "Üst mahkeme kararı bozdu." }
+    ]
+  },
+  "set out": {
+    senses: [
+      { p: "phrasal", tr: "yola çıkmak", d: "Bir yolculuğa başlamak.", ex: "We set out early in the morning.", exTr: "Sabah erkenden yola çıktık." },
+      { p: "phrasal", tr: "(set out to) -meyi amaçlamak, işe koyulmak", d: "Bir amaçla bir şeye başlamak.", ex: "She set out to become a doctor.", exTr: "Doktor olmayı hedefledi." },
+      { p: "phrasal", tr: "(ayrıntılı) açıklamak, ortaya koymak", d: "Bir şeyi açıkça yazmak ya da anlatmak.", ex: "The report sets out the main problems.", exTr: "Rapor başlıca sorunları ortaya koyuyor." }
+    ]
+  },
+  "share": {
+    senses: [
+      { p: "verb", tr: "paylaşmak", d: "Bir şeyi başkasıyla birlikte kullanmak ya da bölmek.", ex: "I share a flat with two friends.", exTr: "İki arkadaşımla aynı evi paylaşıyorum." },
+      { p: "noun", tr: "pay", d: "Bir bütünden düşen kısım.", ex: "Everyone paid their share of the bill.", exTr: "Herkes hesaptaki payını ödedi." },
+      { p: "noun", tr: "hisse (senedi)", d: "Bir şirketin sahiplik birimi.", ex: "He bought shares in a tech company.", exTr: "Bir teknoloji şirketinden hisse aldı." },
+      { p: "verb", tr: "(fikir, bilgi) paylaşmak; (görüşe) katılmak", d: "Aynı görüşe sahip olmak ya da bilgi vermek.", ex: "I don't share your opinion.", exTr: "Senin görüşüne katılmıyorum." }
+    ]
+  },
+  "shoot": {
+    senses: [
+      { p: "verb", tr: "ateş etmek, vurmak", d: "Silahla ateş etmek.", ex: "The hunter shot a rabbit.", exTr: "Avcı bir tavşan vurdu." },
+      { p: "verb / noun", tr: "(film, fotoğraf) çekmek; çekim", d: "Kamera ile çekim yapmak.", ex: "The film was shot in Cappadocia.", exTr: "Film Kapadokya'da çekildi." },
+      { p: "verb", tr: "şut çekmek", d: "Topu kaleye ya da potaya atmak.", ex: "He shot and scored!", exTr: "Şut çekti ve gol attı!" },
+      { p: "noun", tr: "filiz", d: "Bitkinin yeni sürgünü.", ex: "Green shoots appeared in spring.", exTr: "İlkbaharda yeşil filizler çıktı." }
+    ],
+    note: "Düzensiz fiil: shoot – shot – shot."
+  },
+  "since": {
+    senses: [
+      { p: "conjunction", tr: "çünkü, -diği için", d: "Bir nedeni bildirir (bilinen bir neden).", ex: "Since you're here, you can help me.", exTr: "Madem buradasın, bana yardım edebilirsin." },
+      { p: "preposition", tr: "-den beri", d: "Present Perfect ile bir başlangıç noktası bildirir.", ex: "I have lived here since 2015.", exTr: "2015'ten beri burada yaşıyorum." },
+      { p: "adverb", tr: "o zamandan beri", d: "Geçmişteki bir andan şimdiye kadar.", ex: "We met in 2010 and have been friends ever since.", exTr: "2010'da tanıştık ve o zamandan beri arkadaşız." }
+    ],
+    note: "'Since' başlangıç noktasıyla (since Monday), 'for' süreyle kullanılır (for three days)."
+  },
+  "sphere": {
+    senses: [
+      { p: "noun", tr: "küre", d: "Top şeklinde geometrik cisim.", ex: "The Earth is not a perfect sphere.", exTr: "Dünya kusursuz bir küre değildir." },
+      { p: "noun", tr: "alan, saha (etki)", d: "Bir etkinlik ya da ilgi alanı: the political sphere.", ex: "Women are now active in every sphere of public life.", exTr: "Kadınlar artık kamusal hayatın her alanında etkin." }
+    ]
+  },
+  "spread": {
+    senses: [
+      { p: "verb", tr: "yayılmak; yaymak", d: "Daha geniş bir alana ulaşmak.", ex: "The virus spread quickly.", exTr: "Virüs hızla yayıldı." },
+      { p: "verb", tr: "sürmek", d: "Yumuşak bir maddeyi yüzeye yaymak.", ex: "She spread butter on her bread.", exTr: "Ekmeğine tereyağı sürdü." },
+      { p: "verb", tr: "(zamana) yaymak", d: "Bir işi uzun süreye bölmek.", ex: "You can spread the payments over twelve months.", exTr: "Ödemeleri on iki aya yayabilirsin." }
+    ],
+    note: "Düzensiz fiil ve üç hâli aynıdır: spread – spread – spread."
+  },
+  "stand by": {
+    senses: [
+      { p: "phrasal", tr: "(birinin) yanında olmak, desteklemek", d: "Zor zamanda birine destek olmak.", ex: "My family stood by me when I lost my job.", exTr: "İşimi kaybettiğimde ailem yanımda durdu." },
+      { p: "phrasal", tr: "(sözünün, kararının) arkasında durmak", d: "Söylediği şeyi değiştirmemek.", ex: "I stand by what I said.", exTr: "Söylediğimin arkasındayım." },
+      { p: "phrasal", tr: "hazır beklemek", d: "Gerektiğinde harekete geçmek üzere beklemek.", ex: "Ambulances were standing by.", exTr: "Ambulanslar hazırda bekliyordu." },
+      { p: "phrasal", tr: "seyirci kalmak", d: "Kötü bir şeye müdahale etmemek.", ex: "We can't just stand by and watch.", exTr: "Öylece seyirci kalamayız." }
+    ]
+  },
+  "stand for": {
+    senses: [
+      { p: "phrasal", tr: "(kısaltma) ... anlamına gelmek", d: "Bir kısaltmanın açılımı olmak.", ex: "BBC stands for British Broadcasting Corporation.", exTr: "BBC, British Broadcasting Corporation'ın kısaltmasıdır." },
+      { p: "phrasal", tr: "savunmak, temsil etmek", d: "Bir ilkeyi desteklemek.", ex: "The party stands for equality.", exTr: "Parti eşitliği savunuyor." },
+      { p: "phrasal", tr: "(won't stand for) katlanmamak, göz yummamak", d: "Olumsuz cümlelerde bir şeye izin vermemek.", ex: "I won't stand for this behaviour.", exTr: "Bu davranışa göz yummam." }
+    ]
+  },
+  "start up": {
+    senses: [
+      { p: "phrasal", tr: "(motor, bilgisayar) çalıştırmak; çalışmak", d: "Bir makineyi çalıştırmak.", ex: "The engine won't start up.", exTr: "Motor çalışmıyor." },
+      { p: "phrasal", tr: "(iş) kurmak", d: "Yeni bir şirket başlatmak; 'start-up' yeni girişim.", ex: "They started up a small online business.", exTr: "Küçük bir internet işi kurdular." }
+    ]
+  },
+  "step up": {
+    senses: [
+      { p: "phrasal", tr: "artırmak, yoğunlaştırmak", d: "Çabayı ya da hızı artırmak.", ex: "The police have stepped up security at the airport.", exTr: "Polis havalimanında güvenliği artırdı." },
+      { p: "phrasal", tr: "sorumluluk almak, öne çıkmak", d: "Gerektiğinde bir görevi üstlenmek.", ex: "When the captain was injured, she stepped up.", exTr: "Kaptan sakatlanınca sorumluluğu o üstlendi." }
+    ]
+  },
+  "strip": {
+    senses: [
+      { p: "noun", tr: "şerit, ince uzun parça", d: "Dar ve uzun parça: Gaza Strip = Gazze Şeridi.", ex: "Cut the paper into thin strips.", exTr: "Kâğıdı ince şeritler hâlinde kes." },
+      { p: "verb", tr: "soymak, sökmek, kazımak", d: "Bir yüzeyin kaplamasını çıkarmak.", ex: "We stripped the old wallpaper.", exTr: "Eski duvar kâğıdını söktük." },
+      { p: "verb", tr: "soyunmak", d: "Giysilerini çıkarmak.", ex: "The doctor asked him to strip to the waist.", exTr: "Doktor ondan belden yukarısını soyunmasını istedi." },
+      { p: "verb", tr: "(hak, unvan) elinden almak (strip of)", d: "Birinin bir şeyini resmî olarak almak.", ex: "He was stripped of his medal.", exTr: "Madalyası elinden alındı." }
+    ]
+  },
+  "submit": {
+    senses: [
+      { p: "verb", tr: "teslim etmek, sunmak", d: "Ödev, başvuru ya da belgeyi resmî olarak vermek.", ex: "Submit your application before 1 May.", exTr: "Başvurunu 1 Mayıs'tan önce teslim et." },
+      { p: "verb", tr: "boyun eğmek (submit to)", d: "İsteksizce birinin gücünü kabul etmek.", ex: "They refused to submit to the new rules.", exTr: "Yeni kurallara boyun eğmeyi reddettiler." }
+    ],
+    note: "İsmi 'submission'dır (teslim; boyun eğme)."
+  },
+  "superior": {
+    senses: [
+      { p: "adjective", tr: "üstün, daha iyi (superior to)", d: "Daha kaliteli ya da daha iyi ('than' almaz).", ex: "This model is superior to the old one.", exTr: "Bu model eskisinden üstün." },
+      { p: "noun", tr: "amir, üst", d: "İş yerinde daha yüksek mevkideki kişi.", ex: "Report the problem to your superior.", exTr: "Sorunu amirine bildir." },
+      { p: "adjective", tr: "kibirli, üstten bakan", d: "Kendini başkalarından üstün gören.", ex: "She has a superior attitude.", exTr: "Tepeden bakan bir tavrı var." }
+    ]
+  },
+  "substitute": {
+    senses: [
+      { p: "verb", tr: "yerine kullanmak (substitute X for Y)", d: "Bir şeyin yerine başka bir şey koymak.", ex: "You can substitute honey for sugar in this recipe.", exTr: "Bu tarifte şeker yerine bal kullanabilirsin." },
+      { p: "noun", tr: "yedek (oyuncu), vekil öğretmen", d: "Birinin yerine geçen kişi.", ex: "He came on as a substitute in the second half.", exTr: "İkinci yarıda yedek olarak oyuna girdi." },
+      { p: "noun", tr: "ikame, alternatif (substitute for)", d: "Bir şeyin yerini tutan şey.", ex: "There is no substitute for hard work.", exTr: "Sıkı çalışmanın yerini hiçbir şey tutamaz." }
+    ],
+    note: "Dikkat: 'substitute X for Y' = Y yerine X kullanmak (X yeni olandır)."
+  },
+  "swing": {
+    senses: [
+      { p: "verb", tr: "sallanmak; sallamak", d: "İleri geri hareket etmek.", ex: "The children were swinging on the gate.", exTr: "Çocuklar kapıda sallanıyordu." },
+      { p: "noun", tr: "salıncak", d: "Çocukların sallandığı oturak.", ex: "There are swings in the park.", exTr: "Parkta salıncaklar var." },
+      { p: "noun", tr: "(ani) değişim", d: "Görüş ya da ruh hâlindeki ani değişim: mood swings.", ex: "She suffers from mood swings.", exTr: "Ani duygu değişimleri yaşıyor." }
+    ],
+    note: "Düzensiz fiil: swing – swung – swung. 'In full swing' tam gaz devam eden demektir."
+  },
+  "take up": {
+    senses: [
+      { p: "phrasal", tr: "(hobi, spor) başlamak", d: "Yeni bir uğraşa başlamak.", ex: "I've taken up yoga.", exTr: "Yogaya başladım." },
+      { p: "phrasal", tr: "(yer, zaman) kaplamak, almak", d: "Bir alanı ya da süreyi doldurmak.", ex: "This sofa takes up too much space.", exTr: "Bu kanepe çok yer kaplıyor." },
+      { p: "phrasal", tr: "(teklif) kabul etmek", d: "'Take someone up on an offer' teklifi kabul etmek.", ex: "I'll take you up on that offer.", exTr: "Bu teklifini kabul ediyorum." }
+    ]
+  },
+  "tap": {
+    senses: [
+      { p: "noun", tr: "musluk (UK)", d: "Suyun aktığı musluk; ABD'de 'faucet'.", ex: "Don't leave the tap running.", exTr: "Musluğu açık bırakma." },
+      { p: "verb / noun", tr: "hafifçe vurmak; dokunmak", d: "Parmakla hafifçe vurmak; ekrana dokunmak.", ex: "Tap the screen twice to zoom in.", exTr: "Yakınlaştırmak için ekrana iki kez dokun." },
+      { p: "verb", tr: "(kaynak) kullanmak, yararlanmak (tap into)", d: "Bir kaynaktan faydalanmak.", ex: "The company wants to tap into the Asian market.", exTr: "Şirket Asya pazarına girmek istiyor." },
+      { p: "verb", tr: "(telefonu) dinlemek", d: "Gizlice telefon dinlemek.", ex: "The police tapped his phone.", exTr: "Polis telefonunu dinledi." }
+    ],
+    note: "'Tap water' musluk suyu demektir."
+  },
+  "tape": {
+    senses: [
+      { p: "noun / verb", tr: "bant; bantlamak", d: "Yapışkan şerit.", ex: "Fix the poster to the wall with tape.", exTr: "Posteri duvara bantla yapıştır." },
+      { p: "noun / verb", tr: "kaset, kayıt; kaydetmek", d: "Ses ya da görüntü kaydı (eski).", ex: "The interview was recorded on tape.", exTr: "Röportaj kasete kaydedildi." },
+      { p: "phrase", tr: "red tape: bürokrasi, kırtasiyecilik", d: "Gereksiz resmî prosedürler.", ex: "Starting a business involves a lot of red tape.", exTr: "İş kurmak çok fazla bürokrasi gerektiriyor." }
+    ]
+  },
+  "thesis": {
+    senses: [
+      { p: "noun", tr: "tez (yüksek lisans, doktora)", d: "Bir derece için yazılan uzun araştırma çalışması.", ex: "She is writing her master's thesis on climate policy.", exTr: "İklim politikası üzerine yüksek lisans tezini yazıyor." },
+      { p: "noun", tr: "tez, ana fikir, iddia", d: "Bir yazıda savunulan ana düşünce: thesis statement.", ex: "Your essay needs a clear thesis statement.", exTr: "Kompozisyonunun net bir tez cümlesine ihtiyacı var." }
+    ],
+    note: "Çoğulu 'theses' (/ˈθiːsiːz/)'tir."
+  },
+  "trace": {
+    senses: [
+      { p: "noun", tr: "iz, belirti", d: "Bir şeyin varlığını gösteren küçük işaret: without trace.", ex: "The ship disappeared without a trace.", exTr: "Gemi iz bırakmadan kayboldu." },
+      { p: "verb", tr: "izini sürmek, bulmak", d: "Birini ya da bir şeyi araştırıp bulmak.", ex: "Police traced the call to a hotel.", exTr: "Polis aramanın bir otelden yapıldığını tespit etti." },
+      { p: "verb", tr: "(kökenini) izlemek (trace back)", d: "Bir şeyin kökenini bulmak.", ex: "The tradition can be traced back to the 15th century.", exTr: "Bu geleneğin kökeni 15. yüzyıla kadar uzanıyor." },
+      { p: "noun", tr: "eser miktar", d: "Çok küçük miktar: traces of nuts.", ex: "This product may contain traces of nuts.", exTr: "Bu ürün eser miktarda kuruyemiş içerebilir." }
+    ]
+  },
+  "transfer": {
+    senses: [
+      { p: "verb / noun", tr: "aktarmak, havale etmek; havale", d: "Parayı ya da bilgiyi bir yerden başka yere göndermek.", ex: "I transferred the money to your account.", exTr: "Parayı hesabına aktardım." },
+      { p: "verb / noun", tr: "(okul, iş, takım) nakil; transfer olmak", d: "Başka bir yere geçmek.", ex: "He transferred to a university in Ankara.", exTr: "Ankara'daki bir üniversiteye yatay geçiş yaptı." },
+      { p: "noun", tr: "(havalimanı) transfer", d: "Otel ile havalimanı arası ulaşım.", ex: "The price includes airport transfers.", exTr: "Fiyata havalimanı transferleri dahil." }
+    ],
+    note: "Fiil /trænsˈfɜː/, isim /ˈtrænsfɜː/ okunur."
+  },
+  "transport": {
+    senses: [
+      { p: "noun", tr: "ulaşım (UK)", d: "Taşıma sistemi: public transport = toplu taşıma (ABD: transportation).", ex: "Public transport is cheap in this city.", exTr: "Bu şehirde toplu taşıma ucuz." },
+      { p: "verb", tr: "taşımak, nakletmek", d: "İnsan ya da mal taşımak.", ex: "The goods are transported by ship.", exTr: "Mallar gemiyle taşınıyor." }
+    ],
+    note: "Fiil /trænˈspɔːt/, isim /ˈtrænspɔːt/ okunur."
+  },
+  "uniform": {
+    senses: [
+      { p: "noun", tr: "üniforma, forma", d: "Okul, iş ya da takım için giyilen aynı tip giysi.", ex: "Students must wear a school uniform.", exTr: "Öğrencilerin okul forması giymesi zorunlu." },
+      { p: "adjective", tr: "tek tip, aynı, değişmeyen", d: "Her yerde aynı olan.", ex: "The rooms are uniform in size.", exTr: "Odaların hepsi aynı büyüklükte." }
+    ]
+  },
+  "venture": {
+    senses: [
+      { p: "noun", tr: "(riskli) girişim, iş", d: "Riskli yeni iş: joint venture = ortak girişim.", ex: "Their new business venture was a success.", exTr: "Yeni iş girişimleri başarılı oldu." },
+      { p: "verb", tr: "cesaret edip gitmek, atılmak", d: "Tehlikeli ya da bilinmeyen bir yere gitmek.", ex: "Few people venture out in this cold.", exTr: "Bu soğukta pek az kişi dışarı çıkmaya cesaret ediyor." },
+      { p: "phrase", tr: "venture capital: risk sermayesi", d: "Yeni şirketlere yapılan yatırım.", ex: "The start-up raised money from venture capital firms.", exTr: "Girişim, risk sermayesi şirketlerinden para topladı." }
+    ]
+  },
+  "wear out": {
+    senses: [
+      { p: "phrasal", tr: "eskimek, aşınmak; eskitmek", d: "Kullanıla kullanıla bozulmak.", ex: "My shoes have worn out.", exTr: "Ayakkabılarım eskidi." },
+      { p: "phrasal", tr: "çok yormak, bitkin düşürmek", d: "Birini çok yorgun bırakmak; 'worn out' bitkin.", ex: "The long journey wore me out.", exTr: "Uzun yolculuk beni bitirdi." }
+    ]
+  },
+  "withdraw": {
+    senses: [
+      { p: "verb", tr: "(para) çekmek", d: "Bankadan para almak.", ex: "I need to withdraw some cash.", exTr: "Biraz nakit para çekmem gerekiyor." },
+      { p: "verb", tr: "(asker) geri çekmek; çekilmek", d: "Bir yerden ayrılmak ya da birlikleri çıkarmak.", ex: "The troops were withdrawn from the area.", exTr: "Askerler bölgeden çekildi." },
+      { p: "verb", tr: "(teklif, söz) geri almak; (yarıştan) çekilmek", d: "Bir şeyi iptal etmek ya da katılmaktan vazgeçmek.", ex: "She withdrew from the race because of an injury.", exTr: "Sakatlık nedeniyle yarıştan çekildi." }
+    ],
+    note: "Düzensiz fiil: withdraw – withdrew – withdrawn. 'Withdrawn' sıfat olarak içine kapanık demektir."
+  },
+  "write off": {
+    senses: [
+      { p: "phrasal", tr: "(borcu) silmek", d: "Bir borcun ödenmeyeceğini kabul edip iptal etmek.", ex: "The bank wrote off the debt.", exTr: "Banka borcu sildi." },
+      { p: "phrasal", tr: "gözden çıkarmak, başarısız saymak", d: "Birinin ya da bir şeyin başarılı olamayacağına karar vermek.", ex: "Don't write him off; he might surprise you.", exTr: "Onu gözden çıkarma; seni şaşırtabilir." },
+      { p: "phrasal", tr: "(aracı) hurdaya çıkarmak", d: "Aracın tamir edilemeyecek kadar hasar görmesi.", ex: "The car was written off after the accident.", exTr: "Kazadan sonra araba pert oldu." }
+    ]
+  },
+  "to": {
+    senses: [
+      { p: "preposition", tr: "-e, -a (yön)", d: "Bir yere doğru hareketi gösterir.", ex: "I'm going to the library.", exTr: "Kütüphaneye gidiyorum." },
+      { p: "infinitive", tr: "-mek, -mak; -mek için", d: "Fiilin mastar hâli ya da amaç bildirir.", ex: "I came here to study.", exTr: "Buraya ders çalışmak için geldim." },
+      { p: "preposition", tr: "-e kadar", d: "Bir aralığın sonunu gösterir: from 9 to 5.", ex: "The shop is open from 9 to 6.", exTr: "Dükkân 9'dan 6'ya kadar açık." },
+      { p: "preposition", tr: "(saat) kala", d: "Saatte 'kala' anlamında.", ex: "It's ten to five.", exTr: "Saat beşe on var." }
+    ],
+    note: "Bazı kalıplarda 'to' edattır ve ardından V-ing gelir: look forward to meeting you, be used to waking up early."
   }
 };
 
