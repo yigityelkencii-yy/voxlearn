@@ -314,7 +314,7 @@ const EX_TR = {
 "balance": ["18gd278", "Dengesini kaybedip düştü."],
 "ball": ["c2rloj", "Parkta top oynadılar."],
 "ban": ["1j2dcj5", "Şehir, kamuya açık yerlerde sigara içmeyi yasakladı."],
-"band": ["m13jr2", "Saç bandı taktı."],
+"band": ["6tqh0f", "Ağabeyim bir rock grubunda gitar çalıyor."],
 "bandage": ["zdxf7p", "Koluna bandaj sardı."],
 "bank": ["123xt5t", "Nehir kıyısına oturdular."],
 "bar": ["17t4j12", "Pencereler demir parmaklıklarla korunuyordu."],
