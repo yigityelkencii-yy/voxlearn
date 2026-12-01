@@ -4835,7 +4835,8 @@ function applyFcLearningExtras(card) {
   }
 }
 
-// Açılışta kayıtlı Cümle modunu uygula (kart ilk kez bu satırdan önce çizildiği için yeniden çiz)
+// Kayıtlı Cümle modunun düğme görünümünü uygula. Kart açılışta baslat.js'te çizilir ve bu bayrağı zaten görür;
+// buradaki yeniden çizim yalnızca kart daha önce çizilmişse (currentBatchWords doluysa) devreye girer.
 try {
   updateFcClozeModeUI();
   if (isFcClozeMode && typeof renderFlashcard === 'function' && typeof currentBatchWords !== 'undefined' && currentBatchWords.length) renderFlashcard();
