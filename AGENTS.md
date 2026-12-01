@@ -3,9 +3,13 @@
 Statik bir PWA. GitHub Pages `main` dalından yayınlar; derleme adımı yoktur, tek istisna aşağıdaki CSS.
 
 ## Dosyalar
-- `index.html` – arayüz ve tüm uygulama mantığı (tek `<script>` bloğu).
-- `data/words.js` – `allWords` (3.750 kelime). `index.html` bunu ana betikten önce yükler.
-- `data/extras.js` – `COMPREHENSIVE_DICT`, `READING_VOCAB_EXTENSIONS`, `IDIOMS_DATA`.
+- `index.html` – sayfa iskeleti (işaretleme). Stil ve betik ayrı dosyalarda; yükleme sırası önemlidir.
+- `css/base.css` → `tw.css` → `css/site.css` – bu sırayla yüklenir. `site.css` Tailwind sınıflarını ezen site katmanı (koyu tema dahil); `tw.css`'ten SONRA gelmeli.
+- `js/*.js` – uygulama mantığı, klasik `<script src>` (modül değil: HTML'deki `onclick="fn()"` global fonksiyonlara dayanır; üst düzey `const`/`let`/`function` dosyalar arasında paylaşılır). Sıra: `core` (hafıza, seri, ses, toast, seviye testi) → `nav` (sekme geçişi, bölüm menüleri) → `kelimeler` (kartlar, SRS, boşluk doldurma, eşleştirme, sözlük, klavye, kelime defteri, yedekleme, Leitner) → `okuma` (okuma lab, yazma geliştirici) → `sinav` (ısı haritası/rozetler, dikte, deneme sınavı) → `ilerleme` (SW kaydı, Bugün/İlerleme) → `gramer` (gramer verisi ve alanı, deyimler, fiil/edat arenaları) → `pratik` (hata kasası, blitz) → `lab` (kelime röntgeni, cümle ameliyatı) → `baslat` (açılış çağrıları; EN SON yüklenir). Kural: bir dosyanın yüklenirken çalışan kodu yalnız kendisinden önceki dosyalarda tanımlı şeyleri kullanabilir; açılışta çalışacak yeni çağrıları `baslat.js`'e koy. Yeni dosya eklersen `index.html`'e doğru yere ve `sw.js`'e ekle.
+- `tools/smoke.js` – tarayıcı duman testi: site açıkken yükle, `await vxSmoke()` → tüm bölümleri açar, `errors` boş olmalı. Kod taşıma/büyük değişiklikten sonra çalıştır.
+- `data/words.js` – `allWords` (kelime listesi). `index.html` bunu `js/*.js`'ten önce yükler.
+- `data/idioms.js` – `IDIOMS_DATA` (deyimler). `data/reading.js` – `READING_PRESETS` (okuma metinleri; `content.py reading-add`). `data/senses.js` – `WORD_SENSES` (anlam listeleri).
+- `data/extras.js` – `COMPREHENSIVE_DICT`, `READING_VOCAB_EXTENSIONS`.
 - `data/enrich.js` – `WORD_ENRICH`: anlam anlam açıklamalar, örnek çevirileri ve kullanım notları; yüklenince `allWords` içindeki aynı kelimelerin üzerine yazılır. Alan açıklaması dosyanın başında.
 - `data/grammar.js` – Gramer öğrenme alanı: `GRAMMAR_PLUS` (mevcut konulara özet, ipucu kelimeler, Türkçe farkı, incelikler, ek hatalar, mini test, ilgili konular) ve `GRAMMAR_NEW` (yeni konular). `index.html` yüklenirken `grammarTopicsData`'ya ekler; alan açıklaması dosyanın başında. Konu bitirme / ilerleme takibi yoktur (kullanıcı isteği: başvuru ve tekrar alanı); yalnız son açılan konu `voxlearn_grammar_last_v1` anahtarında tutulur.
 - `data/grammar-practice.js` – Gramer pratik verisi: `GRAMMAR_PRODUCE` (konu başına hedef yapı düzenli ifadesi + Türkçeden çeviri alıştırması), `GRAMMAR_ERROR_RULES` (genel hata kuralları), `GRAMMAR_LISTEN` (Dinle-Ayırt çiftleri), `GRAMMAR_EXERCISE_LINKS` (Fiil Çekimi / Hata Avcısı sorularının konu eşlemesi), `GRAMMAR_DETECT` (Okuma Labı gramer gözlüğü). Düzenli ifadelerde `{V3}`, `{V2}`, `{VING}`, `{V2only}`, `{V3only}` yer tutucuları `irregularVerbsData`'dan çalışma anında doldurulur. Kural ekleyince doğruluk testi: kabul edilen her çeviri hedef yapıyı bulmalı ve hiçbir hata kuralına takılmamalı; `allWords` örnek cümlelerinde hata kuralı tetiklenmemeli.
@@ -16,7 +20,7 @@ Statik bir PWA. GitHub Pages `main` dalından yayınlar; derleme adımı yoktur,
 - `sw.js` – service worker (network-first). Dosya eklersen `ASSETS_TO_CACHE`'e ekle, her yayında `CACHE_NAME` sürümünü artır.
 
 ## ÖNEMLİ: Tailwind sınıfı ekledikten sonra tw.css'i yeniden üret
-`index.html` veya `data/*.js` içinde daha önce kullanılmamış bir Tailwind sınıfı (ör. `bg-teal-700`, `mt-[13px]`) kullanırsan o sınıf `tw.css`'te yoktur ve görünmez. Değişiklikten sonra çalıştır:
+`index.html`, `js/*.js` veya `data/*.js` içinde daha önce kullanılmamış bir Tailwind sınıfı (ör. `bg-teal-700`, `mt-[13px]`) kullanırsan o sınıf `tw.css`'te yoktur ve görünmez. Değişiklikten sonra çalıştır:
 
 ```bash
 npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind.input.css -o tw.css
@@ -24,7 +28,7 @@ npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind.input.css -o tw.css
 
 Sınıf adını JS'te parça parça birleştiriyorsan (`bg-${renk}-500`), olası tam adları `tailwind.config.js` içindeki `safelist`'e ekle.
 
-`tw.css` bağlantısı `<head>` içinde özel `<style>` bloğundan SONRA gelmelidir; sırayı değiştirme.
+`<head>` sırası `css/base.css` → `tw.css` → `css/site.css`; değiştirme.
 
 ## Kayıtlar
 Tüm kullanıcı verisi `localStorage`'da `voxlearn_` / `vox_` önekli anahtarlarda durur. Yedek (v4) bu anahtarların tamamını `storage` alanına yazar; yeni anahtar eklerken bu öneklerden birini kullan ki yedeğe girsin.

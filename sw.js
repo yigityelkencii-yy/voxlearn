@@ -1,10 +1,22 @@
 // VoxLearn Service Worker - Network-First Cache Strategy & PWA Support
-const CACHE_NAME = 'voxlearn-cache-v71';
+const CACHE_NAME = 'voxlearn-cache-v72';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './tw.css',
+  './css/base.css',
+  './css/site.css',
+  './js/core.js',
+  './js/nav.js',
+  './js/kelimeler.js',
+  './js/okuma.js',
+  './js/sinav.js',
+  './js/ilerleme.js',
+  './js/gramer.js',
+  './js/pratik.js',
+  './js/lab.js',
+  './js/baslat.js',
   './data/words.js',
   './data/extras.js',
   './data/idioms.js',

@@ -1,9 +1,9 @@
 /** VoxLearn - Tailwind derleme ayarı.
- * index.html'de yeni Tailwind sınıfı kullandıktan sonra tw.css'i yeniden üret:
+ * index.html, js/*.js ya da data/*.js içinde yeni Tailwind sınıfı kullandıktan sonra tw.css'i yeniden üret:
  *   npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind.input.css -o tw.css --minify
  */
 module.exports = {
-  content: ['./index.html', './data/*.js'],
+  content: ['./index.html', './data/*.js', './js/*.js', './css/*.css'],
   safelist: [
     // Okuma Laboratuvarı lazer ve gramer gözlüğü butonları sınıfı JS içinde birleştirerek üretiyor
     { pattern: /^(border|bg)-(sky|amber|purple|emerald|rose|cyan|teal)-(100|200|300|500|600|700)$/ },
