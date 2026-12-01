@@ -1,5 +1,5 @@
 // VoxLearn Service Worker - Network-First Cache Strategy & PWA Support
-const CACHE_NAME = 'voxlearn-cache-v70';
+const CACHE_NAME = 'voxlearn-cache-v71';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

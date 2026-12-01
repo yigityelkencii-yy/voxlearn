@@ -974,7 +974,7 @@
       <div id="levelFilterBar" class="hidden bg-white/70 border-b border-[#DFDBD2] px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto scrollbar-none">
         <div class="max-w-4xl mx-auto flex items-center gap-1.5 overflow-x-auto text-xs font-medium scrollbar-none py-0.5">
           <span class="text-[11px] text-[#687885] font-medium mr-1 shrink-0">Kur:</span>
-          <button onclick="setLevelFilter('ALL')" id="lvlBtn-ALL" class="lvl-btn px-2.5 py-1 rounded-lg bg-[#E5F0F2] text-[#165B68] border border-[#BBD6DC] font-semibold transition whitespace-nowrap shrink-0">Tümü (3.750)</button>
+          <button onclick="setLevelFilter('ALL')" id="lvlBtn-ALL" class="lvl-btn px-2.5 py-1 rounded-lg bg-[#E5F0F2] text-[#165B68] border border-[#BBD6DC] font-semibold transition whitespace-nowrap shrink-0">Tümü (<span id="lvlAllCount">3.750</span>)</button>
           <button onclick="setLevelFilter('A1')" id="lvlBtn-A1" class="lvl-btn px-2.5 py-1 rounded-lg text-[#465866] hover:text-[#142330] transition whitespace-nowrap shrink-0">A1</button>
           <button onclick="setLevelFilter('A2')" id="lvlBtn-A2" class="lvl-btn px-2.5 py-1 rounded-lg text-[#465866] hover:text-[#142330] transition whitespace-nowrap shrink-0">A2</button>
           <button onclick="setLevelFilter('B1')" id="lvlBtn-B1" class="lvl-btn px-2.5 py-1 rounded-lg text-[#465866] hover:text-[#142330] transition whitespace-nowrap shrink-0">B1</button>
@@ -4021,6 +4021,11 @@
         const l = JSON.parse(localStorage.getItem(STORAGE_LEARN_KEY) || '[]');
         learnSet = new Set(l);
       } catch(e) { learnSet = new Set(); }
+
+      try {
+        const allCountEl = document.getElementById('lvlAllCount');
+        if (allCountEl) allCountEl.textContent = allWords.length.toLocaleString('tr-TR');
+      } catch(e) {}
 
       try {
         const savedLvl = localStorage.getItem(STORAGE_LVL_KEY);

@@ -418,6 +418,7 @@ def words_add(new_path):
         if len(p) not in (9, 10):
             sys.exit(f'satır {ln}: {len(p)} alan var: {line}')
         w, pos, lvl, tr, ex, extr_t, colloc, syn, ipa = p[:9]
+        pos = {'verb, adjective': 'adjective, verb', 'noun, adjective': 'adjective, noun'}.get(pos, pos)
         if w.lower() in have:
             sys.exit(f'satır {ln}: "{w}" zaten var')
         if pos not in WORD_POS and pos not in {x['pos'] for x in words}:
