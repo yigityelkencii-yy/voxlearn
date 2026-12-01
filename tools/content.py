@@ -398,7 +398,67 @@ def reading_add(new_path):
     sys.exit(1 if errors else 0)
 
 
+WORD_POS = {'noun', 'verb', 'adjective', 'adverb', 'noun, verb', 'adjective, noun', 'adjective, verb',
+            'adjective, adverb', 'preposition', 'conjunction', 'phrasal verb', 'verb, noun', 'adverb, preposition'}
+
+
+def words_add(new_path):
+    """Yeni kelimeler. Satır biçimi (| ile ayrılmış, 9 ya da 10 alan):
+    kelime | pos | seviye | tr | örnek (*hedef* işaretli) | örnek çevirisi | colloc | syn | ipa | aile (v=.. n=..)
+    Hedef kelime örnekte *...* arasına yazılır; cloze_sent / cloze_word bundan üretilir."""
+    head, words, tail = load_words()
+    have = {w['w'].lower() for w in words}
+    extr = load_extr()
+    new = []
+    for ln, line in enumerate(open(new_path, encoding='utf-8'), 1):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        p = [x.strip() for x in line.split('|')]
+        if len(p) not in (9, 10):
+            sys.exit(f'satır {ln}: {len(p)} alan var: {line}')
+        w, pos, lvl, tr, ex, extr_t, colloc, syn, ipa = p[:9]
+        if w.lower() in have:
+            sys.exit(f'satır {ln}: "{w}" zaten var')
+        if pos not in WORD_POS and pos not in {x['pos'] for x in words}:
+            sys.exit(f'satır {ln}: pos tanınmıyor: {pos}')
+        if lvl not in ('A1', 'A2', 'B1', 'B2', 'C1'):
+            sys.exit(f'satır {ln}: seviye: {lvl}')
+        if not (ipa.startswith('/') and ipa.endswith('/') and len(ipa) > 3):
+            sys.exit(f'satır {ln}: ipa: {ipa}')
+        m = re.fullmatch(r'([^*]*)\*([^*]+)\*([^*]*)', ex)
+        if not m:
+            sys.exit(f'satır {ln}: örnekte tam bir *hedef* olmalı: {ex}')
+        cw = m.group(2)
+        stem = w.lower().split()[0][:max(3, len(w.split()[0]) - 3)]
+        if not cw.lower().startswith(stem[:3]):
+            sys.exit(f'satır {ln}: hedef "{cw}" kelimeye benzemiyor ({w})')
+        entry = {'w': w, 'pos': pos, 'lvl': lvl, 'isAwl': False, 'awlSub': 0, 'tr': tr,
+                 'ex': m.group(1) + cw + m.group(3), 'ipa': ipa,
+                 'cloze_sent': m.group(1) + '___' + m.group(3), 'cloze_word': cw,
+                 'colloc': colloc, 'syn': syn}
+        if not syn or syn == '-':
+            entry.pop('syn')
+        if len(p) == 10 and p[9] and p[9] != '-':
+            fam = dict(x.split('=') for x in p[9].split())
+            if not set(fam) <= {'v', 'n', 'adj', 'adv'} or len(fam) < 2 or w not in fam.values():
+                sys.exit(f'satır {ln}: aile hatalı: {p[9]}')
+            entry['fam'] = {r: fam[r] for r in ('v', 'n', 'adj', 'adv') if r in fam}
+        have.add(w.lower())
+        new.append(entry)
+        extr[w] = [vx_hash(entry['ex']), extr_t]
+    words.extend(new)
+    words.sort(key=lambda x: x['w'].lower())
+    save_words(head, words, tail)
+    save_extr(extr, [w['w'] for w in words])
+    print(f'words-add: {len(new)} kelime eklendi, toplam {len(words)}')
+    errors, _ = check()
+    sys.exit(1 if errors else 0)
+
+
 if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == 'words-add':
+        words_add(sys.argv[2])
     if len(sys.argv) == 3 and sys.argv[1] == 'reading-add':
         reading_add(sys.argv[2])
     if len(sys.argv) >= 2 and sys.argv[1] == 'check':
