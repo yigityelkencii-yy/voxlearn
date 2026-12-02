@@ -1101,7 +1101,7 @@ const GRAMMAR_NEW = {
 
   B1: [
     {
-      id: "b1-past-perfect", sonra: "b1-pc",
+      id: "b1-past-perfect", sonra: "b1-ppc",
       title: "Past Perfect (had + V3)",
       desc: "Geçmişteki bir olaydan DAHA ÖNCE olmuş olan eylem: ‘geçmişin geçmişi’.",
       usage: "Geçmişte iki olay anlatılırken önce olanı belirtmek için; özellikle when, by the time, before, after, already ile kullanılır.",

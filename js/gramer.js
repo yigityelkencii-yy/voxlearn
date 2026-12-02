@@ -346,6 +346,37 @@ const grammarTopicsData = {
   }
 },
 {
+"id": "b1-pc",
+"title": "Past Continuous",
+"desc": "Geçmişte belirli bir zamanda gerçekleşmekte ve devam etmekte olan eylemleri anlatır (-yordu).",
+"usage": "Geçmişte bir eylem sürerken araya başka bir eylemin girmesini (When / While) veya aynı anda süren iki eylemi aktarırken kullanılır.",
+"formula": "• I / He / She / It + was + V-ing\n• You / We / They + were + V-ing\n• Olumsuz: wasn't / weren't + V-ing\n• Soru: Was / Were + Özne + V-ing?",
+"forms": {
+  "positive": "I was reading a book when the phone rang. (Telefon çaldığında kitap okuyordum.)",
+  "negative": "They weren't watching TV at 8 PM yesterday. (Dün akşam saat 8'de televizyon izlemiyorlardı.)",
+  "question": "What were you doing when the accident happened? (Kaza olduğunda ne yapıyordun?)"
+},
+"examples": [
+  {
+    "en": "While she was cooking, she burned her hand.",
+    "tr": "Yemek pişirirken elini yaktı."
+  },
+  {
+    "en": "It was snowing heavily when we woke up.",
+    "tr": "Uyandığımızda yoğun bir şekilde kar yağıyordu."
+  },
+  {
+    "en": "We were walking in the park all afternoon.",
+    "tr": "Bütün öğleden sonra parkta yürüyorduk."
+  }
+],
+"mistake": {
+  "wrong": "While I walked in the street, I saw an old friend.",
+  "correct": "While I was walking in the street, I saw an old friend.",
+  "note": "'While' bağlacı devam eden süreci bildirdiği için ardından Past Continuous (was/were + -ing) tercih edilir."
+}
+  },
+{
   "id": "a2-future",
   "title": "Future: will ve be going to",
   "desc": "Geleceğe yönelik tahmin, karar ve planları ifade etmek için kullanılan iki temel gelecek zaman yapısıdır.",
@@ -376,6 +407,37 @@ const grammarTopicsData = {
     "note": "Önceden planlanmış, randevusu alınmış eylemlerde 'will' yerine 'be going to' kullanılır."
   }
 },
+{
+"id": "b1-conditionals-0-1",
+"title": "Zero & First Conditionals (Koşul Cümleleri)",
+"desc": "Şart ve sonuç ilişkisi bildiren temel koşul cümleleridir. Zero genel doğruları, First ise gelecekteki olası sonuçları anlatır.",
+"usage": "• Zero Conditional: Doğa kanunları, bilimsel gerçekler ve değişmeyen rutinler.\n• First Conditional: Gelecekte gerçekleşmesi muhtemel durumlar, sözler ve uyarılar.",
+"formula": "• Zero: If + Present Simple, ... Present Simple\n• First: If + Present Simple, ... will + V1\n• (If yerine 'when' veya 'unless' (if not) de gelebilir)",
+"forms": {
+  "positive": "If you heat ice, it melts. (Buzu ısıtırsan erir.)",
+  "negative": "If it rains tomorrow, we won't go out. (Yarın yağmur yağarsa dışarı çıkmayacağız.)",
+  "question": "What will you do if you miss the train? (Treni kaçırırsan ne yapacaksın?)"
+},
+"examples": [
+  {
+    "en": "If you study hard, you will pass the exam.",
+    "tr": "Sıkı çalışırsan sınavı geçeceksin."
+  },
+  {
+    "en": "If you freeze water, it turns to ice.",
+    "tr": "Suyu dondurursan buza dönüşür."
+  },
+  {
+    "en": "Unless you hurry, we will be late.",
+    "tr": "Acele etmezsen geç kalacağız."
+  }
+],
+"mistake": {
+  "wrong": "If it will rain tomorrow, I will stay home.",
+  "correct": "If it rains tomorrow, I will stay home.",
+  "note": "'If' koşul cümleciğinin içine asla 'will' gelmez; koşul tarafında Present Simple kullanılır."
+}
+  },
 {
   "id": "a2-comparatives",
   "title": "Comparatives and superlatives",
@@ -533,7 +595,7 @@ const grammarTopicsData = {
 }
   ],
   "B1": [
-  {
+{
 "id": "b1-ppc",
 "title": "Present Perfect Continuous",
 "desc": "Geçmişte başlayıp konuşma anına kadar kesintisiz devam eden veya henüz bitmiş olup etkisi/sonucu gözle görülür şekilde süren eylemleri vurgular.",
@@ -564,38 +626,7 @@ const grammarTopicsData = {
   "note": "'Since / for' ile geçmişten bugüne gelen süreçlerde şimdiki zaman değil, Present Perfect Continuous kullanılır."
 }
   },
-  {
-"id": "b1-pc",
-"title": "Past Continuous",
-"desc": "Geçmişte belirli bir zamanda gerçekleşmekte ve devam etmekte olan eylemleri anlatır (-yordu).",
-"usage": "Geçmişte bir eylem sürerken araya başka bir eylemin girmesini (When / While) veya aynı anda süren iki eylemi aktarırken kullanılır.",
-"formula": "• I / He / She / It + was + V-ing\n• You / We / They + were + V-ing\n• Olumsuz: wasn't / weren't + V-ing\n• Soru: Was / Were + Özne + V-ing?",
-"forms": {
-  "positive": "I was reading a book when the phone rang. (Telefon çaldığında kitap okuyordum.)",
-  "negative": "They weren't watching TV at 8 PM yesterday. (Dün akşam saat 8'de televizyon izlemiyorlardı.)",
-  "question": "What were you doing when the accident happened? (Kaza olduğunda ne yapıyordun?)"
-},
-"examples": [
-  {
-    "en": "While she was cooking, she burned her hand.",
-    "tr": "Yemek pişirirken elini yaktı."
-  },
-  {
-    "en": "It was snowing heavily when we woke up.",
-    "tr": "Uyandığımızda yoğun bir şekilde kar yağıyordu."
-  },
-  {
-    "en": "We were walking in the park all afternoon.",
-    "tr": "Bütün öğleden sonra parkta yürüyorduk."
-  }
-],
-"mistake": {
-  "wrong": "While I walked in the street, I saw an old friend.",
-  "correct": "While I was walking in the street, I saw an old friend.",
-  "note": "'While' bağlacı devam eden süreci bildirdiği için ardından Past Continuous (was/were + -ing) tercih edilir."
-}
-  },
-  {
+{
 "id": "b1-modals-deduction",
 "title": "Modals of Deduction (might, could, must, can't)",
 "desc": "Şimdiki zamana veya genel duruma dair eldeki kanıtlara dayanarak mantıksal tahmin ve güçlü çıkarım yapma kipleridir.",
@@ -626,7 +657,7 @@ const grammarTopicsData = {
   "note": "'Öyle olamaz, imkânsız' çıkarımında 'mustn't' kullanılmaz; daima 'can't' kullanılır. 'Mustn't' sadece yasak bildirir."
 }
   },
-  {
+{
 "id": "b1-passive-intro",
 "title": "Passive Voice (Temel Edilgen Yapı)",
 "desc": "Eylemi yapan kişinin değil, eylemden etkilenen nesnenin veya eylemin sonucunun ön planda olduğu cümle yapısıdır.",
@@ -657,38 +688,7 @@ const grammarTopicsData = {
   "note": "Edilgen çatıda 'to be' yardımcı fiili (was/were) asla atlanamaz; sadece V3 tek başına edilgen yapmaz."
 }
   },
-  {
-"id": "b1-conditionals-0-1",
-"title": "Zero & First Conditionals (Koşul Cümleleri)",
-"desc": "Şart ve sonuç ilişkisi bildiren temel koşul cümleleridir. Zero genel doğruları, First ise gelecekteki olası sonuçları anlatır.",
-"usage": "• Zero Conditional: Doğa kanunları, bilimsel gerçekler ve değişmeyen rutinler.\n• First Conditional: Gelecekte gerçekleşmesi muhtemel durumlar, sözler ve uyarılar.",
-"formula": "• Zero: If + Present Simple, ... Present Simple\n• First: If + Present Simple, ... will + V1\n• (If yerine 'when' veya 'unless' (if not) de gelebilir)",
-"forms": {
-  "positive": "If you heat ice, it melts. (Buzu ısıtırsan erir.)",
-  "negative": "If it rains tomorrow, we won't go out. (Yarın yağmur yağarsa dışarı çıkmayacağız.)",
-  "question": "What will you do if you miss the train? (Treni kaçırırsan ne yapacaksın?)"
-},
-"examples": [
-  {
-    "en": "If you study hard, you will pass the exam.",
-    "tr": "Sıkı çalışırsan sınavı geçeceksin."
-  },
-  {
-    "en": "If you freeze water, it turns to ice.",
-    "tr": "Suyu dondurursan buza dönüşür."
-  },
-  {
-    "en": "Unless you hurry, we will be late.",
-    "tr": "Acele etmezsen geç kalacağız."
-  }
-],
-"mistake": {
-  "wrong": "If it will rain tomorrow, I will stay home.",
-  "correct": "If it rains tomorrow, I will stay home.",
-  "note": "'If' koşul cümleciğinin içine asla 'will' gelmez; koşul tarafında Present Simple kullanılır."
-}
-  },
-  {
+{
 "id": "b1-relative-clauses",
 "title": "Relative Clauses (who, which, that)",
 "desc": "İki cümleyi birbirine bağlayarak bir insanı, nesneyi veya kavramı niteleyen sıfat yan cümlecikleridir (-en, -an, -dığı).",
@@ -719,7 +719,7 @@ const grammarTopicsData = {
   "note": "İnsanları nitelerken 'which' değil; 'who' veya 'that' ilgi zamiri kullanılmalıdır."
 }
   },
-  {
+{
 "id": "b1-used-to-would",
 "title": "Used to / Would (Geçmiş Alışkanlıklar)",
 "desc": "Geçmişte düzenli olarak yapılan fakat artık terk edilmiş olan eski alışkanlık ve durumları ifade eder (-erdi / -ardı).",
@@ -749,9 +749,7 @@ const grammarTopicsData = {
   "correct": "I used to live in London when I was ten.",
   "note": "'Live' bir durum fiilidir (stative verb); geçmiş durumları anlatırken 'would' kullanılamaz, 'used to' kullanılmalıdır."
 }
-  }
-],
-  "B2": [
+  },
 {
   "id": "b2-conditionals-2-3",
   "title": "Second & Third Conditionals (Hayali ve Geçmiş Koşullar)",
@@ -782,7 +780,9 @@ const grammarTopicsData = {
     "correct": "If I had known the truth, I would have told you.",
     "note": "'If' bağlı cümleciğinin içinde asla 'would' veya 'would have' kullanılmaz; geçmiş koşulda 'had + V3' kullanılır."
   }
-},
+}
+  ],
+  "B2": [
 {
   "id": "b2-mixed-conditionals",
   "title": "Mixed Conditionals (Karma Koşul Cümleleri)",
@@ -905,6 +905,37 @@ const grammarTopicsData = {
     "wrong": "I wish I would have more time today.",
     "correct": "I wish I had more time today.",
     "note": "Kişinin kendisi (I / we) için 'I wish I would...' kullanılmaz; şimdiki dileklerde doğrudan Past Simple (I wish I had) kullanılır."
+  }
+},
+{
+  "id": "c1-past-modals",
+  "title": "Advanced Modal Deductions & Regrets in the Past (Modal + have V3)",
+  "desc": "Geçmişte yaşanmış olaylara dair eldeki kanıtlardan geriye dönük çıkarım yapma, eleştiri getirme veya gereksiz yapılmış eylemleri ifade etme kipleridir.",
+  "usage": "• must have V3: Geçmişe dair %95 güçlü çıkarım (kesin öyle olmuştur).\n• can't / couldn't have V3: Geçmişe dair %95 imkânsızlık (öyle olmuş olamaz).\n• should have V3: Yapılması gerekirdi ama yapılmadı (pişmanlık/eleştiri).\n• needn't have V3: Yapılmasına gerek yoktu ama boşuna yapıldı.",
+  "formula": "• Kesin Çıkarım: must have + V3 | İmkânsız: can't / couldn't have + V3\n• İhtimal: might / may / could have + V3\n• Eleştiri / Pişmanlık: should (not) have + V3 | ought to have + V3",
+  "forms": {
+    "positive": "The streets are wet; it must have rained heavily last night. (Sokaklar ıslak; dün gece şiddetli yağmur yağmış olmalı.)",
+    "negative": "He can't have stolen the documents; he was abroad all week. (Belgeleri o çalmış olamaz; tüm hafta yurt dışındaydı.)",
+    "question": "Could she have forgotten about our scheduled meeting? (Planlanmış toplantımızı unutmuş olabilir mi?)"
+  },
+  "examples": [
+    {
+      "en": "You should have backed up your files before updating the operating system.",
+      "tr": "İşletim sistemini güncellemeden önce dosyalarını yedeklemeliydin (ama yedeklemedin)."
+    },
+    {
+      "en": "We needn't have hurried to the airport; the flight was delayed by three hours.",
+      "tr": "Havalimanına boşuna acele etmişiz; uçuş üç saat rötar yaptı."
+    },
+    {
+      "en": "The ancient civilization might have collapsed due to prolonged drought.",
+      "tr": "Antik uygarlık uzun süreli kuraklık nedeniyle çökmüş olabilir."
+    }
+  ],
+  "mistake": {
+    "wrong": "He mustn't have seen the warning sign yesterday.",
+    "correct": "He can't (veya couldn't) have seen the warning sign yesterday.",
+    "note": "Geçmişe dair olumsuz çıkarımda ('görmüş olamaz') asla 'mustn't have V3' kullanılmaz; daima 'can't have V3' veya 'couldn't have V3' kullanılır."
   }
 },
 {
@@ -1062,37 +1093,6 @@ const grammarTopicsData = {
     "wrong": "Walking down the street, the trees looked beautiful.",
     "correct": "Walking down the street, I saw that the trees looked beautiful.",
     "note": "Sarkan Ortaç Hatası (Dangling Participle): 'Walking' eylemini yapan ağaçlar olamaz! Kısaltma cümleciğinin öznesi, virgülden hemen sonra gelen ana özneyle aynı olmalıdır."
-  }
-},
-{
-  "id": "c1-past-modals",
-  "title": "Advanced Modal Deductions & Regrets in the Past (Modal + have V3)",
-  "desc": "Geçmişte yaşanmış olaylara dair eldeki kanıtlardan geriye dönük çıkarım yapma, eleştiri getirme veya gereksiz yapılmış eylemleri ifade etme kipleridir.",
-  "usage": "• must have V3: Geçmişe dair %95 güçlü çıkarım (kesin öyle olmuştur).\n• can't / couldn't have V3: Geçmişe dair %95 imkânsızlık (öyle olmuş olamaz).\n• should have V3: Yapılması gerekirdi ama yapılmadı (pişmanlık/eleştiri).\n• needn't have V3: Yapılmasına gerek yoktu ama boşuna yapıldı.",
-  "formula": "• Kesin Çıkarım: must have + V3 | İmkânsız: can't / couldn't have + V3\n• İhtimal: might / may / could have + V3\n• Eleştiri / Pişmanlık: should (not) have + V3 | ought to have + V3",
-  "forms": {
-    "positive": "The streets are wet; it must have rained heavily last night. (Sokaklar ıslak; dün gece şiddetli yağmur yağmış olmalı.)",
-    "negative": "He can't have stolen the documents; he was abroad all week. (Belgeleri o çalmış olamaz; tüm hafta yurt dışındaydı.)",
-    "question": "Could she have forgotten about our scheduled meeting? (Planlanmış toplantımızı unutmuş olabilir mi?)"
-  },
-  "examples": [
-    {
-      "en": "You should have backed up your files before updating the operating system.",
-      "tr": "İşletim sistemini güncellemeden önce dosyalarını yedeklemeliydin (ama yedeklemedin)."
-    },
-    {
-      "en": "We needn't have hurried to the airport; the flight was delayed by three hours.",
-      "tr": "Havalimanına boşuna acele etmişiz; uçuş üç saat rötar yaptı."
-    },
-    {
-      "en": "The ancient civilization might have collapsed due to prolonged drought.",
-      "tr": "Antik uygarlık uzun süreli kuraklık nedeniyle çökmüş olabilir."
-    }
-  ],
-  "mistake": {
-    "wrong": "He mustn't have seen the warning sign yesterday.",
-    "correct": "He can't (veya couldn't) have seen the warning sign yesterday.",
-    "note": "Geçmişe dair olumsuz çıkarımda ('görmüş olamaz') asla 'mustn't have V3' kullanılmaz; daima 'can't have V3' veya 'couldn't have V3' kullanılır."
   }
 }
   ]
