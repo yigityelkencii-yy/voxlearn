@@ -3121,6 +3121,7 @@ function renderExamQuestion() {
   flagBtn.setAttribute('aria-pressed', String(isFlagged));
   if (flagIcon) flagIcon.className = 'vx-ic ' + (isFlagged ? 'vx-ic-flag-fill' : 'vx-ic-flag');
   if (flagLabel) flagLabel.textContent = isFlagged ? 'İşaretlendi' : 'Sonra bak';
+  flagBtn.setAttribute('aria-label', isFlagged ? 'Sonra bak, işaretlendi' : 'Sonra bak');
 
   // Render Options
   const optionsContainer = document.getElementById('examOptionsContainer');
