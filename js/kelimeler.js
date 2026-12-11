@@ -1002,22 +1002,6 @@ function toggleCardDetailTab(tab) {
   }
 }
 
-function logDailyReview() {
-  const todayKey = 'vox_daily_' + getTodayString();
-  let count = parseInt(localStorage.getItem(todayKey) || '0', 10) + 1;
-  localStorage.setItem(todayKey, count.toString());
-
-  if (count === 30) {
-    triggerHaptic('success');
-    if (typeof triggerConfetti === 'function') triggerConfetti();
-    const toast = document.getElementById('goalToast');
-    if (toast) {
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 5000);
-    }
-  }
-}
-
 function playCardResponse(isKnown) {
   const flipper = document.getElementById('cardFlipper');
   if (!flipper) return;
@@ -1063,7 +1047,6 @@ function handleCardAction(isKnown) {
   const card = currentBatchWords[fcIndex];
   if (!card) return;
 
-  logDailyReview();
   incrementActivityCount();
   logHeatmapActivity(1);
 

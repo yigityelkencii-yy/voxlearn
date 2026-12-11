@@ -3928,7 +3928,7 @@ function openGrammarLesson(id, fromPop) {
   }
   renderGrammarLesson();
   const lv = document.getElementById('grammarLessonView');
-  if (lv) { const mob = document.getElementById('mobileTopBar'); const sub = document.getElementById('sectionSubNav'); const off = (mob ? mob.offsetHeight : 0) + (sub && !sub.classList.contains('hidden') ? sub.offsetHeight : 0) + 12; window.scrollTo({ top: Math.max(0, lv.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto' }); }
+  if (lv) { const off = vxStickyTopOffset() + 12; window.scrollTo({ top: Math.max(0, lv.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto' }); }
   if (typeof triggerHaptic === 'function') triggerHaptic('tap');
 }
 
@@ -4059,7 +4059,7 @@ function renderGrammarLesson(keepScroll) {
   view.innerHTML = `
     <div class="space-y-4 text-[15px] leading-relaxed text-[#142330]">
       <!-- Üst çubuk: geri + gezinme -->
-      <div id="gLessonBar" class="sticky z-30 -mx-1 px-1 py-2 bg-[#F7F6F2] border-b border-[#DFDBD2]" style="top: ${(() => { if (document.body.classList.contains('focus-mode-active')) return 0; const mob = document.getElementById('mobileTopBar'); const sub = document.getElementById('sectionSubNav'); return (mob ? mob.offsetHeight : 0) + (sub && !sub.classList.contains('hidden') ? sub.offsetHeight : 0); })()}px">
+      <div id="gLessonBar" class="sticky z-30 -mx-1 px-1 py-2 bg-[#F7F6F2] border-b border-[#DFDBD2]" style="top: ${vxStickyTopOffset()}px">
         <div class="flex items-center gap-2">
           <button type="button" onclick="closeGrammarLesson()" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#ECE9E1] border border-[#DFDBD2] text-sm text-[#142330] font-medium">← Konular</button>
           <div class="min-w-0 flex-1">
@@ -4409,7 +4409,7 @@ function openGrammarMix() {
   buildGrammarMixQuestions();
   renderGrammarMix();
   const v = document.getElementById('grammarMixView');
-  if (v) { const mob = document.getElementById('mobileTopBar'); const sub = document.getElementById('sectionSubNav'); const off = (mob ? mob.offsetHeight : 0) + (sub && !sub.classList.contains('hidden') ? sub.offsetHeight : 0) + 12; window.scrollTo({ top: Math.max(0, v.getBoundingClientRect().top + window.scrollY - off) }); }
+  if (v) { const off = vxStickyTopOffset() + 12; window.scrollTo({ top: Math.max(0, v.getBoundingClientRect().top + window.scrollY - off) }); }
 }
 
 function closeGrammarMix(fromPop) {

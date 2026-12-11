@@ -5,6 +5,7 @@ Statik bir PWA. GitHub Pages `main` dalından yayınlar; derleme adımı yoktur,
 ## Dosyalar
 - `index.html` – sayfa iskeleti (işaretleme). Stil ve betik ayrı dosyalarda; yükleme sırası önemlidir.
 - `css/base.css` → `tw.css` → `css/site.css` – bu sırayla yüklenir. `site.css` Tailwind sınıflarını ezen site katmanı (koyu tema dahil); `tw.css`'ten SONRA gelmeli.
+- Site haritası: Keşfet sayfası ve mobil menü `js/nav.js` içindeki `VX_SITE_MAP` / `VX_SITE_EXTRAS` listesinden çizilir. Yeni bir bölüm ya da alt bölüm eklersen buraya da ekle ki ilk kez gelen biri ulaşabilsin.
 - `js/*.js` – uygulama mantığı, klasik `<script src>` (modül değil: HTML'deki `onclick="fn()"` global fonksiyonlara dayanır; üst düzey `const`/`let`/`function` dosyalar arasında paylaşılır). Sıra: `core` (hafıza, seri, ses, toast, seviye testi) → `nav` (sekme geçişi, bölüm menüleri) → `kelimeler` (kartlar, SRS, boşluk doldurma, eşleştirme, sözlük, klavye, kelime defteri, yedekleme, Leitner) → `okuma` (okuma lab, yazma geliştirici) → `sinav` (ısı haritası/rozetler, dikte, deneme sınavı) → `ilerleme` (SW kaydı, Bugün/İlerleme) → `gramer` (gramer verisi ve alanı, deyimler, fiil/edat arenaları) → `pratik` (hata kasası, blitz) → `lab` (kelime röntgeni, cümle ameliyatı) → `baslat` (açılış çağrıları; EN SON yüklenir). Kural: bir dosyanın yüklenirken çalışan kodu yalnız kendisinden önceki dosyalarda tanımlı şeyleri kullanabilir; açılışta çalışacak yeni çağrıları `baslat.js`'e koy. Yeni dosya eklersen `index.html`'e doğru yere ve `sw.js`'e ekle.
 - `tools/smoke.js` – tarayıcı duman testi: site açıkken yükle, `await vxSmoke()` → tüm bölümleri açar, `errors` boş olmalı. Kod taşıma/büyük değişiklikten sonra çalıştır.
 - `data/words.js` – `allWords` (kelime listesi). `index.html` bunu `js/*.js`'ten önce yükler.
@@ -17,7 +18,7 @@ Statik bir PWA. GitHub Pages `main` dalından yayınlar; derleme adımı yoktur,
 - `tools/content.py` – içerik aracı (site yüklemez). `python3 tools/content.py check` tüm veriyi denetler ve kapsamı yazar; `apply FIX.json EXTR.tsv` bir partiyi `words.js` ve `ex-tr.js`'e uygular. `words-add YENI.txt` yeni kelime ekler (satır biçimi fonksiyonun açıklamasında; örnekte hedef kelime `*...*` arasına yazılır, çeviri `ex-tr.js`'e otomatik girer). İçerik değişikliğinden sonra `check` 0 hata vermeden yayınlama.
 - `data/patterns.js` – `WORD_PATTERNS`: kelime kartının arkasındaki "Kalıp" satırı (to V1 / V-ing / edat).
 - `tw.css` – önceden derlenmiş Tailwind CSS (CDN çalışma zamanı kaldırıldı).
-- `sw.js` – service worker (network-first). Dosya eklersen `ASSETS_TO_CACHE`'e ekle, her yayında `CACHE_NAME` sürümünü artır.
+- `sw.js` – service worker (önce önbellek / cache-first: site telefondaki kopyadan, ağı beklemeden açılır). **Her yayında `CACHE_NAME` sürümünü artır; artırmazsan kullanıcılar yeni sürümü hiç almaz.** Yeni sürüm kurulumda tüm dosyaları baştan indirir, kullanıcı bir sonraki açılışta görür. Dosya eklersen `ASSETS_TO_CACHE`'e ekle.
 
 ## ÖNEMLİ: Tailwind sınıfı ekledikten sonra tw.css'i yeniden üret
 `index.html`, `js/*.js` veya `data/*.js` içinde daha önce kullanılmamış bir Tailwind sınıfı (ör. `bg-teal-700`, `mt-[13px]`) kullanırsan o sınıf `tw.css`'te yoktur ve görünmez. Değişiklikten sonra çalıştır:

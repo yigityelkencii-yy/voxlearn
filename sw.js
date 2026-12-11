@@ -1,5 +1,8 @@
-// VoxLearn Service Worker - Network-First Cache Strategy & PWA Support
-const CACHE_NAME = 'voxlearn-cache-v73';
+// VoxLearn Service Worker — önce telefondaki kopya (cache-first), sürümle güncellenir.
+// Site dosyaları kurulumda bir kerede indirilir ve sonraki açılışlarda ağı beklemeden buradan açılır.
+// HER YAYINDA CACHE_NAME sürümünü artır: yeni sürüm ancak böyle iner. Yeni service worker
+// tüm dosyaları baştan indirir, sonra eski önbelleği siler; açık sayfa bir sonraki açılışta yenilenir.
+const CACHE_NAME = 'voxlearn-cache-v74';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -31,12 +34,12 @@ const ASSETS_TO_CACHE = [
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
+  // cache: 'reload' tarayıcının HTTP önbelleğini atlar; böylece yeni sürüm gerçekten yeni dosyalarla kurulur.
+  // Bir dosya inmezse kurulum başarısız olur ve eski sürüm eksiksiz çalışmaya devam eder.
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE).catch((err) => {
-        console.warn('SW Cache addAll warning:', err);
-      });
-    })
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll(ASSETS_TO_CACHE.map((url) => new Request(url, { cache: 'reload' })))
+    )
   );
 });
 
@@ -50,29 +53,28 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-First Strategy: Try network first, fallback to cache if offline
+function putInCache(request, response) {
+  if (response && response.ok && (response.type === 'basic' || response.type === 'cors')) {
+    const copy = response.clone();
+    caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+  }
+  return response;
+}
+
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  const isNavigate = request.mode === 'navigate';
+
+  // Önce önbellek: site dosyaları ve yazı tipleri ağı beklemeden açılır; önbellekte yoksa ağdan alınıp saklanır.
   event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-        }
-        return networkResponse;
-      })
-      .catch(() => {
-        // Network failed (offline), fallback to cache
-        return caches.match(event.request).then((cachedResponse) => {
-          if (cachedResponse) return cachedResponse;
-          if (event.request.mode === 'navigate') {
-            return caches.match('./index.html');
-          }
-        });
-      })
+    caches.match(request, { ignoreSearch: isNavigate }).then((cached) => {
+      if (cached) return cached;
+      return fetch(request)
+        .then((response) => putInCache(request, response))
+        .catch(() => (isNavigate ? caches.match('./index.html') : Response.error()));
+    })
   );
 });

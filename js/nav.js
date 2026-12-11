@@ -16,45 +16,6 @@ function triggerHaptic(type) {
   }
 }
 
-function toggleMobilePracticeMenu(force) {
-  const menu = document.getElementById('mobilePracticeMenu');
-  if (!menu) return;
-  triggerHaptic('tap');
-  if (typeof force === 'boolean') {
-    menu.classList.toggle('hidden', !force);
-  } else {
-    menu.classList.toggle('hidden');
-  }
-}
-
-function updateBottomNavUI(tabId) {
-  const bottomMap = {
-    flashcards: 'flashcards',
-    reading: 'reading',
-    cloze: 'practice',
-    quiz: 'practice',
-    match: 'practice',
-    dict: 'practice',
-    exam: 'exam',
-    grammar: 'grammar'
-  };
-
-  const activeBottomKey = bottomMap[tabId] || 'flashcards';
-
-  ['flashcards', 'reading', 'practice', 'exam', 'grammar'].forEach(key => {
-    const btn = document.getElementById('bottomNav-' + key);
-    if (!btn) return;
-    const isActive = (key === activeBottomKey);
-    btn.classList.toggle('active', isActive);
-    btn.classList.toggle('text-white', isActive);
-    btn.classList.toggle('text-[#687885]', !isActive);
-    const ind = btn.querySelector('.bottom-nav-indicator');
-    if (ind) {
-      ind.classList.toggle('opacity-0', !isActive);
-    }
-  });
-}
-
 // ==================== ACADEMIC FOCUS WORKSPACE NAVIGATION ====================
 let currentActiveTabId = 'today';
 
@@ -107,7 +68,7 @@ function renderSectionSubNav(section, tabId) {
       { label: 'Tekrar İlerlemesi', active: false, fn: "selectMode('progress')" }
     ];
   } else if (section === 'learn') {
-    // Kelimeler / Okuma / Yapılar are already top-level links in the site header.
+    // Kelimeler / Okuma / Gramer are already top-level links in the site header.
     tabs = [];
   } else if (section === 'practice') {
     const isVf = tabId === 'grammar' && typeof grammarActiveSubTab !== 'undefined' && grammarActiveSubTab === 'verbforms';
@@ -205,6 +166,112 @@ function toggleVxSiteMenu(force) {
   document.body.style.overflow = open ? 'hidden' : '';
 }
 
+// ==================== SİTE HARİTASI (Keşfet + mobil menü) ====================
+// Sitenin her bölümü burada bir kez tanımlanır; Keşfet sayfası ve mobil menü bu listeden çizilir.
+// Yeni bir bölüm eklersen buraya da ekle ki ilk kez gelen biri ona ulaşabilsin.
+function openGrammarSub(sub) {
+  switchTab('grammar', true);
+  setGrammarSubTab(sub);
+  updateActiveModeButton('grammar');
+}
+// Gramer konu listesini açar; açık bir ders ya da karışık tekrar varsa kapatır.
+function openGrammarTopicsList() {
+  openGrammarGuide();
+  if (typeof grammarMixOpen !== 'undefined' && grammarMixOpen) closeGrammarMix();
+  if (typeof grammarOpenLessonId !== 'undefined' && grammarOpenLessonId) closeGrammarLesson();
+}
+function openReadingSub(sub) {
+  switchTab('reading', true);
+  if (typeof switchReadingSubTab === 'function') switchReadingSubTab(sub);
+}
+const VX_SITE_MAP = [
+  { key: 'words', name: 'Kelimeler', desc: 'Kartlarla kelime çalış, tekrar et, sözlükte ara.', link: 'Kartları aç', go: () => openLearnWords(), items: [
+    { label: 'Kelime kartları', go: () => openLearnWords() },
+    { label: 'Tekrar', count: true, go: () => openReviewSection() },
+    { label: 'Sözlük & defterim', go: () => openPureDictionary() },
+    { label: 'Deyimler', go: () => selectMode('idioms') },
+    { label: 'Kelime kökleri', go: () => selectMode('morphology') }
+  ] },
+  { key: 'reading', name: 'Okuma', desc: 'Seviyene göre kısa metinler, sorular ve işaretli kelimeler.', link: 'Bir metin aç', go: () => openReadingSub('highlighter'), items: [
+    { label: 'Metinler & sorular', go: () => openReadingSub('highlighter') },
+    { label: 'Kelime yükseltici', go: () => openReadingSub('upgrader') }
+  ] },
+  { key: 'grammar', name: 'Gramer', desc: 'Konu anlatımı, örnekler ve karışan yapılar. Unuttuğunda dönüp bak.', link: 'Konulara bak', go: () => openGrammarTopicsList(), items: [
+    { label: 'Konular', go: () => openGrammarTopicsList() },
+    { label: 'Karışık tekrar', go: () => { openGrammarGuide(); openGrammarMix(); } },
+    { label: 'Karışan yapılar', go: () => openGrammarSub('versus') },
+    { label: 'Hata avcısı', go: () => openGrammarSub('spotter') },
+    { label: 'Cümle kurma', go: () => openGrammarSub('scramble') },
+    { label: 'Zaman çizelgesi', go: () => openGrammarSub('timeline') },
+    { label: 'Dinle-ayırt', go: () => openGrammarSub('listen') },
+    { label: 'Düzensiz fiiller', go: () => openGrammarSub('irregulars') },
+    { label: 'Cümle ameliyatı', go: () => selectMode('autopsy') }
+  ] },
+  { key: 'practice', name: 'Pratik', desc: 'Kısa testler, eşleştirme, dikte ve deneme sınavı.', link: 'Birini seç', go: () => selectMode('cloze'), items: [
+    { label: 'Boşluk doldurma', go: () => selectMode('cloze') },
+    { label: 'Kelime testi', go: () => selectMode('quiz') },
+    { label: 'Fiil çekimi', go: () => openVerbFormsFromMenu() },
+    { label: 'Edat & phrasal', go: () => selectMode('phrasal') },
+    { label: 'Eşleştirme', go: () => selectMode('match') },
+    { label: 'Dikte & yazım', go: () => openDictationFromMenu() },
+    { label: 'Deneme sınavı', go: () => selectMode('exam') }
+  ] }
+];
+const VX_SITE_EXTRAS = [
+  { label: 'İlerleme', go: () => selectMode('progress') },
+  { label: 'Hata havuzu', go: () => toggleMistakeVaultModal() },
+  { label: 'Seviyeni belirle', go: () => openLearnerTrackModal() },
+  { label: 'Rehber', go: () => openWelcomeGuideFromMenu() }
+];
+function vxSiteGo(groupKey, idx) {
+  let target = null;
+  if (groupKey === 'extra') target = VX_SITE_EXTRAS[idx];
+  else {
+    const g = VX_SITE_MAP.find(x => x.key === groupKey);
+    if (g) target = idx < 0 ? g : g.items[idx];
+  }
+  if (!target) return;
+  toggleVxSiteMenu(false);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  target.go();
+}
+// Bir grubun alt bölüm bağlantıları (Keşfet ve mobil menü ortak kullanır).
+function vxSiteSubLinks(g) {
+  return `<div class="vx-site-sublinks" role="list">${g.items.map((it, i) => `
+    <button type="button" role="listitem" onclick="vxSiteGo('${g.key}', ${i})">${it.label}${it.count ? ' <span class="vx-nav-count" data-vx-review-count hidden>0</span>' : ''}</button>`).join('')}
+  </div>`;
+}
+function vxSiteExtrasLinks() {
+  return VX_SITE_EXTRAS.map((it, i) => `<button type="button" onclick="vxSiteGo('extra', ${i})">${it.label}</button>`).join('');
+}
+function renderVxMobileMenu() {
+  const menu = document.getElementById('vxMobileMenu');
+  if (!menu) return;
+  menu.innerHTML = `
+    <div class="vx-mobile-menu__links">
+      <button type="button" class="vx-mobile-menu__home" onclick="toggleVxSiteMenu(false); selectMode('today')">Keşfet</button>
+      ${VX_SITE_MAP.map(g => `
+        <div class="vx-mobile-menu__group">
+          <button type="button" class="vx-mobile-menu__group-title" onclick="vxSiteGo('${g.key}', -1)">${g.name}</button>
+          ${vxSiteSubLinks(g)}
+        </div>`).join('')}
+    </div>
+    <div class="vx-mobile-menu__tools">${vxSiteExtrasLinks()}</div>`;
+  updateVxReviewCount();
+}
+
+// Sayfanın üstüne yapışan çubukların (site başlığı + bölüm alt menüsü) toplam yüksekliği.
+// Yapışkan iç çubuklar ve "bölüme kaydır" hesapları bunun altından başlamalı.
+function vxStickyTopOffset() {
+  if (document.body.classList.contains('focus-mode-active')) return 0;
+  let off = 0;
+  const header = document.getElementById('vxSiteHeader');
+  if (header && getComputedStyle(header).display !== 'none') off += header.offsetHeight;
+  const sub = document.getElementById('sectionSubNav');
+  if (sub && !sub.classList.contains('hidden') && getComputedStyle(sub).display !== 'none') off += sub.offsetHeight;
+  return off;
+}
+
 const VX_THEME_STORAGE_KEY = 'voxlearn_ui_theme_v1';
 function setVxTheme(theme, save = true) {
   const isDark = theme === 'dark';
@@ -279,19 +346,6 @@ function updateActiveModeButton(tabId) {
   if (mobLbl) mobLbl.innerText = sectionTitles[section] || 'VoxLearn';
 
   updateVxWebsiteNav(tabId);
-
-  ['today', 'review', 'learn', 'practice', 'library', 'progress'].forEach(s => {
-    const sb = document.getElementById('sideNav-' + s);
-    const mb = document.getElementById('mobNav-' + s);
-    if (sb) sb.classList.toggle('active', s === section);
-    if (mb) mb.classList.toggle('active', s === section);
-  });
-
-  const reviewBadge = document.getElementById('sideReviewBadge');
-  if (reviewBadge && typeof learnSet !== 'undefined') {
-    reviewBadge.innerText = learnSet.size;
-    reviewBadge.classList.toggle('hidden', learnSet.size === 0);
-  }
 
   renderSectionSubNav(section, tabId);
 }
