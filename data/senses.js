@@ -3257,6 +3257,864 @@ const WORD_SENSES = {
       { p: "preposition", tr: "(saat) kala", d: "Saatte 'kala' anlamında.", ex: "It's ten to five.", exTr: "Saat beşe on var." }
     ],
     note: "Bazı kalıplarda 'to' edattır ve ardından V-ing gelir: look forward to meeting you, be used to waking up early."
+  },
+  "premise": {
+    senses: [
+      { p: "noun", tr: "öncül, temel varsayım", d: "Bir düşüncenin, tezin ya da hesabın üzerine kurulduğu, doğru kabul edilen fikir.", ex: "The study is based on the premise that sleep improves memory.", exTr: "Çalışma, uykunun belleği güçlendirdiği varsayımına dayanıyor." },
+      { p: "noun", tr: "(çoğul: premises) bina ve arazisi, işyeri", d: "Bir şirketin ya da kurumun kullandığı bina ve çevresindeki alan; bu anlamda hep çoğul kullanılır.", ex: "Smoking is not allowed anywhere on the premises.", exTr: "Bina ve arazisi içinde hiçbir yerde sigara içilmez." }
+    ],
+    note: "'İşyeri, bina' anlamında daima çoğuldur: on the premises (binada), off the premises (bina dışında). Tekil 'premise' öncül demektir."
+  },
+  "provision": {
+    senses: [
+      { p: "noun", tr: "sağlama, temin", d: "Bir şeyi ihtiyacı olanlara sağlama ya da hazır etme işi.", ex: "The provision of clean water is the council's top priority.", exTr: "Temiz su sağlanması belediyenin birinci önceliği." },
+      { p: "noun", tr: "(yasa, sözleşme) hüküm, madde, şart", d: "Bir yasa ya da sözleşmede belli bir durumu düzenleyen bölüm.", ex: "A provision in the contract allows either side to cancel within 30 days.", exTr: "Sözleşmedeki bir hüküm, iki tarafa da 30 gün içinde fesih hakkı tanıyor." },
+      { p: "noun", tr: "(çoğul: provisions) erzak, yiyecek stoku", d: "Yolculuk ya da zor bir dönem için hazırlanan yiyecek ve malzeme.", ex: "The climbers carried enough provisions for a week.", exTr: "Dağcılar bir haftaya yetecek erzak taşıdı." }
+    ],
+    note: "'make provision for' bir şey için önceden hazırlık yapmak demektir: make provision for retirement."
+  },
+  "yield": {
+    senses: [
+      { p: "verb", tr: "(ürün, sonuç) vermek, sağlamak", d: "Bir işin, araştırmanın ya da toprağın ürün, kâr veya sonuç ortaya çıkarması.", ex: "The new method yielded more accurate results.", exTr: "Yeni yöntem daha doğru sonuçlar verdi." },
+      { p: "verb", tr: "boyun eğmek; (trafikte) yol vermek", d: "Baskıya dayanamayıp karşı tarafın isteğini kabul etmek; trafikte öbür araca öncelik tanımak.", ex: "The government refused to yield to public pressure.", exTr: "Hükümet kamuoyu baskısına boyun eğmeyi reddetti." },
+      { p: "noun", tr: "verim, getiri", d: "Bir alandan alınan ürün miktarı ya da bir yatırımın getirisi.", ex: "Rice yields have doubled since the new irrigation system was built.", exTr: "Yeni sulama sistemi kurulduğundan beri pirinç verimi iki katına çıktı." }
+    ],
+    note: "Akademik metinlerde 'yield results / data / insights' kalıbı çok sık geçer. Yol tabelasındaki YIELD 'yol ver' demektir."
+  },
+  "stake": {
+    senses: [
+      { p: "noun", tr: "pay, hisse", d: "Bir şirkette ya da işte sahip olunan pay.", ex: "The bank bought a 20% stake in the company.", exTr: "Banka şirketin yüzde 20'lik hissesini satın aldı." },
+      { p: "noun", tr: "(at stake) tehlikede olan, kaybedilebilecek şey", d: "Bir durumun sonucuna bağlı olarak kazanılıp kaybedilebilecek şey.", ex: "With the championship at stake, the players were nervous.", exTr: "Şampiyonluk söz konusu olunca oyuncular gergindi." },
+      { p: "noun", tr: "kazık", d: "Yere çakılan, sivri uçlu tahta ya da metal çubuk.", ex: "They tied the young tree to a wooden stake.", exTr: "Fidanı tahta bir kazığa bağladılar." }
+    ],
+    note: "'at stake' (tehlikede, söz konusu) ve 'have a stake in' (bir işte çıkarı olmak) en sık kalıplardır. 'steak' (biftek) ile karıştırma."
+  },
+  "stem": {
+    senses: [
+      { p: "verb", tr: "(stem from) kaynaklanmak", d: "Bir sorunun ya da durumun bir şeyden doğması; hep 'from' ile kullanılır.", ex: "Many of his problems stem from a lack of sleep.", exTr: "Sorunlarının çoğu uykusuzluktan kaynaklanıyor." },
+      { p: "noun", tr: "sap, gövde", d: "Bitkide yaprak ve çiçekleri taşıyan ana kısım.", ex: "Cut the stems of the flowers before putting them in water.", exTr: "Çiçekleri suya koymadan önce saplarını kes." },
+      { p: "verb", tr: "durdurmak, önüne geçmek", d: "Bir akışı, artışı ya da kanamayı durdurmak.", ex: "The nurse pressed on the wound to stem the bleeding.", exTr: "Hemşire kanamayı durdurmak için yaraya bastırdı." }
+    ],
+    note: "Tıpta 'brain stem' beyin sapı, biyolojide 'stem cell' kök hücre demektir. 'stem from' akademik yazında 'kaynaklanmak' için en yaygın fiildir."
+  },
+  "render": {
+    senses: [
+      { p: "verb", tr: "(bir hale) getirmek", d: "Bir şeyi belli bir duruma sokmak; ardından sıfat gelir.", ex: "The injury rendered him unable to walk.", exTr: "Sakatlık onu yürüyemez hale getirdi." },
+      { p: "verb", tr: "(hizmet, yardım) sunmak, vermek", d: "Resmî dilde bir hizmeti ya da yardımı sağlamak.", ex: "They were paid for services rendered.", exTr: "Verdikleri hizmetler için ödeme aldılar." },
+      { p: "verb", tr: "(bilgisayar) görüntü oluşturmak", d: "Bir yazılımın bir görüntüyü ya da sayfayı ekrana çizmesi.", ex: "The program takes a few minutes to render the 3D model.", exTr: "Programın 3B modeli oluşturması birkaç dakika sürüyor." }
+    ],
+    note: "'render + nesne + sıfat' kalıbı 'make' gibi çalışır ama daha resmîdir: render something useless / invalid."
+  },
+  "utility": {
+    senses: [
+      { p: "noun", tr: "(çoğu kez çoğul) kamu hizmeti: elektrik, su, doğalgaz", d: "Evlere ve işyerlerine sağlanan elektrik, su, gaz gibi temel hizmetler.", ex: "The rent is £800 a month, including utilities.", exTr: "Kira, faturalar dahil aylık 800 sterlin." },
+      { p: "noun", tr: "yarar, fayda", d: "Bir şeyin işe yarama derecesi.", ex: "Some experts question the utility of these tests.", exTr: "Bazı uzmanlar bu testlerin yararını sorguluyor." },
+      { p: "adjective", tr: "çok amaçlı, işlevsel", d: "Farklı işlerde kullanılabilen; sıfat gibi isimden önce gelir.", ex: "We bought a utility vehicle for the farm.", exTr: "Çiftlik için çok amaçlı bir araç aldık." }
+    ]
+  },
+  "vessel": {
+    senses: [
+      { p: "noun", tr: "gemi, büyük tekne", d: "Denizde yük ya da yolcu taşıyan büyük deniz aracı.", ex: "A fishing vessel sank off the coast last night.", exTr: "Dün gece kıyı açıklarında bir balıkçı teknesi battı." },
+      { p: "noun", tr: "(kan) damar", d: "Vücutta kanı ya da başka sıvıları taşıyan kanal.", ex: "Smoking damages the walls of the blood vessels.", exTr: "Sigara kan damarlarının duvarlarına zarar verir." },
+      { p: "noun", tr: "kap", d: "Sıvı koymak için kullanılan kase, küp gibi derin kap.", ex: "Ancient vessels made of clay were found at the site.", exTr: "Kazı alanında kilden yapılmış eski kaplar bulundu." }
+    ]
+  },
+  "conviction": {
+    senses: [
+      { p: "noun", tr: "inanç, kanaat", d: "Güçlü ve kolay değişmeyen bir inanç.", ex: "She spoke with great conviction about climate change.", exTr: "İklim değişikliği hakkında büyük bir inançla konuştu." },
+      { p: "noun", tr: "mahkûmiyet", d: "Mahkemenin bir kişiyi suçlu bulması.", ex: "He has two previous convictions for theft.", exTr: "Hırsızlıktan iki önceki mahkûmiyeti var." }
+    ],
+    note: "Fiil karşılıkları ayrıdır: 'convince' ikna etmek, 'convict' mahkûm etmek. Hukuk metinlerinde 'conviction' hep 'mahkûmiyet' demektir."
+  },
+  "execute": {
+    senses: [
+      { p: "verb", tr: "uygulamak, yürütmek", d: "Bir planı, komutu ya da görevi yerine getirmek.", ex: "The team executed the plan perfectly.", exTr: "Ekip planı kusursuz uyguladı." },
+      { p: "verb", tr: "idam etmek", d: "Suçlu bulunan birini yasal karar sonucu öldürmek.", ex: "The prisoner was executed in 1952.", exTr: "Mahkûm 1952'de idam edildi." }
+    ]
+  },
+  "execution": {
+    senses: [
+      { p: "noun", tr: "uygulama, yürütme", d: "Bir planın ya da işin hayata geçirilmesi ve bunun nasıl yapıldığı.", ex: "The idea was good, but the execution was poor.", exTr: "Fikir iyiydi ama uygulama zayıftı." },
+      { p: "noun", tr: "idam", d: "Yasal olarak verilen ölüm cezasının yerine getirilmesi.", ex: "The execution was delayed after a last-minute appeal.", exTr: "Son dakika itirazı üzerine idam ertelendi." }
+    ]
+  },
+  "faculty": {
+    senses: [
+      { p: "noun", tr: "fakülte", d: "Üniversitede bir bilim dalındaki bölümlerin oluşturduğu birim.", ex: "She teaches in the Faculty of Medicine.", exTr: "Tıp Fakültesinde ders veriyor." },
+      { p: "noun", tr: "öğretim kadrosu", d: "(Özellikle ABD) bir üniversitede ders veren kişilerin tümü.", ex: "Faculty and students attended the meeting.", exTr: "Toplantıya öğretim üyeleri ve öğrenciler katıldı." },
+      { p: "noun", tr: "yeti, beceri", d: "Görme, duyma, akıl yürütme gibi doğal zihinsel ya da bedensel yetenek.", ex: "At 95, she still has all her faculties.", exTr: "95 yaşında, hâlâ bütün yetileri yerinde." }
+    ]
+  },
+  "gravity": {
+    senses: [
+      { p: "noun", tr: "yerçekimi, kütleçekimi", d: "Cisimleri yere ya da birbirine doğru çeken fiziksel kuvvet.", ex: "The Moon's gravity causes the tides.", exTr: "Gelgitlere Ay'ın çekim kuvveti yol açar." },
+      { p: "noun", tr: "ciddiyet, ağırlık", d: "Bir durumun ne kadar ciddi ve önemli olduğu.", ex: "He didn't seem to understand the gravity of the situation.", exTr: "Durumun ciddiyetini anlamamış görünüyordu." }
+    ],
+    note: "Sıfatı 'grave' (ciddi, vahim) ikinci anlamla bağlantılıdır: a grave mistake."
+  },
+  "outstanding": {
+    senses: [
+      { p: "adjective", tr: "olağanüstü, seçkin", d: "Çok iyi, diğerlerinden açıkça üstün.", ex: "She received an award for outstanding achievement.", exTr: "Üstün başarı ödülü aldı." },
+      { p: "adjective", tr: "ödenmemiş; henüz çözülmemiş", d: "Hâlâ ödenmesi ya da yapılması gereken.", ex: "You have an outstanding balance of 200 lira.", exTr: "200 liralık ödenmemiş borcunuz var." }
+    ],
+    note: "'outstanding issues / debts / work' ifadelerinde 'olağanüstü' değil 'bekleyen, ödenmemiş' anlamındadır."
+  },
+  "partial": {
+    senses: [
+      { p: "adjective", tr: "kısmi", d: "Tamamı değil, yalnızca bir bölümü.", ex: "The plan was only a partial success.", exTr: "Plan yalnızca kısmen başarılı oldu." },
+      { p: "adjective", tr: "taraflı", d: "Bir tarafı kayıran, adil olmayan; zıttı 'impartial' (tarafsız).", ex: "The referee was accused of being partial.", exTr: "Hakem taraflı olmakla suçlandı." },
+      { p: "adjective", tr: "(be partial to) düşkün olmak", d: "Bir şeyi çok sevmek; gündelik ve biraz eski üslupta.", ex: "I'm rather partial to chocolate cake.", exTr: "Çikolatalı keke epey düşkünümdür." }
+    ]
+  },
+  "liable": {
+    senses: [
+      { p: "adjective", tr: "(yasal olarak) sorumlu", d: "Bir zarar ya da borç için hukuken sorumlu olan; 'for' ile kullanılır.", ex: "The company was held liable for the accident.", exTr: "Şirket kazadan sorumlu tutuldu." },
+      { p: "adjective", tr: "(be liable to) -meye yatkın, -mesi muhtemel", d: "Bir şeyin olması ya da yapılması büyük olasılık olan, genelde kötü bir şey.", ex: "This road is liable to flood after heavy rain.", exTr: "Bu yolu şiddetli yağmurdan sonra su basabilir." }
+    ],
+    note: "'liable for' sorumluluk, 'liable to + fiil' yatkınlık bildirir. İkisini edatla ayırt et."
+  },
+  "liability": {
+    senses: [
+      { p: "noun", tr: "(hukuki) sorumluluk, yükümlülük", d: "Bir zarar ya da borçtan yasal olarak sorumlu olma durumu.", ex: "The company denied any liability for the damage.", exTr: "Şirket hasar için hiçbir sorumluluk kabul etmedi." },
+      { p: "noun", tr: "(çoğul: liabilities) borçlar", d: "Muhasebede bir kurumun ödemek zorunda olduğu tutarlar; karşıtı 'assets'.", ex: "The firm's liabilities exceed its assets.", exTr: "Firmanın borçları varlıklarını aşıyor." },
+      { p: "noun", tr: "yük, zarar veren kişi ya da şey", d: "Bir gruba ya da işe sorun çıkaran, dezavantaj olan kişi veya şey.", ex: "His temper has become a liability to the team.", exTr: "Öfkesi takım için bir yük haline geldi." }
+    ]
+  },
+  "prompt": {
+    senses: [
+      { p: "verb", tr: "yol açmak, harekete geçirmek", d: "Bir şeyin olmasına ya da birinin bir şey yapmasına neden olmak.", ex: "The report prompted the government to change the law.", exTr: "Rapor hükümeti yasayı değiştirmeye yöneltti." },
+      { p: "adjective", tr: "hızlı, gecikmeden yapılan", d: "Hemen, zamanında yapılan.", ex: "Thank you for your prompt reply.", exTr: "Hızlı yanıtınız için teşekkürler." },
+      { p: "noun", tr: "(bilgisayar) komut istemi; ipucu", d: "Ekranda kullanıcıdan bir şey girmesini isteyen işaret ya da mesaj; ezberi unutan oyuncuya fısıldanan söz.", ex: "Type your password at the prompt.", exTr: "İstem çıktığında şifreni yaz." }
+    ],
+    note: "Zarf hali 'promptly' (hemen, tam vaktinde) çok kullanılır: The meeting started promptly at nine."
+  },
+  "resolution": {
+    senses: [
+      { p: "noun", tr: "çözüm", d: "Bir sorunun ya da anlaşmazlığın çözülmesi.", ex: "Both sides want a peaceful resolution to the conflict.", exTr: "İki taraf da çatışmaya barışçıl bir çözüm istiyor." },
+      { p: "noun", tr: "(resmî) karar", d: "Bir kurulun oylamayla aldığı resmî karar.", ex: "The UN passed a resolution calling for a ceasefire.", exTr: "BM ateşkes çağrısı yapan bir karar kabul etti." },
+      { p: "noun", tr: "kararlılık; yeni yıl kararı", d: "Bir şeyi yapmaya kesin karar vermek.", ex: "My New Year's resolution is to exercise more.", exTr: "Yeni yıl kararım daha çok spor yapmak." },
+      { p: "noun", tr: "(ekran, görüntü) çözünürlük", d: "Bir görüntüdeki ayrıntı netliği.", ex: "This camera takes high-resolution photos.", exTr: "Bu kamera yüksek çözünürlüklü fotoğraf çekiyor." }
+    ]
+  },
+  "discharge": {
+    senses: [
+      { p: "verb", tr: "taburcu etmek", d: "Hastaneden hastayı evine göndermek.", ex: "She was discharged from hospital after three days.", exTr: "Üç gün sonra hastaneden taburcu edildi." },
+      { p: "verb", tr: "boşaltmak, salmak", d: "Sıvı, gaz ya da elektriği dışarı vermek.", ex: "The factory discharges waste into the river.", exTr: "Fabrika atıklarını nehre boşaltıyor." },
+      { p: "noun", tr: "akıntı", d: "Vücuttan gelen sıvı (tıpta).", ex: "The doctor examined the discharge from the wound.", exTr: "Doktor yaradan gelen akıntıyı inceledi." },
+      { p: "verb", tr: "(görev, borç) yerine getirmek", d: "Resmî dilde bir sorumluluğu ya da borcu tamamlamak.", ex: "He discharged his duties with great care.", exTr: "Görevlerini büyük özenle yerine getirdi." }
+    ]
+  },
+  "default": {
+    senses: [
+      { p: "noun", tr: "varsayılan (ayar)", d: "Kullanıcı değiştirmedikçe geçerli olan seçenek.", ex: "The default language is English, but you can change it.", exTr: "Varsayılan dil İngilizce, ama değiştirebilirsin." },
+      { p: "noun, verb", tr: "(borcu) ödememe, temerrüde düşmek", d: "Bir borcu zamanında ödeyememek.", ex: "The country is at risk of defaulting on its debt.", exTr: "Ülke borcunu ödeyememe riskiyle karşı karşıya." },
+      { p: "noun", tr: "(by default) kendiliğinden, başka seçenek olmadığı için", d: "Bir şeyin, başka biri hiçbir şey yapmadığı için gerçekleşmesi.", ex: "The other team didn't arrive, so we won by default.", exTr: "Öbür takım gelmedi, bu yüzden hükmen kazandık." }
+    ]
+  },
+  "coverage": {
+    senses: [
+      { p: "noun", tr: "(haber) yayın, haberleştirme", d: "Bir olayın basında ya da televizyonda ne kadar yer aldığı.", ex: "The election received wide media coverage.", exTr: "Seçim medyada geniş yer buldu." },
+      { p: "noun", tr: "(sigorta) teminat, kapsam", d: "Bir sigortanın karşıladığı durumlar ve tutarlar.", ex: "Check whether your policy includes dental coverage.", exTr: "Poliçenizin diş tedavisini kapsayıp kapsamadığını kontrol edin." },
+      { p: "noun", tr: "kapsama alanı", d: "Bir hizmetin, sinyalin ya da yöntemin ulaştığı alan.", ex: "There's no mobile phone coverage in the mountains.", exTr: "Dağlarda cep telefonu çekmiyor." }
+    ]
+  },
+  "tender": {
+    senses: [
+      { p: "adjective", tr: "(et) yumuşak; (vücut) hassas, ağrılı", d: "Kolay çiğnenen; dokunulunca acıyan.", ex: "My knee is still tender after the fall.", exTr: "Düşmeden sonra dizim hâlâ hassas." },
+      { p: "adjective", tr: "şefkatli, sevecen", d: "Nazik ve sevgi dolu.", ex: "He gave her a tender smile.", exTr: "Ona şefkatli bir gülümsemeyle baktı." },
+      { p: "noun, verb", tr: "ihale; teklif vermek", d: "Bir işi yapmak için resmî fiyat teklifi; 'tender for' teklif vermek.", ex: "Three companies tendered for the contract.", exTr: "Sözleşme için üç şirket teklif verdi." }
+    ],
+    note: "Tıpta 'tenderness' palpasyonda hassasiyet demektir: tenderness over the joint (eklem üzerinde hassasiyet)."
+  },
+  "terminal": {
+    senses: [
+      { p: "noun", tr: "terminal (havalimanı, otobüs)", d: "Yolcuların araçlara bindiği ve indiği bina.", ex: "Our flight leaves from Terminal 2.", exTr: "Uçağımız 2. terminalden kalkıyor." },
+      { p: "adjective", tr: "ölümcül, son evrede", d: "Tedavisi olmayan ve ölümle sonuçlanacak (hastalık).", ex: "He was diagnosed with terminal cancer.", exTr: "Kendisine son evre kanser teşhisi konuldu." },
+      { p: "noun", tr: "(bilgisayar) uçbirim", d: "Ana bilgisayara bağlı ekran ve klavye; komut yazılan program.", ex: "Open a terminal and type the command.", exTr: "Bir terminal aç ve komutu yaz." }
+    ]
+  },
+  "toll": {
+    senses: [
+      { p: "noun", tr: "geçiş ücreti", d: "Köprü ya da otoyoldan geçmek için ödenen para.", ex: "We paid a toll to cross the bridge.", exTr: "Köprüden geçmek için geçiş ücreti ödedik." },
+      { p: "noun", tr: "(can kaybı) sayısı; ağır bedel", d: "Bir felakette ölenlerin sayısı; 'take a toll' bir şeyin zamanla ağır zarar vermesi.", ex: "Years of stress have taken a heavy toll on his health.", exTr: "Yıllarca süren stres sağlığından ağır bir bedel aldı." }
+    ],
+    note: "'death toll' ölü sayısı demektir: The death toll has risen to 50."
+  },
+  "tuition": {
+    senses: [
+      { p: "noun", tr: "ders, eğitim", d: "(İngiliz İngilizcesi) öğretmenden alınan ders, özellikle özel ders.", ex: "She gets private tuition in maths.", exTr: "Matematikten özel ders alıyor." },
+      { p: "noun", tr: "öğrenim ücreti", d: "(Amerikan İngilizcesi; 'tuition fees') okula ya da üniversiteye ödenen para.", ex: "Tuition has gone up again this year.", exTr: "Öğrenim ücreti bu yıl yine arttı." }
+    ]
+  },
+  "ward": {
+    senses: [
+      { p: "noun", tr: "(hastane) koğuş, servis", d: "Hastanede belli bir tür hastanın yattığı bölüm.", ex: "He's in the children's ward on the third floor.", exTr: "Üçüncü kattaki çocuk servisinde yatıyor." },
+      { p: "noun", tr: "seçim bölgesi", d: "Bir şehrin yerel seçimler için ayrıldığı bölgelerden biri.", ex: "She was elected to represent the city's north ward.", exTr: "Şehrin kuzey bölgesini temsil etmek üzere seçildi." },
+      { p: "verb", tr: "(ward off) uzak tutmak, savuşturmak", d: "Bir tehlikeyi ya da hastalığı önlemek.", ex: "Some people take vitamin C to ward off colds.", exTr: "Bazı insanlar soğuk algınlığından korunmak için C vitamini alır." }
+    ]
+  },
+  "warrant": {
+    senses: [
+      { p: "noun", tr: "(mahkeme) emri, müzekkere", d: "Polise tutuklama ya da arama yetkisi veren resmî belge.", ex: "The police had a warrant to search the house.", exTr: "Polisin evi aramak için arama emri vardı." },
+      { p: "verb", tr: "haklı kılmak, gerektirmek", d: "Bir durumun belli bir tepkiyi ya da önlemi gerekli ve yerinde kılması.", ex: "The results do not warrant such a costly treatment.", exTr: "Sonuçlar bu kadar pahalı bir tedaviyi gerektirmiyor." }
+    ],
+    note: "'unwarranted' yersiz, haksız demektir: unwarranted criticism."
+  },
+  "volatile": {
+    senses: [
+      { p: "adjective", tr: "değişken, istikrarsız", d: "Hızla ve beklenmedik biçimde değişebilen (piyasa, durum, ruh hali).", ex: "Oil prices have been very volatile this year.", exTr: "Petrol fiyatları bu yıl çok dalgalı seyretti." },
+      { p: "adjective", tr: "(kimya) uçucu", d: "Oda sıcaklığında kolayca buharlaşan.", ex: "Petrol is a highly volatile liquid.", exTr: "Benzin çok uçucu bir sıvıdır." }
+    ]
+  },
+  "void": {
+    senses: [
+      { p: "noun", tr: "boşluk", d: "Hiçbir şeyin olmadığı alan; bir kaybın bıraktığı duygusal boşluk.", ex: "Her death left a void in his life.", exTr: "Ölümü hayatında bir boşluk bıraktı." },
+      { p: "adjective", tr: "geçersiz", d: "Yasal olarak hükmü olmayan; çoğu kez 'null and void' kalıbıyla.", ex: "The contract was declared null and void.", exTr: "Sözleşme hükümsüz ve geçersiz ilan edildi." },
+      { p: "adjective", tr: "(void of) -den yoksun", d: "Bir niteliği hiç taşımayan; resmî üslup.", ex: "His speech was void of any real ideas.", exTr: "Konuşması gerçek bir fikirden tamamen yoksundu." }
+    ]
+  },
+  "utter": {
+    senses: [
+      { p: "adjective", tr: "tam, büsbütün", d: "Bir durumun ne kadar tam ve kesin olduğunu vurgular; hep isimden önce gelir.", ex: "The meeting was a complete and utter waste of time.", exTr: "Toplantı tam anlamıyla bir zaman kaybıydı." },
+      { p: "verb", tr: "(söz, ses) çıkarmak, söylemek", d: "Ağızdan bir söz ya da ses çıkarmak.", ex: "She left without uttering a word.", exTr: "Tek kelime etmeden çıkıp gitti." }
+    ],
+    note: "Sıfat olarak hep olumsuz şeylerle gelir: utter chaos, utter nonsense, utter failure. Zarfı 'utterly'."
+  },
+  "bulk": {
+    senses: [
+      { p: "noun", tr: "büyük kısım, çoğunluk", d: "Bir şeyin en büyük bölümü; 'the bulk of' kalıbıyla.", ex: "The bulk of the work was done by volunteers.", exTr: "İşin büyük kısmı gönüllüler tarafından yapıldı." },
+      { p: "noun", tr: "(in bulk) toptan, büyük miktarda", d: "Büyük miktarlarda, genelde daha ucuza.", ex: "It's cheaper to buy rice in bulk.", exTr: "Pirinci toptan almak daha ucuz." },
+      { p: "noun", tr: "hacim, iri gövde", d: "Bir şeyin ya da birinin büyük boyutu ve ağırlığı.", ex: "He moved his huge bulk slowly across the room.", exTr: "İri cüssesini yavaşça odanın öbür ucuna taşıdı." }
+    ]
+  },
+  "composition": {
+    senses: [
+      { p: "noun", tr: "bileşim, yapı", d: "Bir bütünü oluşturan parçalar ve bunların oranı.", ex: "We analysed the chemical composition of the soil.", exTr: "Toprağın kimyasal bileşimini analiz ettik." },
+      { p: "noun", tr: "beste; (müzik, sanat) eser", d: "Bir besteci ya da sanatçının yarattığı yapıt; beste yapma işi.", ex: "This is one of Mozart's early compositions.", exTr: "Bu, Mozart'ın ilk bestelerinden biri." },
+      { p: "noun", tr: "kompozisyon, yazı ödevi", d: "Okulda öğrencilerin yazdığı kısa metin.", ex: "Write a short composition about your hometown.", exTr: "Memleketin hakkında kısa bir kompozisyon yaz." }
+    ]
+  },
+  "distinction": {
+    senses: [
+      { p: "noun", tr: "ayrım, fark", d: "İki benzer şey arasındaki fark ya da bu farkı gözetme.", ex: "We need to make a clear distinction between facts and opinions.", exTr: "Gerçeklerle görüşler arasında net bir ayrım yapmalıyız." },
+      { p: "noun", tr: "üstün başarı, derece", d: "Sınavda ya da eğitimde ulaşılan en yüksek başarı derecesi.", ex: "She graduated with distinction.", exTr: "Üstün başarıyla mezun oldu." },
+      { p: "noun", tr: "seçkinlik, ün", d: "Çok iyi ya da önemli olma niteliği.", ex: "He is a writer of great distinction.", exTr: "Çok seçkin bir yazar." }
+    ]
+  },
+  "concede": {
+    senses: [
+      { p: "verb", tr: "(istemeyerek) kabul etmek", d: "Bir şeyin doğru olduğunu, çoğu kez gönülsüzce kabullenmek.", ex: "He conceded that he had made a mistake.", exTr: "Hata yaptığını kabul etti." },
+      { p: "verb", tr: "(yenilgiyi) kabul etmek; (gol, sayı) yemek", d: "Seçimi ya da yarışmayı kaybettiğini kabul etmek; maçta karşı takıma sayı vermek.", ex: "The candidate conceded defeat late last night.", exTr: "Aday dün gece geç saatte yenilgiyi kabul etti." }
+    ],
+    note: "Akademik tartışmada 'It must be conceded that...' (kabul etmek gerekir ki) karşı görüşü tanımak için kullanılır."
+  },
+  "conception": {
+    senses: [
+      { p: "noun", tr: "kavrayış, anlayış, kavram", d: "Bir şeyin nasıl olduğuna dair zihindeki fikir.", ex: "Children have a different conception of time.", exTr: "Çocukların zaman anlayışı farklıdır." },
+      { p: "noun", tr: "gebe kalma, döllenme", d: "Bir kadının hamile kaldığı an.", ex: "The baby was born nine months after conception.", exTr: "Bebek döllenmeden dokuz ay sonra doğdu." },
+      { p: "noun", tr: "tasarlama, ortaya çıkış", d: "Bir planın ya da fikrin ilk kez düşünülmesi.", ex: "The project has changed a lot since its conception.", exTr: "Proje ilk tasarlandığından bu yana çok değişti." }
+    ],
+    note: "'misconception' yanlış kanı demektir: a common misconception."
+  },
+  "counsel": {
+    senses: [
+      { p: "noun", tr: "öğüt, tavsiye", d: "Deneyimli birinden alınan ciddi tavsiye; resmî üslup.", ex: "She always gave wise counsel to young doctors.", exTr: "Genç doktorlara her zaman akıllıca öğütler verirdi." },
+      { p: "noun", tr: "avukat", d: "Mahkemede birini temsil eden avukat ya da avukatlar.", ex: "The defence counsel asked for more time.", exTr: "Savunma avukatı ek süre istedi." },
+      { p: "verb", tr: "danışmanlık yapmak, yol göstermek", d: "Kişisel sorunları olan birine profesyonel destek vermek.", ex: "She counsels students who are struggling with stress.", exTr: "Stresle başa çıkmakta zorlanan öğrencilere danışmanlık yapıyor." }
+    ],
+    note: "'council' (meclis, kurul) ile telaffuzu aynıdır, anlamları farklıdır."
+  },
+  "custody": {
+    senses: [
+      { p: "noun", tr: "velayet", d: "Boşanmadan sonra çocuğa bakma ve onunla yaşama hakkı.", ex: "The mother was given custody of the children.", exTr: "Çocukların velayeti anneye verildi." },
+      { p: "noun", tr: "gözaltı, nezaret", d: "Polisin bir kişiyi tutması.", ex: "Two men are being held in police custody.", exTr: "İki adam polis gözaltında tutuluyor." }
+    ]
+  },
+  "consistency": {
+    senses: [
+      { p: "noun", tr: "tutarlılık", d: "Hep aynı düzeyde ya da aynı biçimde davranma, çelişkisizlik.", ex: "Good teachers apply the rules with consistency.", exTr: "İyi öğretmenler kuralları tutarlı biçimde uygular." },
+      { p: "noun", tr: "kıvam", d: "Bir sıvının ya da karışımın ne kadar koyu veya akışkan olduğu.", ex: "Mix the flour and milk until it reaches a smooth consistency.", exTr: "Un ve sütü pürüzsüz bir kıvam alana kadar karıştır." }
+    ]
+  },
+  "consultation": {
+    senses: [
+      { p: "noun", tr: "danışma, istişare", d: "Karar vermeden önce başkalarının görüşünü alma süreci.", ex: "The plan was made after consultation with local residents.", exTr: "Plan, mahalle sakinlerinin görüşü alındıktan sonra hazırlandı." },
+      { p: "noun", tr: "(doktor) muayene, görüşme", d: "Bir doktor ya da uzmanla tavsiye almak için yapılan görüşme.", ex: "The first consultation is free.", exTr: "İlk muayene ücretsizdir." }
+    ]
+  },
+  "contend": {
+    senses: [
+      { p: "verb", tr: "ileri sürmek, savunmak", d: "Bir şeyin doğru olduğunu iddia etmek; akademik ve resmî üslup.", ex: "Some scientists contend that the theory is wrong.", exTr: "Bazı bilim insanları kuramın yanlış olduğunu ileri sürüyor." },
+      { p: "verb", tr: "(contend with) uğraşmak, mücadele etmek", d: "Zor bir durumla başa çıkmaya çalışmak.", ex: "Nurses have to contend with long hours and low pay.", exTr: "Hemşireler uzun mesai ve düşük maaşla mücadele etmek zorunda." },
+      { p: "verb", tr: "(contend for) yarışmak", d: "Bir şeyi kazanmak için başkalarıyla yarışmak.", ex: "Five teams are contending for the title.", exTr: "Şampiyonluk için beş takım yarışıyor." }
+    ]
+  },
+  "appreciation": {
+    senses: [
+      { p: "noun", tr: "takdir, minnettarlık", d: "Birinin yaptığı şey için duyulan teşekkür duygusu.", ex: "We sent flowers to show our appreciation.", exTr: "Minnetimizi göstermek için çiçek gönderdik." },
+      { p: "noun", tr: "anlama, kavrayış", d: "Bir şeyin değerini ya da önemini anlama.", ex: "The course gives students an appreciation of modern art.", exTr: "Ders, öğrencilere modern sanatı anlama becerisi kazandırıyor." },
+      { p: "noun", tr: "değer artışı", d: "Bir varlığın zamanla değerinin yükselmesi; zıttı 'depreciation'.", ex: "The appreciation of the dollar has made imports cheaper.", exTr: "Doların değer kazanması ithalatı ucuzlattı." }
+    ]
+  },
+  "acquisition": {
+    senses: [
+      { p: "noun", tr: "edinme, kazanım", d: "Bir bilgiyi ya da beceriyi öğrenerek kazanma.", ex: "Children's language acquisition is remarkably fast.", exTr: "Çocuklarda dil edinimi dikkat çekici derecede hızlıdır." },
+      { p: "noun", tr: "satın alma; satın alınan şey", d: "Bir şirketin başka bir şirketi ya da bir müzenin bir eseri satın alması.", ex: "The museum's latest acquisition is a Roman statue.", exTr: "Müzenin en son edindiği eser bir Roma heykeli." }
+    ],
+    note: "Dilbilimde 'language acquisition' (dil edinimi) ve 'second language acquisition' sık geçen terimlerdir."
+  },
+  "admission": {
+    senses: [
+      { p: "noun", tr: "(okula, kuruma) giriş, kabul", d: "Bir okula, hastaneye ya da kuruma kabul edilme.", ex: "Admission to the university is very competitive.", exTr: "Üniversiteye kabul çok rekabetçi." },
+      { p: "noun", tr: "giriş ücreti", d: "Bir yere girmek için ödenen para.", ex: "Admission is free for children under 12.", exTr: "12 yaş altı çocuklar için giriş ücretsiz." },
+      { p: "noun", tr: "itiraf, kabul", d: "Kötü ya da utanç verici bir şeyin doğru olduğunu kabul etme.", ex: "His silence was an admission of guilt.", exTr: "Sessizliği suçunu kabul etmesi demekti." }
+    ],
+    note: "Hastanede 'admission' yatış demektir: hospital admission, admission rate (yatış oranı)."
+  },
+  "adoption": {
+    senses: [
+      { p: "noun", tr: "evlat edinme", d: "Başkasının çocuğunu yasal olarak kendi çocuğu olarak alma.", ex: "They decided to put the baby up for adoption.", exTr: "Bebeği evlatlık vermeye karar verdiler." },
+      { p: "noun", tr: "benimseme, kabul", d: "Yeni bir yöntemi, fikri ya da teknolojiyi kullanmaya başlama.", ex: "The adoption of new technology has increased productivity.", exTr: "Yeni teknolojinin benimsenmesi verimliliği artırdı." }
+    ]
+  },
+  "assert": {
+    senses: [
+      { p: "verb", tr: "ileri sürmek, kesinlikle söylemek", d: "Bir şeyin doğru olduğunu güvenle söylemek.", ex: "The author asserts that education is the key to equality.", exTr: "Yazar, eğitimin eşitliğin anahtarı olduğunu ileri sürüyor." },
+      { p: "verb", tr: "(assert oneself / one's rights) kendini kabul ettirmek, hakkını savunmak", d: "Gücünü, hakkını ya da varlığını kararlılıkla göstermek.", ex: "You need to assert yourself more in meetings.", exTr: "Toplantılarda kendini daha çok kabul ettirmelisin." }
+    ],
+    note: "Sıfatı 'assertive' girişken, kendinden emin demektir; olumlu anlamda kullanılır."
+  },
+  "asset": {
+    senses: [
+      { p: "noun", tr: "değerli kişi ya da şey, kazanç", d: "Yararlı ya da değerli olan nitelik, kişi veya şey.", ex: "Her language skills are a great asset to the team.", exTr: "Dil becerileri takım için büyük bir kazanç." },
+      { p: "noun", tr: "(çoğul: assets) varlıklar, mal varlığı", d: "Bir kişiye ya da şirkete ait para, mülk ve diğer değerler.", ex: "The company's assets are worth £2 million.", exTr: "Şirketin varlıkları 2 milyon sterlin değerinde." }
+    ]
+  },
+  "breakdown": {
+    senses: [
+      { p: "noun", tr: "arıza", d: "Bir makinenin ya da aracın çalışmaz hale gelmesi.", ex: "We had a breakdown on the motorway.", exTr: "Otoyolda arabamız arızalandı." },
+      { p: "noun", tr: "çöküş, bozulma", d: "Bir ilişkinin, sistemin ya da görüşmenin başarısız olması.", ex: "The breakdown of talks led to a strike.", exTr: "Görüşmelerin çökmesi greve yol açtı." },
+      { p: "noun", tr: "ayrıntılı döküm", d: "Bir toplamın kalemler halinde gösterilmesi.", ex: "Can you give me a breakdown of the costs?", exTr: "Bana masrafların ayrıntılı dökümünü verebilir misin?" },
+      { p: "noun", tr: "(nervous breakdown) sinir krizi, ruhsal çöküntü", d: "Ağır stres sonrası kişinin günlük hayatı sürdüremeyecek hale gelmesi.", ex: "She had a nervous breakdown after years of overwork.", exTr: "Yıllarca aşırı çalıştıktan sonra ruhsal bir çöküntü yaşadı." }
+    ],
+    note: "Fiil hali iki kelimedir: break down (arızalanmak, çökmek, ayrıntılandırmak)."
+  },
+  "cater": {
+    senses: [
+      { p: "verb", tr: "(yemek) hizmeti vermek", d: "Bir etkinlik için yiyecek ve içecek sağlamak.", ex: "Who is catering the wedding?", exTr: "Düğünün yemeklerini kim hazırlıyor?" },
+      { p: "verb", tr: "(cater for / to) hitap etmek, ihtiyacını karşılamak", d: "Belli bir grubun istek ya da ihtiyaçlarını karşılamak.", ex: "The school caters for children with special needs.", exTr: "Okul özel gereksinimli çocuklara hizmet veriyor." }
+    ]
+  },
+  "circulation": {
+    senses: [
+      { p: "noun", tr: "(kan) dolaşım", d: "Kanın vücutta sürekli hareket etmesi.", ex: "Regular exercise improves blood circulation.", exTr: "Düzenli egzersiz kan dolaşımını iyileştirir." },
+      { p: "noun", tr: "yayılma, tedavül", d: "Bir şeyin kişiden kişiye ya da piyasada dolaşması.", ex: "The new coins will be in circulation next month.", exTr: "Yeni madeni paralar gelecek ay tedavüle girecek." },
+      { p: "noun", tr: "tiraj", d: "Bir gazete ya da derginin sattığı kopya sayısı.", ex: "The newspaper has a daily circulation of 300,000.", exTr: "Gazetenin günlük tirajı 300.000." }
+    ]
+  },
+  "closure": {
+    senses: [
+      { p: "noun", tr: "kapanma, kapatılma", d: "Bir işyerinin, okulun ya da yolun sürekli ya da geçici olarak kapanması.", ex: "The factory closure cost 500 jobs.", exTr: "Fabrikanın kapanması 500 kişinin işine mal oldu." },
+      { p: "noun", tr: "(duygusal) içsel kapanış, rahatlama", d: "Kötü bir olaydan sonra yaşanan, artık geride bırakabilme duygusu.", ex: "The trial gave the family a sense of closure.", exTr: "Dava, aileye her şeyin geride kaldığı duygusunu verdi." }
+    ],
+    note: "Tıpta 'wound closure' yara kapatma demektir; 'primary closure' primer kapatma."
+  },
+  "clinical": {
+    senses: [
+      { p: "adjective", tr: "klinik", d: "Hastaların doğrudan muayenesi ve tedavisiyle ilgili.", ex: "The drug is still in clinical trials.", exTr: "İlaç hâlâ klinik deneme aşamasında." },
+      { p: "adjective", tr: "duygusuz, soğuk; (oda) steril", d: "Duygu göstermeyen; çok sade, sıcaklıktan yoksun.", ex: "She described the accident in a cold, clinical way.", exTr: "Kazayı soğuk ve duygusuz bir şekilde anlattı." }
+    ]
+  },
+  "delegate": {
+    senses: [
+      { p: "noun", tr: "delege, temsilci", d: "Bir toplantıda ya da kongrede bir grubu temsil eden kişi.", ex: "Delegates from 40 countries attended the conference.", exTr: "Konferansa 40 ülkeden delege katıldı." },
+      { p: "verb", tr: "(yetki, görev) devretmek", d: "Bir işi ya da sorumluluğu başka birine vermek.", ex: "A good manager knows how to delegate.", exTr: "İyi bir yönetici görev dağıtmayı bilir." }
+    ],
+    note: "İsim /ˈdelɪɡət/, fiil /ˈdelɪɡeɪt/ diye okunur; son hece farklıdır."
+  },
+  "descent": {
+    senses: [
+      { p: "noun", tr: "iniş", d: "Yukarıdan aşağı inme, özellikle uçağın inişe geçmesi.", ex: "The plane began its descent into Istanbul.", exTr: "Uçak İstanbul'a inişe geçti." },
+      { p: "noun", tr: "soy, köken", d: "Bir kişinin ailesinin geldiği yer ya da ulus.", ex: "She is of Turkish descent.", exTr: "Türk asıllı." }
+    ],
+    note: "Fiili 'descend', soyundan gelen kişi 'descendant'. 'decent' (düzgün, terbiyeli) ile karıştırma."
+  },
+  "dictate": {
+    senses: [
+      { p: "verb", tr: "dikte etmek, yazdırmak", d: "Başkasının yazması için bir metni yüksek sesle okumak.", ex: "The doctor dictated a letter to her assistant.", exTr: "Doktor asistanına bir mektup yazdırdı." },
+      { p: "verb", tr: "dayatmak; belirlemek", d: "Bir şeyin nasıl olacağını zorla ya da kesin olarak belirlemek.", ex: "The weather will dictate whether the match goes ahead.", exTr: "Maçın oynanıp oynanmayacağını hava durumu belirleyecek." }
+    ],
+    note: "İsim hali 'dictator' (diktatör) ve 'dictation' (dikte) ikinci ve birinci anlamla bağlantılıdır."
+  },
+  "disposal": {
+    senses: [
+      { p: "noun", tr: "atma, elden çıkarma", d: "Bir şeyden, özellikle atıktan kurtulma.", ex: "The disposal of nuclear waste is a serious problem.", exTr: "Nükleer atıkların bertarafı ciddi bir sorun." },
+      { p: "noun", tr: "(at someone's disposal) emrinde, kullanımına hazır", d: "Birinin istediği zaman kullanabileceği durumda.", ex: "A car will be at your disposal during your stay.", exTr: "Kaldığınız süre boyunca emrinizde bir araba olacak." }
+    ]
+  },
+  "dwell": {
+    senses: [
+      { p: "verb", tr: "(dwell on) üzerinde durmak, kafaya takmak", d: "Özellikle kötü bir şeyi uzun uzun düşünmek ya da konuşmak.", ex: "Try not to dwell on your mistakes.", exTr: "Hatalarını kafana takmamaya çalış." },
+      { p: "verb", tr: "ikamet etmek, yaşamak", d: "Bir yerde yaşamak; edebi ve eski üslup.", ex: "They dwelt in a small cottage by the sea.", exTr: "Deniz kenarında küçük bir kulübede yaşadılar." }
+    ],
+    note: "Geçmiş zamanı 'dwelt' ya da 'dwelled'. 'dweller' bir yerde yaşayan kişi: city dwellers."
+  },
+  "embark": {
+    senses: [
+      { p: "verb", tr: "(gemiye, uçağa) binmek", d: "Bir gemiye ya da uçağa binmek; zıttı 'disembark'.", ex: "Passengers began to embark at noon.", exTr: "Yolcular öğlen gemiye binmeye başladı." },
+      { p: "verb", tr: "(embark on) girişmek, başlamak", d: "Yeni, önemli ve çoğu kez zor bir işe başlamak.", ex: "She is about to embark on a new career.", exTr: "Yeni bir kariyere atılmak üzere." }
+    ]
+  },
+  "engagement": {
+    senses: [
+      { p: "noun", tr: "nişan", d: "Evlenmek üzere verilen resmî söz.", ex: "They announced their engagement last week.", exTr: "Geçen hafta nişanlandıklarını duyurdular." },
+      { p: "noun", tr: "katılım, ilgi", d: "Bir şeye etkin biçimde dahil olma ve ilgi gösterme.", ex: "The teacher tries to increase student engagement.", exTr: "Öğretmen öğrencilerin derse katılımını artırmaya çalışıyor." },
+      { p: "noun", tr: "randevu, (resmî) program", d: "Belli bir zamanda yapılması kararlaştırılan iş ya da görüşme.", ex: "I'm sorry, I have a prior engagement.", exTr: "Kusura bakmayın, önceden verilmiş bir sözüm var." }
+    ]
+  },
+  "enquiry": {
+    senses: [
+      { p: "noun", tr: "soru, bilgi talebi", d: "Bir konuda bilgi almak için sorulan soru.", ex: "For enquiries, please call the number below.", exTr: "Bilgi için lütfen aşağıdaki numarayı arayın." },
+      { p: "noun", tr: "soruşturma, inceleme", d: "Bir olayın resmî olarak araştırılması.", ex: "The government has ordered an enquiry into the accident.", exTr: "Hükümet kazayla ilgili soruşturma başlatılmasını emretti." }
+    ],
+    note: "İngiliz İngilizcesinde 'enquiry', Amerikan İngilizcesinde 'inquiry' yazılır; resmî soruşturmada iki yazım da kullanılır."
+  },
+  "essence": {
+    senses: [
+      { p: "noun", tr: "öz, esas", d: "Bir şeyin en temel ve ayırt edici niteliği.", ex: "The essence of good teaching is clear communication.", exTr: "İyi öğretmenliğin özü açık iletişimdir." },
+      { p: "noun", tr: "esans", d: "Bitkilerden elde edilen yoğun koku ya da tat özütü.", ex: "Add a few drops of vanilla essence.", exTr: "Birkaç damla vanilya esansı ekle." }
+    ],
+    note: "'in essence' özünde, kısacası demektir: In essence, the plan is simple."
+  },
+  "exclusive": {
+    senses: [
+      { p: "adjective", tr: "özel, seçkin, pahalı", d: "Yalnızca zengin ya da seçkin insanlara hitap eden.", ex: "They stayed at an exclusive hotel.", exTr: "Lüks ve seçkin bir otelde kaldılar." },
+      { p: "adjective", tr: "yalnızca bir kişiye ya da gruba ait", d: "Başkasıyla paylaşılmayan.", ex: "The magazine has exclusive rights to the photos.", exTr: "Fotoğrafların münhasır hakları derginin." },
+      { p: "noun", tr: "özel haber", d: "Yalnızca bir gazete ya da kanalın yayımladığı haber.", ex: "The newspaper ran an exclusive on the scandal.", exTr: "Gazete skandalla ilgili özel bir haber yayımladı." }
+    ],
+    note: "'mutually exclusive' birbirini dışlayan demektir; akademik yazında sık geçer."
+  },
+  "exploitation": {
+    senses: [
+      { p: "noun", tr: "sömürü", d: "Birini haksız yere kullanıp ondan çıkar sağlama.", ex: "The report highlights the exploitation of child workers.", exTr: "Rapor, çocuk işçilerin sömürülmesine dikkat çekiyor." },
+      { p: "noun", tr: "(kaynak) işletme, yararlanma", d: "Doğal kaynakları ya da fırsatları kullanıp değerlendirme.", ex: "The exploitation of oil reserves began in the 1970s.", exTr: "Petrol rezervlerinin işletilmesi 1970'lerde başladı." }
+    ]
+  },
+  "fabric": {
+    senses: [
+      { p: "noun", tr: "kumaş", d: "Giysi, perde vb. yapmakta kullanılan dokuma malzeme.", ex: "This fabric is easy to wash.", exTr: "Bu kumaş kolay yıkanıyor." },
+      { p: "noun", tr: "(toplumun) dokusu, yapısı", d: "Bir toplumu ya da kurumu bir arada tutan temel yapı.", ex: "Unemployment is damaging the social fabric of the town.", exTr: "İşsizlik kasabanın toplumsal dokusunu bozuyor." },
+      { p: "noun", tr: "(binanın) ana yapısı", d: "Bir binanın duvar, çatı gibi temel kısımları.", ex: "The fabric of the old church needs repair.", exTr: "Eski kilisenin ana yapısının onarılması gerekiyor." }
+    ]
+  },
+  "fraction": {
+    senses: [
+      { p: "noun", tr: "kesir", d: "1/2, 3/4 gibi bir sayının parçasını gösteren ifade.", ex: "The children are learning to add fractions.", exTr: "Çocuklar kesirlerle toplama yapmayı öğreniyor." },
+      { p: "noun", tr: "çok küçük bir kısım", d: "Bir bütünün çok küçük bir bölümü; 'a fraction of' kalıbıyla.", ex: "The tickets cost a fraction of the original price.", exTr: "Biletler asıl fiyatın çok küçük bir kısmına mal oldu." }
+    ],
+    note: "Tıpta 'ejection fraction' (ejeksiyon fraksiyonu) ve 'fracture' (kırık) farklı kelimelerdir; ikisi de Latince 'frangere' (kırmak) kökünden gelir."
+  },
+  "grace": {
+    senses: [
+      { p: "noun", tr: "zarafet", d: "Hareketlerdeki akıcı ve hoş incelik.", ex: "She moved with the grace of a dancer.", exTr: "Bir dansçının zarafetiyle hareket ediyordu." },
+      { p: "noun", tr: "nezaket, incelik", d: "Kibarlık ve olgunluk; 'have the grace to' yapılması gerekeni yapacak inceliği göstermek.", ex: "He didn't even have the grace to apologise.", exTr: "Özür dileme inceliğini bile göstermedi." },
+      { p: "noun", tr: "ek süre", d: "Bir ödeme ya da işin bitirilmesi için tanınan ek zaman; 'grace period'.", ex: "You have a grace period of 30 days to pay.", exTr: "Ödeme için 30 günlük ek süreniz var." },
+      { p: "noun", tr: "(din) Tanrı'nın lütfu, inayeti", d: "İnanca göre Tanrı'nın insanlara bağışladığı iyilik.", ex: "They prayed for God's grace.", exTr: "Tanrı'nın lütfu için dua ettiler." }
+    ]
+  },
+  "grasp": {
+    senses: [
+      { p: "verb", tr: "kavramak, anlamak", d: "Bir fikri ya da durumu tam olarak anlamak.", ex: "It took me a while to grasp the main idea.", exTr: "Ana fikri kavramam biraz zaman aldı." },
+      { p: "verb", tr: "sıkıca tutmak, kavramak", d: "Bir şeyi elle sıkıca yakalamak ve tutmak.", ex: "She grasped the rope with both hands.", exTr: "İpi iki eliyle sıkıca kavradı." },
+      { p: "noun", tr: "kavrayış; erişim", d: "Bir konudaki anlayış düzeyi; bir şeyi elde etme olanağı.", ex: "She has a good grasp of grammar.", exTr: "Dilbilgisini iyi kavramış." }
+    ],
+    note: "Elin kavrama işlevi tıpta 'grip' ya da 'grasp' diye geçer: grasp reflex (yakalama refleksi)."
+  },
+  "gross": {
+    senses: [
+      { p: "adjective", tr: "brüt", d: "Vergi ve kesintiler düşülmeden önceki (tutar); zıttı 'net'.", ex: "Her gross salary is £40,000 a year.", exTr: "Yıllık brüt maaşı 40.000 sterlin." },
+      { p: "adjective", tr: "(hata, haksızlık) bariz, büyük", d: "Kabul edilemeyecek kadar açık ve ciddi.", ex: "The report found gross errors in the calculations.", exTr: "Rapor hesaplamalarda bariz hatalar buldu." },
+      { p: "adjective", tr: "iğrenç", d: "(Gündelik dil) çok tiksindirici.", ex: "Ugh, that smell is gross!", exTr: "Iyy, bu koku iğrenç!" }
+    ],
+    note: "Tıpta 'gross' çıplak gözle görülen demektir: gross examination (makroskobik inceleme), gross anatomy (makroskobik anatomi)."
+  },
+  "integral": {
+    senses: [
+      { p: "adjective", tr: "ayrılmaz, temel", d: "Bir bütünün vazgeçilmez parçası olan; 'integral to / part of'.", ex: "Exercise is an integral part of the treatment.", exTr: "Egzersiz tedavinin ayrılmaz bir parçasıdır." },
+      { p: "noun", tr: "(matematik) integral", d: "Kalkülüste bir fonksiyonun eğrisi altındaki alanı veren işlem.", ex: "We learned how to calculate an integral.", exTr: "İntegral hesaplamayı öğrendik." }
+    ]
+  },
+  "intent": {
+    senses: [
+      { p: "noun", tr: "niyet, amaç", d: "Bir şeyi yapma isteği ya da planı; resmî ve hukuki üslup.", ex: "He was charged with intent to kill.", exTr: "Öldürme kastıyla suçlandı." },
+      { p: "adjective", tr: "(intent on) bir şeye kafayı takmış, kararlı", d: "Bir şeyi yapmaya çok kararlı ve odaklanmış.", ex: "She was intent on finishing the project by Friday.", exTr: "Projeyi cuma gününe kadar bitirmeye kararlıydı." }
+    ],
+    note: "'to all intents and purposes' fiilen, aslında demektir. 'intent' ile 'intention' aynı anlamdadır; 'intent' daha resmîdir."
+  },
+  "levy": {
+    senses: [
+      { p: "noun", tr: "vergi, harç", d: "Hükümetin koyduğu ek vergi ya da zorunlu ödeme.", ex: "A levy on plastic bags has reduced their use.", exTr: "Plastik poşetlere konan vergi kullanımlarını azalttı." },
+      { p: "verb", tr: "(vergi, ceza) koymak, uygulamak", d: "Resmî olarak bir vergi ya da para cezası koymak; 'levy on'.", ex: "The government levied a new tax on imports.", exTr: "Hükümet ithalata yeni bir vergi koydu." }
+    ]
+  },
+  "lodge": {
+    senses: [
+      { p: "verb", tr: "(şikâyet, itiraz) yapmak, sunmak", d: "Resmî bir makama şikâyet ya da itiraz başvurusu yapmak.", ex: "She lodged a complaint with the hospital.", exTr: "Hastaneye şikâyette bulundu." },
+      { p: "verb", tr: "sıkışmak, saplanmak", d: "Bir şeyin bir yere takılıp kalması.", ex: "A bone had lodged in his throat.", exTr: "Boğazına bir kemik takılmıştı." },
+      { p: "noun", tr: "(dağ, av) kulübe, köşk", d: "Kırsalda tatil ya da av için kullanılan küçük ev.", ex: "We stayed in a ski lodge in the Alps.", exTr: "Alplerde bir kayak kulübesinde kaldık." },
+      { p: "verb", tr: "kirada kalmak, pansiyoner olmak", d: "Birinin evinde para ödeyerek kalmak.", ex: "He lodged with a family near the university.", exTr: "Üniversitenin yakınında bir ailenin yanında pansiyoner olarak kaldı." }
+    ]
+  },
+  "mandate": {
+    senses: [
+      { p: "noun", tr: "(seçim) yetki", d: "Seçilen bir hükümete halkın verdiği yetki.", ex: "The new government has a clear mandate for reform.", exTr: "Yeni hükümetin reform için açık bir yetkisi var." },
+      { p: "noun", tr: "(resmî) görev, talimat", d: "Bir kuruluşa verilen resmî görev ya da emir.", ex: "The committee's mandate is to review safety standards.", exTr: "Komitenin görevi güvenlik standartlarını gözden geçirmek." },
+      { p: "verb", tr: "zorunlu kılmak", d: "Bir şeyin yapılmasını yasayla ya da kuralla zorunlu tutmak.", ex: "The law mandates that all workers wear helmets.", exTr: "Yasa tüm işçilerin kask takmasını zorunlu kılıyor." }
+    ],
+    note: "Sıfatı 'mandatory' zorunlu demektir: mandatory training."
+  },
+  "manifest": {
+    senses: [
+      { p: "verb", tr: "(kendini) göstermek, ortaya çıkmak", d: "Bir durumun, özellikle bir hastalığın belirtileriyle görünür hale gelmesi.", ex: "The disease can manifest itself in many ways.", exTr: "Hastalık kendini birçok şekilde gösterebilir." },
+      { p: "adjective", tr: "açık, belli", d: "Kolayca görülen, apaçık; resmî üslup.", ex: "Her anger was manifest in her voice.", exTr: "Öfkesi sesinden belli oluyordu." },
+      { p: "noun", tr: "(gemi, uçak) yük ya da yolcu listesi", d: "Bir aracın taşıdığı yük ve yolcuların resmî listesi.", ex: "His name was not on the passenger manifest.", exTr: "Adı yolcu listesinde yoktu." }
+    ],
+    note: "İsim 'manifestation' belirti, görünüm demektir: clinical manifestations (klinik bulgular)."
+  },
+  "marginal": {
+    senses: [
+      { p: "adjective", tr: "küçük, önemsiz", d: "Etkisi ya da miktarı çok az olan.", ex: "There has been only a marginal improvement in sales.", exTr: "Satışlarda yalnızca küçük bir iyileşme oldu." },
+      { p: "adjective", tr: "dışlanmış, sınırda kalan", d: "Toplumun ya da bir grubun kenarında, önemsenmeyen.", ex: "These ideas were once marginal but are now widely accepted.", exTr: "Bu fikirler bir zamanlar marjinaldi, şimdi geniş kabul görüyor." },
+      { p: "adjective", tr: "sayfa kenarındaki", d: "Bir sayfanın boşluk kısmına yazılan.", ex: "The book was full of marginal notes.", exTr: "Kitap kenar notlarıyla doluydu." }
+    ],
+    note: "Türkçedeki 'marjinal' (aykırı) anlamından çok, İngilizcede 'küçük, sınırda' anlamı yaygındır: marginal increase, marginal cost."
+  },
+  "merit": {
+    senses: [
+      { p: "noun", tr: "değer, üstünlük", d: "Bir şeyi iyi ya da övgüye değer kılan nitelik.", ex: "The plan has some merit, but it's too expensive.", exTr: "Planın bazı iyi yanları var ama çok pahalı." },
+      { p: "noun", tr: "(çoğul: merits) artı yönler, özü", d: "Bir şeyin iyi ve kötü yanlarına göre değerlendirilmesi; 'on its merits'.", ex: "Each case will be judged on its merits.", exTr: "Her dava kendi koşullarına göre değerlendirilecek." },
+      { p: "verb", tr: "hak etmek", d: "Bir ilgiyi, ödülü ya da eleştiriyi hak etmek; resmî üslup.", ex: "The idea merits further investigation.", exTr: "Fikir daha ayrıntılı araştırılmayı hak ediyor." }
+    ]
+  },
+  "moderate": {
+    senses: [
+      { p: "adjective", tr: "ılımlı, orta derecede", d: "Ne çok fazla ne çok az; aşırı olmayan.", ex: "Moderate exercise is good for your health.", exTr: "Orta düzeyde egzersiz sağlığa iyi gelir." },
+      { p: "adjective, noun", tr: "(siyasette) ılımlı", d: "Aşırı görüşleri olmayan (kişi).", ex: "The party is trying to attract moderate voters.", exTr: "Parti ılımlı seçmenleri çekmeye çalışıyor." },
+      { p: "verb", tr: "yumuşatmak, azaltmak; (toplantı, tartışma) yönetmek", d: "Bir şeyi daha az aşırı hale getirmek; bir tartışmayı düzenlemek.", ex: "Who will moderate tonight's debate?", exTr: "Bu akşamki tartışmayı kim yönetecek?" }
+    ],
+    note: "Sıfat /ˈmɒdərət/, fiil /ˈmɒdəreɪt/ diye okunur."
+  },
+  "modest": {
+    senses: [
+      { p: "adjective", tr: "alçakgönüllü", d: "Kendi başarılarını abartmayan.", ex: "She's very modest about her success.", exTr: "Başarısı konusunda çok alçakgönüllü." },
+      { p: "adjective", tr: "mütevazı, küçük, sınırlı", d: "Büyük, pahalı ya da gösterişli olmayan.", ex: "They live in a modest house in the suburbs.", exTr: "Banliyöde mütevazı bir evde yaşıyorlar." }
+    ],
+    note: "Akademik dilde 'a modest increase / effect' küçük ama anlamlı bir artış ya da etki demektir."
+  },
+  "oblige": {
+    senses: [
+      { p: "verb", tr: "(be obliged to) zorunda kalmak", d: "Yasa, kural ya da durum yüzünden bir şeyi yapmak zorunda olmak.", ex: "Employers are obliged to provide safety equipment.", exTr: "İşverenler güvenlik ekipmanı sağlamakla yükümlü." },
+      { p: "verb", tr: "iyilik etmek, isteğini yerine getirmek", d: "Birinin ricasını kabul ederek ona yardım etmek.", ex: "He asked for a lift, and I was happy to oblige.", exTr: "Arabayla bırakmamı istedi, ben de seve seve kabul ettim." }
+    ],
+    note: "'I'm much obliged (to you)' eski ve resmî bir teşekkür kalıbıdır. İsim 'obligation' yükümlülük."
+  },
+  "obscure": {
+    senses: [
+      { p: "adjective", tr: "az bilinen", d: "Pek tanınmayan, ünlü olmayan.", ex: "The film is based on an obscure novel.", exTr: "Film az bilinen bir romana dayanıyor." },
+      { p: "adjective", tr: "anlaşılması güç, belirsiz", d: "Açık olmayan, anlaşılması zor.", ex: "The reasons for his decision remain obscure.", exTr: "Kararının nedenleri hâlâ belirsiz." },
+      { p: "verb", tr: "gizlemek, örtmek", d: "Bir şeyin görülmesini ya da anlaşılmasını engellemek.", ex: "Clouds obscured the top of the mountain.", exTr: "Bulutlar dağın tepesini örttü." }
+    ]
+  },
+  "outlet": {
+    senses: [
+      { p: "noun", tr: "satış noktası, mağaza", d: "Bir şirketin ürünlerini sattığı dükkân; ayrıca ucuz 'outlet' mağaza.", ex: "The company has over 200 retail outlets.", exTr: "Şirketin 200'ü aşkın satış noktası var." },
+      { p: "noun", tr: "(duygu, enerji için) çıkış yolu", d: "Duyguları ya da enerjiyi dışa vurmanın bir yolu.", ex: "Painting is a creative outlet for her.", exTr: "Resim yapmak onun için yaratıcı bir çıkış yolu." },
+      { p: "noun", tr: "(Amerikan İngilizcesi) priz", d: "Elektrik fişinin takıldığı yer; İngiliz İngilizcesinde 'socket'.", ex: "Is there an outlet near the bed?", exTr: "Yatağın yakınında priz var mı?" },
+      { p: "noun", tr: "medya kuruluşu", d: "Haber yayınlayan gazete, kanal ya da site; 'media outlet'.", ex: "Several news outlets reported the story.", exTr: "Pek çok haber kuruluşu konuyu haberleştirdi." }
+    ]
+  },
+  "outlook": {
+    senses: [
+      { p: "noun", tr: "bakış açısı, dünya görüşü", d: "Bir kişinin hayata ve olaylara genel bakışı.", ex: "She has a very positive outlook on life.", exTr: "Hayata çok olumlu bakıyor." },
+      { p: "noun", tr: "gelecek beklentisi, görünüm", d: "Bir durumun gelecekte nasıl olacağına dair tahmin.", ex: "The economic outlook for next year is uncertain.", exTr: "Gelecek yılın ekonomik görünümü belirsiz." }
+    ]
+  },
+  "patron": {
+    senses: [
+      { p: "noun", tr: "hami, destekçi", d: "Bir sanatçıyı, kurumu ya da hayır işini parasal olarak destekleyen kişi.", ex: "The Medici family were famous patrons of the arts.", exTr: "Medici ailesi sanatın ünlü hamileriydi." },
+      { p: "noun", tr: "(dükkân, restoran) müşteri", d: "Bir işletmeyi kullanan kişi; resmî üslup.", ex: "The restaurant offers free parking to its patrons.", exTr: "Restoran müşterilerine ücretsiz otopark sunuyor." }
+    ],
+    note: "Türkçedeki 'patron' (işveren) anlamı İngilizcede yoktur; işveren 'boss' ya da 'employer' demektir."
+  },
+  "peculiar": {
+    senses: [
+      { p: "adjective", tr: "tuhaf, garip", d: "Alışılmadık ve biraz rahatsız edici.", ex: "There was a peculiar smell in the kitchen.", exTr: "Mutfakta tuhaf bir koku vardı." },
+      { p: "adjective", tr: "(peculiar to) -e özgü, kendine has", d: "Yalnızca belli bir kişi, yer ya da gruba ait.", ex: "This custom is peculiar to the region.", exTr: "Bu gelenek bölgeye özgü." }
+    ]
+  },
+  "peer": {
+    senses: [
+      { p: "noun", tr: "akran, emsal", d: "Aynı yaşta, aynı düzeyde ya da aynı meslekte olan kişi.", ex: "Teenagers often feel pressure to fit in with their peers.", exTr: "Ergenler çoğu kez akranlarına uyum sağlama baskısı hisseder." },
+      { p: "verb", tr: "(dikkatle) bakmak, gözünü dikmek", d: "Görmekte zorlanılan bir şeye dikkatle bakmak; 'peer at / into'.", ex: "She peered into the dark room.", exTr: "Karanlık odaya gözlerini kısarak baktı." }
+    ],
+    note: "'peer review' bir makalenin aynı alandaki uzmanlarca hakem değerlendirmesinden geçmesi demektir: a peer-reviewed journal."
+  },
+  "pipeline": {
+    senses: [
+      { p: "noun", tr: "boru hattı", d: "Petrol, gaz ya da suyu uzak mesafelere taşıyan büyük boru sistemi.", ex: "The gas pipeline runs through three countries.", exTr: "Doğalgaz boru hattı üç ülkeden geçiyor." },
+      { p: "noun", tr: "(in the pipeline) hazırlık aşamasında", d: "Planlanmış ya da üzerinde çalışılan ama henüz tamamlanmamış.", ex: "Several new projects are in the pipeline.", exTr: "Hazırlık aşamasında birkaç yeni proje var." }
+    ]
+  },
+  "plead": {
+    senses: [
+      { p: "verb", tr: "yalvarmak", d: "Birinden bir şeyi çok istekle ve duygusal biçimde istemek; 'plead with'.", ex: "She pleaded with him to stay.", exTr: "Kalması için ona yalvardı." },
+      { p: "verb", tr: "(mahkemede) suçlu ya da suçsuz olduğunu beyan etmek", d: "Bir sanığın mahkemede suçlamaya karşı tutumunu resmî olarak söylemesi.", ex: "He pleaded not guilty to all charges.", exTr: "Tüm suçlamalarda suçsuz olduğunu beyan etti." },
+      { p: "verb", tr: "(bahane olarak) ileri sürmek", d: "Bir şeyi neden ya da özür olarak göstermek.", ex: "She pleaded ignorance of the rules.", exTr: "Kuralları bilmediğini öne sürdü." }
+    ],
+    note: "Geçmiş zamanı 'pleaded'; Amerikan İngilizcesinde 'pled' de kullanılır."
+  },
+  "premium": {
+    senses: [
+      { p: "noun", tr: "(sigorta) prim", d: "Sigorta için düzenli olarak ödenen tutar.", ex: "Car insurance premiums have risen sharply.", exTr: "Araba sigortası primleri hızla arttı." },
+      { p: "noun", tr: "fazladan ödenen para, ek ücret", d: "Normal fiyatın üstünde ödenen ek tutar; 'at a premium' kıt ve pahalı.", ex: "Parking spaces are at a premium in the city centre.", exTr: "Şehir merkezinde park yeri çok kıt." },
+      { p: "adjective", tr: "üstün kaliteli, birinci sınıf", d: "Daha yüksek kaliteli ve daha pahalı.", ex: "The shop sells premium coffee.", exTr: "Dükkân birinci sınıf kahve satıyor." }
+    ],
+    note: "'put / place a premium on' bir şeye büyük önem vermek demektir."
+  },
+  "privilege": {
+    senses: [
+      { p: "noun", tr: "ayrıcalık", d: "Yalnızca belli kişilere tanınan özel hak ya da avantaj.", ex: "Education should be a right, not a privilege.", exTr: "Eğitim bir ayrıcalık değil, hak olmalı." },
+      { p: "noun", tr: "onur, şeref", d: "Bir şeyi yapma fırsatından duyulan büyük memnuniyet.", ex: "It was a privilege to work with such talented people.", exTr: "Bu kadar yetenekli insanlarla çalışmak bir onurdu." }
+    ],
+    note: "'privileged' ayrıcalıklı demektir; hukukta 'privileged information' gizli tutulması yasal olarak korunan bilgi."
+  },
+  "probe": {
+    senses: [
+      { p: "verb, noun", tr: "araştırmak, soruşturmak; soruşturma", d: "Bir şeyi derinlemesine incelemek ya da resmî bir inceleme.", ex: "Police are probing the cause of the fire.", exTr: "Polis yangının nedenini araştırıyor." },
+      { p: "noun", tr: "sonda, prob", d: "Vücudu ya da bir yeri incelemek için kullanılan ince alet; ölçüm cihazı.", ex: "The doctor used a probe to examine the wound.", exTr: "Doktor yarayı incelemek için sonda kullandı." },
+      { p: "noun", tr: "uzay sondası", d: "Uzayı incelemek için gönderilen insansız araç.", ex: "The space probe sent back pictures of Mars.", exTr: "Uzay sondası Mars'ın fotoğraflarını gönderdi." }
+    ]
+  },
+  "projection": {
+    senses: [
+      { p: "noun", tr: "tahmin, öngörü", d: "Mevcut verilere dayanarak yapılan gelecek tahmini.", ex: "Sales projections for next year look promising.", exTr: "Gelecek yılın satış tahminleri umut verici görünüyor." },
+      { p: "noun", tr: "(görüntü) yansıtma", d: "Bir görüntünün ekrana ya da duvara yansıtılması.", ex: "The projection on the screen was blurry.", exTr: "Ekrandaki yansıtma bulanıktı." },
+      { p: "noun", tr: "çıkıntı", d: "Bir yüzeyden dışarı taşan kısım.", ex: "Be careful of the sharp projections on the rock.", exTr: "Kayadaki sivri çıkıntılara dikkat et." }
+    ],
+    note: "Radyolojide 'projection' çekim yönü demektir: anteroposterior (AP) and lateral projections."
+  },
+  "prominent": {
+    senses: [
+      { p: "adjective", tr: "önde gelen, tanınmış", d: "Önemli ve iyi bilinen.", ex: "She is a prominent member of the community.", exTr: "Toplumun önde gelen bir üyesi." },
+      { p: "adjective", tr: "belirgin, göze çarpan", d: "Kolayca görülen, dışarı çıkıntılı ya da dikkat çeken.", ex: "The statue stands in a prominent position in the square.", exTr: "Heykel meydanda göze çarpan bir yerde duruyor." }
+    ],
+    note: "Anatomide 'prominence' kabarıklık, çıkıntı demektir: laryngeal prominence (Adem elması)."
+  },
+  "prosecution": {
+    senses: [
+      { p: "noun", tr: "kovuşturma", d: "Birine karşı mahkemede dava açılması süreci.", ex: "He faces prosecution for fraud.", exTr: "Dolandırıcılık nedeniyle kovuşturmayla karşı karşıya." },
+      { p: "noun", tr: "(the prosecution) iddia makamı, savcılık", d: "Mahkemede sanığın suçlu olduğunu kanıtlamaya çalışan taraf.", ex: "The prosecution presented new evidence.", exTr: "İddia makamı yeni deliller sundu." }
+    ],
+    note: "Karşı taraf 'the defence' (savunma). 'persecution' (zulüm) ile karıştırma."
+  },
+  "qualification": {
+    senses: [
+      { p: "noun", tr: "diploma, yeterlik belgesi", d: "Bir eğitimi ya da sınavı tamamlayınca alınan belge.", ex: "You need a teaching qualification for this job.", exTr: "Bu iş için öğretmenlik yeterlik belgesi gerekiyor." },
+      { p: "noun", tr: "(bir iş için gereken) nitelik, beceri", d: "Bir işi yapmaya uygun kılan bilgi ya da deneyim.", ex: "What are the qualifications for the position?", exTr: "Pozisyon için aranan nitelikler neler?" },
+      { p: "noun", tr: "çekince, sınırlama", d: "Bir ifadenin geçerliliğini kısıtlayan ek; 'without qualification' kayıtsız şartsız.", ex: "I can recommend him without qualification.", exTr: "Onu çekincesiz tavsiye edebilirim." },
+      { p: "noun", tr: "(spor) elemeleri geçme", d: "Bir yarışmanın sonraki aşamasına katılma hakkı kazanma.", ex: "The team's qualification for the World Cup was a surprise.", exTr: "Takımın Dünya Kupası'na katılma hakkı kazanması sürpriz oldu." }
+    ]
+  },
+  "reflection": {
+    senses: [
+      { p: "noun", tr: "yansıma, akis", d: "Aynada ya da suda görülen görüntü.", ex: "She looked at her reflection in the mirror.", exTr: "Aynadaki yansımasına baktı." },
+      { p: "noun", tr: "düşünme, tefekkür", d: "Bir şey üzerinde dikkatle ve uzun süre düşünme.", ex: "After some reflection, he decided to accept the offer.", exTr: "Biraz düşündükten sonra teklifi kabul etmeye karar verdi." },
+      { p: "noun", tr: "(bir şeyin) göstergesi", d: "Bir durumun bir şeyi açıkça göstermesi; 'a reflection of / on'.", ex: "The test results are a reflection of hard work.", exTr: "Sınav sonuçları sıkı çalışmanın göstergesi." }
+    ]
+  },
+  "reproduction": {
+    senses: [
+      { p: "noun", tr: "üreme", d: "Canlıların yavru meydana getirmesi.", ex: "The study looks at reproduction in plants.", exTr: "Çalışma bitkilerde üremeyi inceliyor." },
+      { p: "noun", tr: "kopya, reprodüksiyon", d: "Bir sanat eserinin ya da eşyanın aslına benzetilerek yapılmış kopyası.", ex: "The painting in the hall is a reproduction, not the original.", exTr: "Koridordaki tablo bir reprodüksiyon, aslı değil." },
+      { p: "noun", tr: "(ses, görüntü) yeniden üretme, kopyalama", d: "Bir sesi, görüntüyü ya da metni çoğaltma.", ex: "Unauthorised reproduction of this book is prohibited.", exTr: "Bu kitabın izinsiz çoğaltılması yasaktır." }
+    ]
+  },
+  "resignation": {
+    senses: [
+      { p: "noun", tr: "istifa", d: "Bir işten ya da görevden resmî olarak ayrılma; istifa mektubu.", ex: "The minister handed in her resignation.", exTr: "Bakan istifasını sundu." },
+      { p: "noun", tr: "boyun eğme, teslimiyet", d: "Değiştirilemeyecek kötü bir durumu sessizce kabullenme.", ex: "He accepted the news with quiet resignation.", exTr: "Haberi sessiz bir teslimiyetle karşıladı." }
+    ]
+  },
+  "restraint": {
+    senses: [
+      { p: "noun", tr: "kendini tutma, ölçülülük", d: "Duygularını ya da davranışlarını kontrol altında tutma.", ex: "The police showed great restraint during the protest.", exTr: "Polis gösteri sırasında büyük bir soğukkanlılık gösterdi." },
+      { p: "noun", tr: "kısıtlama, sınırlama", d: "Bir şeyi sınırlayan kural ya da koşul.", ex: "The government introduced restraints on spending.", exTr: "Hükümet harcamalara kısıtlamalar getirdi." },
+      { p: "noun", tr: "bağlama aracı (kemer vb.)", d: "Bir kişiyi yerinde tutan kemer ya da kayış.", ex: "Children must use a car seat or other restraint.", exTr: "Çocuklar oto koltuğu ya da başka bir emniyet sistemi kullanmalı." }
+    ]
+  },
+  "retrieve": {
+    senses: [
+      { p: "verb", tr: "geri almak, bulup getirmek", d: "Bir şeyi bırakıldığı ya da kaybolduğu yerden geri almak.", ex: "She went back to retrieve her bag from the taxi.", exTr: "Çantasını taksiden almak için geri döndü." },
+      { p: "verb", tr: "(veri, bilgi) erişmek, çağırmak", d: "Bilgisayardan ya da bellekten bilgiyi bulup getirmek.", ex: "The system can retrieve old records in seconds.", exTr: "Sistem eski kayıtlara saniyeler içinde erişebiliyor." }
+    ]
+  },
+  "rotation": {
+    senses: [
+      { p: "noun", tr: "dönme, dönüş", d: "Bir cismin kendi ekseni çevresinde dönmesi.", ex: "The rotation of the Earth causes day and night.", exTr: "Dünyanın kendi çevresinde dönmesi gece ve gündüzü oluşturur." },
+      { p: "noun", tr: "nöbetleşe çalışma, rotasyon", d: "Görevlerin ya da işlerin sırayla değiştirilmesi.", ex: "Junior doctors work on a rotation through different departments.", exTr: "Asistan doktorlar farklı bölümlerde rotasyonla çalışır." },
+      { p: "noun", tr: "(tarım) ekim nöbeti", d: "Toprağı korumak için her yıl farklı ürün ekme.", ex: "Crop rotation keeps the soil healthy.", exTr: "Ürün nöbeti toprağı sağlıklı tutar." }
+    ],
+    note: "Anatomide 'internal / external rotation' iç ve dış rotasyon, 'rotator cuff' rotator manşet demektir."
+  },
+  "ruling": {
+    senses: [
+      { p: "noun", tr: "(mahkeme, yetkili kurum) karar", d: "Bir mahkemenin ya da yetkili kurumun resmî kararı.", ex: "The court's ruling was a victory for workers.", exTr: "Mahkemenin kararı işçiler için bir zaferdi." },
+      { p: "adjective", tr: "iktidardaki, yöneten", d: "Bir ülkeyi ya da grubu yöneten.", ex: "The ruling party lost its majority.", exTr: "İktidar partisi çoğunluğu kaybetti." }
+    ]
+  },
+  "scholarship": {
+    senses: [
+      { p: "noun", tr: "burs", d: "Başarılı ya da ihtiyacı olan öğrencilere verilen eğitim parası.", ex: "She won a scholarship to study at Oxford.", exTr: "Oxford'da okumak için burs kazandı." },
+      { p: "noun", tr: "bilimsel çalışma, ilim", d: "Ciddi akademik araştırma ve bunun ürettiği bilgi.", ex: "The book is a fine piece of scholarship.", exTr: "Kitap çok iyi bir akademik çalışma." }
+    ],
+    note: "'scholar' bilgin, akademisyen demektir. 'grant' ise araştırma ödeneği ya da hibe için kullanılır."
+  },
+  "seal": {
+    senses: [
+      { p: "verb", tr: "(sıkıca) kapatmak, mühürlemek", d: "Bir zarfı, kabı ya da girişi hava, su geçirmeyecek şekilde kapatmak.", ex: "Seal the jar tightly to keep the food fresh.", exTr: "Yiyeceğin taze kalması için kavanozu sıkıca kapat." },
+      { p: "noun", tr: "mühür", d: "Bir belgenin resmî olduğunu gösteren işaret ya da damga.", ex: "The letter bore the official seal of the king.", exTr: "Mektupta kralın resmî mührü vardı." },
+      { p: "noun", tr: "fok", d: "Denizde yaşayan, yüzgeç gibi ayakları olan memeli.", ex: "We saw seals lying on the rocks.", exTr: "Kayalarda yatan foklar gördük." },
+      { p: "verb", tr: "kesinleştirmek, sonuçlandırmak", d: "Bir anlaşmayı ya da sonucu kesin hale getirmek; 'seal a deal'.", ex: "A late goal sealed the victory.", exTr: "Son dakika golü galibiyeti garantiledi." }
+    ]
+  },
+  "shed": {
+    senses: [
+      { p: "verb", tr: "(yaprak, tüy, deri) dökmek", d: "Bir bitkinin ya da hayvanın yaprağını, tüyünü ya da derisini dökmesi.", ex: "The trees shed their leaves in autumn.", exTr: "Ağaçlar sonbaharda yapraklarını döker." },
+      { p: "verb", tr: "kurtulmak, azaltmak", d: "İstenmeyen bir şeyden kurtulmak: kilo, iş gücü vb.", ex: "The company plans to shed 300 jobs.", exTr: "Şirket 300 kişiyi işten çıkarmayı planlıyor." },
+      { p: "noun", tr: "kulübe, baraka", d: "Bahçede alet koymak için kullanılan küçük ahşap yapı.", ex: "The lawnmower is in the garden shed.", exTr: "Çim biçme makinesi bahçedeki kulübede." },
+      { p: "verb", tr: "(shed light on) aydınlatmak, ışık tutmak", d: "Bir konuyu daha anlaşılır hale getirmek.", ex: "The new study sheds light on the causes of the disease.", exTr: "Yeni çalışma hastalığın nedenlerine ışık tutuyor." }
+    ],
+    note: "Fiil düzensizdir: shed – shed – shed. 'shed tears' gözyaşı dökmek demektir."
+  },
+  "sophisticated": {
+    senses: [
+      { p: "adjective", tr: "gelişmiş, karmaşık", d: "Çok gelişmiş ve karmaşık bir şekilde tasarlanmış (teknoloji, yöntem).", ex: "The hospital uses sophisticated imaging equipment.", exTr: "Hastane gelişmiş görüntüleme cihazları kullanıyor." },
+      { p: "adjective", tr: "kültürlü, görmüş geçirmiş", d: "Dünyayı, sanatı ve modayı iyi bilen, zarif kişi.", ex: "She is a sophisticated woman who has lived in many countries.", exTr: "Pek çok ülkede yaşamış, görmüş geçirmiş bir kadın." }
+    ]
+  },
+  "span": {
+    senses: [
+      { p: "noun", tr: "süre, zaman aralığı", d: "Bir şeyin sürdüğü zaman dilimi.", ex: "Over a span of ten years, the city doubled in size.", exTr: "On yıllık bir süre içinde şehir iki kat büyüdü." },
+      { p: "noun", tr: "(attention span) dikkat süresi", d: "Birinin dikkatini bir şeye verebildiği süre.", ex: "Young children have a short attention span.", exTr: "Küçük çocukların dikkat süresi kısadır." },
+      { p: "verb", tr: "kapsamak; üzerinden geçmek", d: "Belli bir zaman ya da alanı kapsamak; bir köprünün bir yerin üzerinden uzanması.", ex: "Her career spanned four decades.", exTr: "Kariyeri kırk yıla yayıldı." },
+      { p: "noun", tr: "açıklık, genişlik", d: "Bir köprünün ya da kanadın iki ucu arasındaki uzaklık.", ex: "The bridge has a span of 300 metres.", exTr: "Köprünün açıklığı 300 metre." }
+    ]
+  },
+  "spine": {
+    senses: [
+      { p: "noun", tr: "omurga, belkemiği", d: "Kafatasının altından kuyruk sokumuna uzanan, omurlardan oluşan ve omuriliği koruyan kemik sütun.", ex: "The X-ray showed no damage to the spine.", exTr: "Röntgen omurgada hasar göstermedi." },
+      { p: "noun", tr: "kitap sırtı", d: "Kitabın kapağının sayfaları birleştiren kısmı.", ex: "The title is printed on the spine of the book.", exTr: "Başlık kitabın sırtına basılmış." },
+      { p: "noun", tr: "diken", d: "Bazı bitki ve hayvanların üzerindeki sivri uç.", ex: "Cactus spines can be very sharp.", exTr: "Kaktüs dikenleri çok sivri olabilir." }
+    ],
+    note: "Anatomide sıfatı 'spinal'dır: spinal cord (omurilik), spinal column (omurga). Kemik çıkıntıya da 'spine' denir: spine of the scapula (spina scapulae)."
+  },
+  "stall": {
+    senses: [
+      { p: "noun", tr: "(pazar) tezgâh", d: "Pazarda ya da sokakta mal satılan küçük açık dükkân.", ex: "He runs a fruit stall in the market.", exTr: "Pazarda meyve tezgâhı işletiyor." },
+      { p: "verb", tr: "(motor) stop etmek", d: "Bir aracın motorunun aniden durması.", ex: "The car stalled at the traffic lights.", exTr: "Araba trafik ışıklarında stop etti." },
+      { p: "verb", tr: "duraksamak; oyalamak", d: "Bir sürecin ilerleyememesi; zaman kazanmak için bir şeyi geciktirmek.", ex: "Peace talks have stalled.", exTr: "Barış görüşmeleri tıkandı." }
+    ]
+  },
+  "strand": {
+    senses: [
+      { p: "noun", tr: "tel, lif", d: "Saç, ip ya da iplik gibi ince uzun parça.", ex: "She pushed a strand of hair from her face.", exTr: "Yüzündeki bir tutam saçı geri itti." },
+      { p: "noun", tr: "(bir konunun) boyutu, kolu", d: "Bir fikrin, planın ya da hikâyenin ayrı bir parçası.", ex: "The novel brings together several strands of the story.", exTr: "Roman hikâyenin birkaç farklı kolunu bir araya getiriyor." },
+      { p: "verb", tr: "(be stranded) mahsur kalmak", d: "Ulaşım olmadığı için bir yerde çaresiz kalmak.", ex: "Hundreds of passengers were stranded at the airport.", exTr: "Yüzlerce yolcu havalimanında mahsur kaldı." }
+    ],
+    note: "Biyolojide 'DNA strand' DNA zinciri demektir: double-stranded DNA."
+  },
+  "streak": {
+    senses: [
+      { p: "noun", tr: "çizgi, şerit", d: "Çevresinden farklı renkte ince uzun iz.", ex: "She has a few grey streaks in her hair.", exTr: "Saçında birkaç gri tutam var." },
+      { p: "noun", tr: "(galibiyet, şans) seri", d: "Arka arkaya gelen başarı ya da başarısızlıklar.", ex: "The team is on a five-game winning streak.", exTr: "Takım beş maçlık galibiyet serisinde." },
+      { p: "noun", tr: "(kişilikte) yan, eğilim", d: "Bir kişinin karakterindeki belli bir özellik.", ex: "He has a stubborn streak.", exTr: "İnatçı bir yanı var." }
+    ]
+  },
+  "stroke": {
+    senses: [
+      { p: "noun", tr: "inme, felç", d: "Beynin bir bölümüne giden kan akışının aniden kesilmesi ya da beyin içine kanama olması sonucu ortaya çıkan tablo.", ex: "Her grandfather had a stroke last year.", exTr: "Dedesi geçen yıl inme geçirdi." },
+      { p: "noun", tr: "vuruş; (yüzme) kulaç", d: "Bir topa vurma ya da kürek çekme hareketi; yüzme stili.", ex: "She swam across the lake with powerful strokes.", exTr: "Güçlü kulaçlarla gölü yüzerek geçti." },
+      { p: "noun", tr: "(kalem, fırça) darbesi, çizgi", d: "Bir kalem ya da fırçayla çizilen tek çizgi.", ex: "The artist painted the sky with a few quick strokes.", exTr: "Sanatçı gökyüzünü birkaç hızlı fırça darbesiyle boyadı." },
+      { p: "verb", tr: "okşamak", d: "Bir hayvanı ya da birinin saçını elle yavaşça sıvazlamak.", ex: "The child gently stroked the cat.", exTr: "Çocuk kediyi nazikçe okşadı." }
+    ],
+    note: "'a stroke of luck' şans eseri, 'at a stroke' tek hamlede demektir. Tıpta 'heat stroke' sıcak çarpması."
+  },
+  "subordinate": {
+    senses: [
+      { p: "noun", tr: "ast, emir altındaki kişi", d: "İş yerinde birinden daha alt pozisyonda çalışan kişi.", ex: "She is respected by her subordinates.", exTr: "Astları ona saygı duyar." },
+      { p: "adjective", tr: "ikincil, daha az önemli", d: "Başka bir şeye göre daha az önemli ya da ona bağlı.", ex: "Profit should be subordinate to patient safety.", exTr: "Kâr, hasta güvenliğinden sonra gelmeli." },
+      { p: "adjective", tr: "(dilbilgisi) yan (cümle)", d: "Tek başına anlam taşımayan, ana cümleye bağlı cümle.", ex: "'Because I was tired' is a subordinate clause.", exTr: "'Because I was tired' bir yan cümledir." }
+    ],
+    note: "Sıfat ve isim /səˈbɔːdɪnət/, fiil /səˈbɔːdɪneɪt/ (ikinci plana atmak) diye okunur."
+  },
+  "suspension": {
+    senses: [
+      { p: "noun", tr: "askıya alma, geçici durdurma", d: "Bir şeyin bir süreliğine durdurulması.", ex: "Fighting led to the suspension of the peace talks.", exTr: "Çatışmalar barış görüşmelerinin askıya alınmasına yol açtı." },
+      { p: "noun", tr: "(okul, iş) uzaklaştırma, men cezası", d: "Birinin cezası olarak okuldan, işten ya da maçlardan geçici olarak uzaklaştırılması.", ex: "The player received a three-match suspension.", exTr: "Oyuncu üç maç men cezası aldı." },
+      { p: "noun", tr: "(araç) süspansiyon", d: "Aracı yol sarsıntılarından koruyan yaylı sistem.", ex: "The car's suspension needs repairing.", exTr: "Arabanın süspansiyonunun tamir edilmesi gerekiyor." },
+      { p: "noun", tr: "(kimya, eczacılık) süspansiyon", d: "Katı parçacıkların bir sıvı içinde dağılmış halde durduğu karışım.", ex: "Shake the suspension well before use.", exTr: "Kullanmadan önce süspansiyonu iyice çalkalayın." }
+    ]
+  },
+  "temple": {
+    senses: [
+      { p: "noun", tr: "tapınak", d: "Bazı dinlerde ibadet edilen bina.", ex: "We visited an ancient Greek temple.", exTr: "Antik bir Yunan tapınağını gezdik." },
+      { p: "noun", tr: "şakak", d: "Başın iki yanında, göz ile kulak arasındaki bölge.", ex: "He felt a sharp pain in his left temple.", exTr: "Sol şakağında keskin bir ağrı hissetti." }
+    ]
+  },
+  "tissue": {
+    senses: [
+      { p: "noun", tr: "(biyoloji) doku", d: "Vücutta benzer hücrelerin oluşturduğu yapı: kas, sinir, bağ dokusu vb.", ex: "The scan showed damage to the soft tissue around the knee.", exTr: "Görüntüleme dizin çevresindeki yumuşak dokuda hasar gösterdi." },
+      { p: "noun", tr: "kâğıt mendil, peçete", d: "Burun silmek için kullanılan ince kâğıt.", ex: "Could you pass me a tissue?", exTr: "Bana bir kâğıt mendil uzatır mısın?" }
+    ],
+    note: "Ortopedide 'soft tissue' yumuşak doku (kas, tendon, bağ) demektir: soft tissue injury."
+  },
+  "tide": {
+    senses: [
+      { p: "noun", tr: "gelgit", d: "Ay'ın çekimiyle denizin günde iki kez yükselip alçalması.", ex: "The tide is coming in, so let's move our towels.", exTr: "Su yükseliyor, havlularımızı taşıyalım." },
+      { p: "noun", tr: "gidişat, eğilim", d: "Bir olayın ya da kamuoyunun genel yönü.", ex: "The tide of public opinion has turned against the plan.", exTr: "Kamuoyunun gidişatı plan aleyhine döndü." }
+    ],
+    note: "'high tide' met (yükselen su), 'low tide' cezir (alçalan su). 'turn the tide' gidişatı tersine çevirmek."
+  },
+  "trail": {
+    senses: [
+      { p: "noun", tr: "patika", d: "Kırda ya da ormanda yürüyüş için kullanılan dar yol.", ex: "We followed a trail through the forest.", exTr: "Ormanın içinden bir patikayı izledik." },
+      { p: "noun", tr: "iz", d: "Bir kişinin ya da hayvanın geride bıraktığı işaretler.", ex: "The storm left a trail of destruction.", exTr: "Fırtına geride bir yıkım izi bıraktı." },
+      { p: "verb", tr: "(maçta, yarışta) geride olmak", d: "Bir yarışta ya da seçimde rakibin gerisinde kalmak.", ex: "The team was trailing by two goals at half-time.", exTr: "Takım ilk yarıda iki gol gerideydi." },
+      { p: "verb", tr: "(yerde) sürüklemek, sürünmek", d: "Bir şeyin arkadan yere değerek gitmesi.", ex: "Her long dress trailed on the floor.", exTr: "Uzun elbisesi yerde sürünüyordu." }
+    ],
+    note: "'clinical trial' (klinik deneme) ile 'trail' (iz, patika) yazımı farklıdır; sık karıştırılır."
+  },
+  "transparent": {
+    senses: [
+      { p: "adjective", tr: "şeffaf, saydam", d: "Arkasındaki şeyin görülebildiği (cam, plastik).", ex: "The box is made of transparent plastic.", exTr: "Kutu saydam plastikten yapılmış." },
+      { p: "adjective", tr: "açık, hesap verebilir", d: "Yaptıklarını ve kararlarını açıkça gösteren, gizli bir şey olmayan.", ex: "The selection process must be fair and transparent.", exTr: "Seçim süreci adil ve şeffaf olmalı." },
+      { p: "adjective", tr: "(yalan, bahane) apaçık, belli", d: "Gerçek amacı kolayca anlaşılan.", ex: "His excuse was a transparent lie.", exTr: "Bahanesi apaçık bir yalandı." }
+    ]
+  },
+  "vocal": {
+    senses: [
+      { p: "adjective", tr: "sesini yükselten, açık sözlü", d: "Fikirlerini açıkça ve yüksek sesle dile getiren.", ex: "She has been a vocal critic of the new policy.", exTr: "Yeni politikanın açık sözlü bir eleştirmeni oldu." },
+      { p: "adjective", tr: "ses ile ilgili", d: "Sesle ya da ses organlarıyla ilgili.", ex: "The singer injured her vocal cords.", exTr: "Şarkıcı ses tellerini incitti." },
+      { p: "noun", tr: "(çoğul: vocals) vokal", d: "Bir şarkının sözlerinin söylendiği kısım.", ex: "Who sang the lead vocals on this song?", exTr: "Bu şarkıda solo vokali kim söyledi?" }
+    ]
+  },
+  "withdrawal": {
+    senses: [
+      { p: "noun", tr: "(asker) geri çekilme", d: "Askerlerin ya da bir grubun bir yerden çekilmesi.", ex: "The withdrawal of troops began in May.", exTr: "Askerlerin geri çekilmesi mayısta başladı." },
+      { p: "noun", tr: "para çekme", d: "Banka hesabından para alma.", ex: "You can make withdrawals from any cash machine.", exTr: "Herhangi bir bankamatikten para çekebilirsiniz." },
+      { p: "noun", tr: "yoksunluk (belirtileri)", d: "Bağımlılık yapan bir maddeyi bırakınca ortaya çıkan rahatsızlık.", ex: "He suffered severe withdrawal symptoms after quitting.", exTr: "Bıraktıktan sonra ağır yoksunluk belirtileri yaşadı." },
+      { p: "noun", tr: "(destek, izin) geri alma, vazgeçme", d: "Verilen bir şeyin geri alınması ya da bir şeyden çekilme.", ex: "The withdrawal of funding forced the project to close.", exTr: "Finansmanın geri çekilmesi projeyi kapanmaya zorladı." }
+    ]
   }
 };
 
