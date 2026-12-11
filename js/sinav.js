@@ -207,6 +207,8 @@ function toggleDictationMode() {
     }
     renderDict();
   }
+  // Sözlük Kütüphane'de, dikte Pratik'te: üst menü, alt menü ve bölüm rengi görünen moda uysun.
+  if (typeof updateActiveModeButton === 'function' && typeof currentActiveTabId !== 'undefined') updateActiveModeButton(currentActiveTabId);
 }
 
 function initDictationLab() {
