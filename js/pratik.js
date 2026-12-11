@@ -141,8 +141,8 @@ function renderVaultList() {
           <div class="text-[#687885] truncate text-[11px]">${escapeHtmlAttr(m.prompt)}</div>
           <div class="text-[#1B6B4A] text-[11px] font-mono">Doğru: ${escapeHtmlAttr(m.answer)}</div>
         </div>
-        <button onclick="removeMistakeFromVault('${m.id}')" title="Bu hatayı sil" class="p-2 rounded-lg text-[#687885] hover:text-[#B03535] hover:bg-[#ECE9E1] transition text-sm shrink-0" aria-label="Bu hatayı sil">
-          <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
+        <button onclick="removeMistakeFromVault('${m.id}')" title="Bu hatayı sil" class="p-2 rounded-lg text-[#687885] hover:text-[#B03535] hover:bg-[#ECE9E1] transition text-sm shrink-0">
+          ✕
         </button>
       </div>
     `;
@@ -219,7 +219,7 @@ function renderVaultPracticeItem() {
           <div class="text-xs text-[#687885]">Cevabı hatırla ve kontrol et:</div>
           <div id="vaultHiddenAnswer" class="hidden text-base font-bold text-[#1B6B4A] py-1 font-mono">${escapeHtmlAttr(m.answer)}</div>
           <button id="vaultRevealBtn" onclick="revealVaultWordAnswer()" class="px-4 py-2 rounded-xl btn-glass-subtle text-xs text-[#465866] hover:text-[#142330]">
-            <span class="vx-ic vx-ic-eye" aria-hidden="true"></span> Doğru Cevabı Göster
+            👁️ Doğru Cevabı Göster
           </button>
           <div id="vaultResolveBtns" class="hidden flex items-center justify-center gap-2 pt-1">
             <button onclick="answerVaultPractice(this.dataset.opt)" data-opt="${escapeHtmlAttr(m.answer)}" class="px-4 py-2 rounded-xl btn-emerald-tactile text-xs font-medium">

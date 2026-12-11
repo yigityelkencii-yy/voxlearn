@@ -111,7 +111,7 @@ function checkAndRenderBadges() {
 
   const badges = [
     {
-      icon: '<span class="vx-ic vx-ic-book" aria-hidden="true"></span>',
+      icon: "🎓",
       name: "Akademisyen",
       desc: "50 AWL kelimesini Kutu 5'e taşı",
       progress: `${awlInBox5}/50`,
@@ -125,7 +125,7 @@ function checkAndRenderBadges() {
       earned: badge2Earned
     },
     {
-      icon: '<span class="vx-ic vx-ic-book" aria-hidden="true"></span>',
+      icon: "🦉",
       name: "Gece Kuşu",
       desc: "Gece 23:00'ten sonra çalışma yap",
       progress: badge3Earned ? "Tamamlandı" : "23:00+",
@@ -325,7 +325,7 @@ function checkDictationAnswer() {
 
     if (fb) {
       fb.className = 'text-xs py-2 px-3 rounded-xl font-medium bg-[#EAF5F0] text-[#1B6B4A] border border-[#B5DEC9] inline-flex items-center gap-1.5 shadow-md';
-      fb.innerHTML = '<span class="vx-ic vx-ic-check" aria-hidden="true"></span> <span>Kusursuz Yazım! Harika iş çıkardın.</span>';
+      fb.innerHTML = '<span>✅</span> <span>Kusursuz Yazım! Harika iş çıkardın.</span>';
       fb.classList.remove('hidden');
     }
 
@@ -3113,10 +3113,10 @@ function renderExamQuestion() {
   const flagIcon = document.getElementById('examFlagIcon');
   if (examFlagged.has(examCurrentIndex)) {
     flagBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium border border-[#EDD0A5] bg-[#FDF4E7] text-[#945610] transition flex items-center gap-1 shadow-sm';
-    
+    flagIcon.innerText = '🚩';
   } else {
     flagBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium border border-[#DFDBD2] bg-[#F7F6F2] text-[#465866] hover:text-[#142330] transition flex items-center gap-1';
-    
+    flagIcon.innerText = '🏳️';
   }
 
   // Render Options
@@ -3139,10 +3139,10 @@ function renderExamQuestion() {
   if (prevBtn) prevBtn.disabled = examCurrentIndex === 0;
   if (nextBtn) {
     if (examCurrentIndex === mockExamQuestions.length - 1) {
-      nextBtn.innerHTML = '<span>Sınavı Bitir</span> <span class="vx-ic vx-ic-flag" aria-hidden="true"></span>';
+      nextBtn.innerHTML = '<span>Sınavı Bitir</span> <span>🏁</span>';
       nextBtn.onclick = confirmFinishExam;
     } else {
-      nextBtn.innerHTML = '<span>Sonraki Soru</span> <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>';
+      nextBtn.innerHTML = '<span>Sonraki Soru</span> <span>➡️</span>';
       nextBtn.onclick = nextExamQuestion;
     }
   }

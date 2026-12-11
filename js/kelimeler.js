@@ -469,7 +469,7 @@ function formatCollocationPillsHtml(collocStr) {
       }
       return tok;
     }).join(' ');
-    return `<button type="button" onclick="event.stopPropagation(); speakText('${safeSpeak}');" title="Kalıbı Dinle" class="px-2.5 py-1 rounded-lg bg-[#F7F6F2] hover:bg-[#0F4550]/15 text-[#142330] hover:text-[#142330] border border-[#DFDBD2] hover:border-[#BBD6DC] text-xs font-serif-hero italic transition flex items-center gap-1.5"><span>${highlighted}</span><span class="text-[10px] opacity-60 not-italic"><span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></span></button>`;
+    return `<button type="button" onclick="event.stopPropagation(); speakText('${safeSpeak}');" title="Kalıbı Dinle" class="px-2.5 py-1 rounded-lg bg-[#F7F6F2] hover:bg-[#0F4550]/15 text-[#142330] hover:text-[#142330] border border-[#DFDBD2] hover:border-[#BBD6DC] text-xs font-serif-hero italic transition flex items-center gap-1.5"><span>${highlighted}</span><span class="text-[10px] opacity-60 not-italic">🔊</span></button>`;
   }).join('');
 }
 
@@ -764,52 +764,52 @@ const SENTENCE_MIRRORS = {
   'exacerbate': {
     basic: 'The bad economy made the problem get worse.',
     academic: 'The economic downturn exacerbated the existing structural vulnerabilities.',
-    note: 'get worse (A2) → exacerbate (C1) • Essay ve akademik analiz kalıbı'
+    note: 'get worse (A2) ➔ exacerbate (C1) • Essay ve akademik analiz kalıbı'
   },
   'compelling': {
     basic: 'Her argument was very strong and convincing.',
     academic: 'She put forth a compelling argument that silenced all methodological objections.',
-    note: 'very strong (A2) → compelling (C1) • Akademik delil & tez savunması'
+    note: 'very strong (A2) ➔ compelling (C1) • Akademik delil & tez savunması'
   },
   'mitigate': {
     basic: 'We must reduce the danger of climate change.',
     academic: 'Coordinated policies are vital to mitigate the catastrophic perils of climate change.',
-    note: 'reduce danger (A2) → mitigate perils (C1)'
+    note: 'reduce danger (A2) ➔ mitigate perils (C1)'
   },
   'scrutinize': {
     basic: 'The manager looked at the report very carefully.',
     academic: 'The independent ethics board scrutinized every clause in the draft proposal.',
-    note: 'look carefully (A1) → scrutinize (C1)'
+    note: 'look carefully (A1) ➔ scrutinize (C1)'
   },
   'inevitable': {
     basic: 'The conflict could not be avoided.',
     academic: 'Diplomatic rupture became inevitable following the breakdown of bilateral accords.',
-    note: 'cannot be avoided (A2) → inevitable (C1)'
+    note: 'cannot be avoided (A2) ➔ inevitable (C1)'
   },
   'inadvertent': {
     basic: 'I made a mistake by accident without meaning to.',
     academic: 'The algorithm led to an inadvertent disclosure of proprietary user metadata.',
-    note: 'by accident (A2) → inadvertent breach/disclosure (C1)'
+    note: 'by accident (A2) ➔ inadvertent breach/disclosure (C1)'
   },
   'elucidate': {
     basic: 'The teacher explained the difficult topic clearly.',
     academic: 'The seminal study serves to elucidate the paradoxical dynamics of neural networks.',
-    note: 'explain clearly (A2) → elucidate (C1)'
+    note: 'explain clearly (A2) ➔ elucidate (C1)'
   },
   'profound': {
     basic: 'The book had a very big effect on my thoughts.',
     academic: 'The treatise exerted a profound impact on 20th-century political jurisprudence.',
-    note: 'big effect (A1) → profound impact (C1)'
+    note: 'big effect (A1) ➔ profound impact (C1)'
   },
   'ambiguous': {
     basic: 'His answer was not clear and had two meanings.',
     academic: 'The spokesperson issued a deliberately ambiguous statement to preserve diplomatic leeway.',
-    note: 'not clear (A1) → deliberately ambiguous (C1)'
+    note: 'not clear (A1) ➔ deliberately ambiguous (C1)'
   },
   'deteriorate': {
     basic: 'The patient became much more sick during the night.',
     academic: 'The clinical prognosis deteriorated precipitously in the early morning hours.',
-    note: 'get sick/worse (A2) → deteriorate precipitously (C1)'
+    note: 'get sick/worse (A2) ➔ deteriorate precipitously (C1)'
   }
 };
 
@@ -845,12 +845,12 @@ const REAL_WORLD_ECHOES = {
   'compelling': { quote: 'There is no compelling reason to assume that civilization is permanent.', author: 'Arnold Toynbee' },
   'scrutinize': { quote: 'The unexamined life is not worth living.', author: 'Sokrates' },
   'mitigate': { quote: 'Wisdom can mitigate the harshness of fate.', author: 'Albert Einstein' },
-  'profound': { quote: 'The most profound technologies are those that disappear into everyday life.', author: 'Mark Weiser (Xerox PARC)' },
+  'profound': { quote: 'The most profound technologies are those that disappear into everyday life.', author: '💻 Mark Weiser (Xerox PARC)' },
   'resilient': { quote: 'It is not the strongest that survives, but the one most resilient to change.', author: 'Charles Darwin' },
   'exacerbate': { quote: 'Anger exacerbates every conflict; patience is the sole enduring antidote.', author: 'Seneca' },
   'inadvertent': { quote: 'Our greatest blunders are rarely planned; they are inadvertent ripples of hubris.', author: 'Robert Greene' },
   'perceive': { quote: 'We do not see things as they are; we see them as we are.', author: 'Anaïs Nin' },
-  'elucidate': { quote: 'Art does not reproduce the visible; rather, it elucidates the unseen.', author: 'Paul Klee' },
+  'elucidate': { quote: 'Art does not reproduce the visible; rather, it elucidates the unseen.', author: '🎨 Paul Klee' },
   'arbitrary': { quote: 'Where law ends, tyranny begins; for tyranny is arbitrary rule.', author: 'John Locke' },
   'concur': { quote: 'To concur with the majority is easy; to stand solitary requires supreme conviction.', author: 'Ralph Waldo Emerson' },
   'subsequent': { quote: 'Every event is the seed of subsequent revolutions in thought.', author: 'Bertrand Russell' },
@@ -894,7 +894,7 @@ function renderSensesHtml(card) {
         </div>
         ${s.d ? `<div class="mt-1 text-[#465866] text-xs leading-relaxed">${escapeHtmlAttr(s.d)}</div>` : ''}
         ${s.ex ? `<div class="mt-1.5 flex items-start gap-1.5">
-          <button type="button" data-say="${escapeHtmlAttr(s.ex)}" onclick="event.stopPropagation(); speakText(this.dataset.say)" title="Cümleyi dinle" aria-label="Cümleyi dinle" class="shrink-0 text-[#9E3F2E] hover:text-[#9E3F2E] text-xs mt-0.5"><span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></button>
+          <button type="button" data-say="${escapeHtmlAttr(s.ex)}" onclick="event.stopPropagation(); speakText(this.dataset.say)" title="Cümleyi dinle" aria-label="Cümleyi dinle" class="shrink-0 text-[#9E3F2E] hover:text-[#9E3F2E] text-xs mt-0.5">🔊</button>
           <div>
             <div lang="en" class="text-[#142330] text-xs sm:text-sm">${escapeHtmlAttr(s.ex)}</div>
             ${s.exTr ? `<div class="text-[#687885] text-[11px] sm:text-xs italic">${escapeHtmlAttr(s.exTr)}</div>` : ''}
@@ -951,7 +951,7 @@ function toggleCardDetailTab(tab) {
     `;
   } else if (tab === 'fam') {
     content.innerHTML = `
-      <div class="text-[10px] font-mono tracking-widest text-[#4B3F72] uppercase mb-1.5 font-bold">Kelime Ailesi (Türevler):</div>
+      <div class="text-[10px] font-mono tracking-widest text-[#4B3F72] uppercase mb-1.5 font-bold">🌿 Kelime Ailesi (Türevler):</div>
       <div class="flex flex-wrap gap-1.5">${formatWordFamilyPillsHtml(card.fam || {}, card.w)}</div>
     `;
   } else if (tab === 'dna') {
@@ -971,7 +971,7 @@ function toggleCardDetailTab(tab) {
     const mirror = (typeof SENTENCE_MIRRORS !== 'undefined' && SENTENCE_MIRRORS[cleanW]) || (card.mirrorBasic ? { basic: card.mirrorBasic, academic: card.mirrorAcademic, note: card.mirrorNote || '' } : null);
     if (mirror) {
       content.innerHTML = `
-        <div class="text-[10px] font-mono tracking-widest text-[#945610] uppercase mb-1 font-bold">Seviye Aynası (A2 → C1):</div>
+        <div class="text-[10px] font-mono tracking-widest text-[#945610] uppercase mb-1 font-bold">Seviye Aynası (A2 ➔ C1):</div>
         <div class="space-y-1 text-[#142330] font-mono text-xs">
           <div><span class="text-[#1B6B4A] font-bold">Temel:</span> ${mirror.basic}</div>
           <div><span class="text-[#945610] font-bold">Akademik:</span> ${mirror.academic}</div>
@@ -1170,7 +1170,7 @@ function renderFlashcard() {
       if (fb) fb.innerText = '';
     }
     document.getElementById('fcBackSubTitle').innerText = 'İNGİLİZCE KARŞILIĞI & DETAY';
-    document.getElementById('fcTr').innerHTML = `<span class="text-[#142330] fc-word-heading font-bold text-3xl sm:text-4xl">${card.w}</span> ${card.ipa ? `<span class="vx-ipa block text-[#465866] text-sm mt-1">${card.ipa}</span>` : ''}`;
+    document.getElementById('fcTr').innerHTML = `<span class="text-[#142330] fc-word-heading font-bold text-3xl sm:text-4xl">${card.w}</span> ${card.ipa ? `<span class="block text-[#465866] font-mono text-sm mt-1">${card.ipa}</span>` : ''}`;
     document.getElementById('fcEx').innerText = card.ex;
   } else if (isReverseMode) {
     if (spellBox) spellBox.classList.add('hidden');
@@ -1184,7 +1184,7 @@ function renderFlashcard() {
 
     // BACK: English
     document.getElementById('fcBackSubTitle').innerText = 'İNGİLİZCE KARŞILIĞI & DETAY';
-    document.getElementById('fcTr').innerHTML = `<span class="text-[#142330] fc-word-heading font-bold text-3xl sm:text-4xl">${card.w}</span> ${card.ipa ? `<span class="vx-ipa block text-[#465866] text-sm mt-1">${card.ipa}</span>` : ''}`;
+    document.getElementById('fcTr').innerHTML = `<span class="text-[#142330] fc-word-heading font-bold text-3xl sm:text-4xl">${card.w}</span> ${card.ipa ? `<span class="block text-[#465866] font-mono text-sm mt-1">${card.ipa}</span>` : ''}`;
     document.getElementById('fcEx').innerText = card.ex;
   } else {
     if (spellBox) spellBox.classList.add('hidden');
@@ -1280,7 +1280,7 @@ function renderFlashcard() {
       grammarLinkBox.innerHTML = `
         <button type="button" onclick="event.stopPropagation(); jumpToGrammarTopic('${gLink.topicId}', '${gLink.lvl}')"
                 class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#E5F0F2] hover:bg-[#0F4550] border border-[#BBD6DC] text-[#9E3F2E] hover:text-[#142330] transition text-xs font-mono shadow-sm">
-          <span>Gramer İpucu: <strong>${gLink.topicTitle}</strong> <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span></span>
+          <span>Gramer İpucu: <strong>${gLink.topicTitle}</strong> ➔</span>
         </button>
       `;
     } else {
@@ -1445,16 +1445,16 @@ function showBatchComplete() {
     if (batchMissedWords.length > 0) {
       actionsContainer.innerHTML = `
         <button onclick="studyCurrentBatchMistakes()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#E5F0F2] hover:bg-[#0F4550] border border-[#BBD6DC] text-[#9E3F2E] hover:text-[#142330] font-medium text-xs sm:text-sm transition flex items-center justify-center gap-1.5 active:scale-95 shadow-md">
-          <span class="vx-ic vx-ic-refresh" aria-hidden="true"></span> <span>${batchMissedWords.length} Hatalı Kelimeyi Hemen Pekiştir</span>
+          <span>🔴</span> <span>${batchMissedWords.length} Hatalı Kelimeyi Hemen Pekiştir</span>
         </button>
         <button onclick="startNext20Batch()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#165B68] hover:bg-[#0F4550] hover:to-rose-700 text-white font-bold text-xs sm:text-sm transition border border-[#165B68] active:scale-95 shadow-xs shadow-rose-950/50">
-          <span>Sıradaki 20 Kelimeye Geç</span> <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
+          <span>Sıradaki 20 Kelimeye Geç</span> ➔
         </button>
       `;
     } else {
       actionsContainer.innerHTML = `
         <button onclick="startNext20Batch()" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-[#165B68] hover:bg-[#165B68] hover:to-emerald-700 text-white font-bold text-xs sm:text-sm transition border border-emerald-400/40 active:scale-95 shadow-xs shadow-emerald-950/50 flex items-center justify-center gap-2">
-          <span>Kusursuz Tur! Sıradaki 20 Kelimeye Geç</span> <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
+          <span>Kusursuz Tur! Sıradaki 20 Kelimeye Geç</span> ➔
         </button>
       `;
     }
@@ -1826,7 +1826,7 @@ function checkClozeTypeAnswer() {
       fb.innerText = `Kusursuz! Doğru yazdınız: "${q.correctForm || q.cloze_word}"`;
     }
     if (blank) {
-      blank.className = 'px-3 py-1 rounded-xl vx-ans-ok font-bold inline-block cursor-pointer';
+      blank.className = 'px-3 py-1 rounded-xl bg-[#EAF5F0] border-2 border-emerald-400 font-bold text-[#1B6B4A] font-mono shadow-md inline-block animate-pulse cursor-pointer';
       blank.innerText = q.correctForm || q.cloze_word;
     }
     recordWordStatus(q.targetWord, true);
@@ -1839,7 +1839,7 @@ function checkClozeTypeAnswer() {
       fb.innerText = `Doğru cevap: "${q.correctForm || q.cloze_word}" (${q.tr})`;
     }
     if (blank) {
-      blank.className = 'px-3 py-1 rounded-xl vx-ans-bad font-bold inline-block cursor-pointer';
+      blank.className = 'px-3 py-1 rounded-xl bg-[#C45742]/25 border-2 border-rose-400 font-bold text-[#9E3F2E] font-mono inline-block cursor-pointer';
       blank.innerText = q.correctForm || q.cloze_word;
     }
     recordWordStatus(q.targetWord, false);
@@ -1954,7 +1954,7 @@ function handleClozeAnswer(optIdx) {
   buttons.forEach((b, idx) => {
     b.disabled = false; // keep clickable for looking up meaning!
     if (q.options[idx].trim().toLowerCase() === expectedForm.toLowerCase()) {
-      b.className = 'cloze-opt-btn p-3.5 sm:p-4 rounded-xl border-2 font-medium text-sm text-left flex items-start gap-3 vx-ans-ok';
+      b.className = 'cloze-opt-btn p-3.5 sm:p-4 rounded-xl bg-[#EAF5F0] border-2 border-[#1B6B4A] text-[#142330] font-medium text-sm text-left flex items-start gap-3 shadow-md shadow-emerald-500/15';
     }
   });
 
@@ -1978,7 +1978,7 @@ function handleClozeAnswer(optIdx) {
     clozeCorrect++;
     triggerHaptic('success');
     if (blank) {
-      blank.className = 'px-3 py-1 rounded-xl vx-ans-ok font-bold inline-block cursor-pointer';
+      blank.className = 'px-3 py-1 rounded-xl bg-[#EAF5F0] border-2 border-emerald-400 font-bold text-[#1B6B4A] font-mono shadow-md inline-block anim-correct-pop cursor-pointer';
       blank.innerText = displayAnswer;
     }
     recordWordStatus(q.targetWord, true); // Temel sözcüğü kaydet ('absorb', 'a couple')
@@ -1988,10 +1988,10 @@ function handleClozeAnswer(optIdx) {
     triggerHaptic('error');
     const selectedBtn = document.getElementById('cloze-opt-' + optIdx);
     if (selectedBtn) {
-      selectedBtn.className = 'cloze-opt-btn p-3.5 sm:p-4 rounded-xl border-2 font-medium text-sm text-left flex items-start gap-3 vx-ans-bad';
+      selectedBtn.className = 'cloze-opt-btn p-3.5 sm:p-4 rounded-xl bg-[#E5F0F2] border-2 border-[#165B68] text-[#142330] font-medium text-sm text-left flex items-start gap-3 shadow-md shadow-rose-500/15 anim-shake';
     }
     if (blank) {
-      blank.className = 'px-3 py-1 rounded-xl vx-ans-ok font-bold inline-block cursor-pointer';
+      blank.className = 'px-3 py-1 rounded-xl bg-[#EAF5F0] border-2 border-emerald-400 font-bold text-[#1B6B4A] font-mono inline-block cursor-pointer anim-correct-pop';
       blank.innerText = displayAnswer;
     }
     document.getElementById('clozeHintBox').classList.remove('hidden');
@@ -2061,7 +2061,7 @@ function startQuiz() {
   if (quizSource === 'learn') {
     pool = levelPool.filter(w => learnSet.has(w.w));
     if (pool.length < 4) {
-      showFloatingToast('ℹ Tekrar listenizde en az 4 kelime olmalı. Genel test başlatıldı.');
+      showFloatingToast('ℹ️ Tekrar listenizde en az 4 kelime olmalı. Genel test başlatıldı.');
       setQuizSource('all');
       return;
     }
@@ -2199,7 +2199,7 @@ function handleQuizAnswer(optIdx) {
   buttons.forEach((b, idx) => {
     b.disabled = true;
     if (q.options[idx].trim() === q.answer.trim()) {
-      b.className = 'quiz-opt-btn p-3.5 sm:p-4 rounded-2xl border-2 font-bold text-sm text-left flex items-center gap-3 vx-ans-ok';
+      b.className = 'quiz-opt-btn p-3.5 sm:p-4 rounded-2xl bg-[#EAF5F0] border-2 border-[#1B6B4A] text-[#142330] font-bold text-sm text-left flex items-center gap-3 shadow-md shadow-emerald-500/15 anim-correct-pop';
     }
   });
 
@@ -2212,7 +2212,7 @@ function handleQuizAnswer(optIdx) {
     quizWrong++;
     const btn = document.getElementById('quiz-opt-' + optIdx);
     if (btn) {
-      btn.className = 'quiz-opt-btn p-3.5 sm:p-4 rounded-2xl border-2 font-bold text-sm text-left flex items-center gap-3 vx-ans-bad';
+      btn.className = 'quiz-opt-btn p-3.5 sm:p-4 rounded-2xl bg-[#E5F0F2] border-2 border-[#165B68] text-[#142330] font-bold text-sm text-left flex items-center gap-3 shadow-md shadow-rose-500/15 anim-shake';
     }
     triggerHaptic('error');
     recordWordStatus(q.word, false);
@@ -2523,7 +2523,7 @@ function renderDict() {
   }
 
   if (visible.length === 0) {
-    grid.innerHTML = `<div class="col-span-full vx-empty bg-[#F7F6F2] rounded-2xl"><span class="vx-ic vx-ic-search" aria-hidden="true"></span><p class="vx-empty__title">Bu filtrede kelime yok</p><p class="vx-empty__text">Seviye seçimini ya da aradığın kelimeyi değiştirmeyi dene.</p>${dictSearch ? '<button type="button" onclick="clearDictSearch()" class="vx-btn vx-btn-secondary">Aramayı temizle</button>' : ''}</div>`;
+    grid.innerHTML = `<div class="col-span-full py-16 text-center text-[#687885] bg-[#F7F6F2] rounded-2xl">Bu filtrede gösterilecek kelime bulunamadı.</div>`;
     return;
   }
 
@@ -2542,7 +2542,7 @@ function renderDict() {
     if (item.lvl === 'C1') lvlColor = 'bg-[#FAEEEC] text-[#9E3F2E] border border-[#E8C2B9]';
 
     const awlBadge = item.isAwl ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FAEEEC] text-[#9E3F2E] border border-[#E8C2B9] font-mono">AWL</span>` : '';
-    const customBadge = item.isCustom ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FDF4E7] text-[#945610] border border-[#EDD0A5] font-mono"><span class="vx-ic vx-ic-star" aria-hidden="true"></span> Özel</span>` : '';
+    const customBadge = item.isCustom ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FDF4E7] text-[#945610] border border-[#EDD0A5] font-mono">⭐ Özel</span>` : '';
     const compBadge = item.isComprehensive ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#E5F0F2] text-[#165B68] border border-[#BBD6DC] font-mono">Çeviri</span>` : '';
     const deleteBtn = item.isCustom ? `
       <button onclick="deleteCustomWord(this.dataset.word)" data-word="${item.w.replace(/"/g, '&quot;')}" title="Özel Kelimeyi Sil" class="text-[#B03535] hover:text-[#9E3F2E] transition p-1 rounded hover:bg-[#0F4550]/10">
@@ -2990,7 +2990,7 @@ function deleteCustomWord(wordText) {
 
     loadCustomWords();
     renderDict();
-    showFloatingToast(`<span class="vx-ic vx-ic-trash" aria-hidden="true"></span> "${wordText}" özel kelime defterinden silindi.`);
+    showFloatingToast(`🗑️ "${wordText}" özel kelime defterinden silindi.`);
   } catch(e) {
     console.error("Delete custom word error:", e);
   }
@@ -3027,8 +3027,8 @@ function initDataSafety() {
     if (days < 7) return;
     localStorage.setItem(STORAGE_BACKUP_NAG_KEY, today);
     setTimeout(() => showFloatingToast(last
-      ? `<span class="vx-ic vx-ic-save" aria-hidden="true"></span> Son yedeğin ${days} gün önce. Seri penceresinden "İlerlememi Yedekle" ile yeni yedek al.`
-      : '<span class="vx-ic vx-ic-save" aria-hidden="true"></span> İlerlemen yalnızca bu tarayıcıda duruyor. Seri penceresinden "İlerlememi Yedekle" ile yedek al.'), 2500);
+      ? `💾 Son yedeğin ${days} gün önce. Seri penceresinden "İlerlememi Yedekle" ile yeni yedek al.`
+      : '💾 İlerlemen yalnızca bu tarayıcıda duruyor. Seri penceresinden "İlerlememi Yedekle" ile yedek al.'), 2500);
   } catch(e) {}
 }
 
@@ -3078,7 +3078,7 @@ function exportProgressJSON() {
     downloadAnchor.remove();
     setTimeout(() => URL.revokeObjectURL(jsonStr), 4000);
     try { localStorage.setItem(STORAGE_LAST_BACKUP_KEY, getTodayString()); } catch(e) {}
-    showFloatingToast('<span class="vx-ic vx-ic-save" aria-hidden="true"></span> Yedek indirildi. Dosyayı güvenli bir yerde sakla.');
+    showFloatingToast('💾 Yedek indirildi. Dosyayı güvenli bir yerde sakla.');
   } catch(err) {
     console.error("Export backup error:", err);
     showFloatingToast("Yedek dosyası oluşturulurken hata: " + err.message);
