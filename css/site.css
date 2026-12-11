@@ -678,7 +678,10 @@ html[data-vx-theme="dark"] .vx-ans-bad[class] { background-color: var(--vx-coral
 
 /* Koyu temada parlak teal zemin üstünde koyu yazı */
 html[data-vx-theme="dark"] [class~="bg-[#165B68]"],
-html[data-vx-theme="dark"] [class~="bg-[#165B68]"] [class~="text-white"] { color: var(--vx-on-accent) !important; }
+html[data-vx-theme="dark"] [class~="bg-[#165B68]"] [class~="text-white"]:not([class*="bg-["]) { color: var(--vx-on-accent) !important; }
+/* Beyaz yazılı mercan rozetler (sınav ve okuma şık harfleri): iki temada da 4.5:1 üstü */
+[class~="bg-[#C45742]"][class~="text-white"] { background-color: var(--vx-coral) !important; }
+html[data-vx-theme="dark"] [class~="bg-[#C45742]"][class~="text-white"] { background-color: var(--vx-coral-soft) !important; color: var(--vx-coral) !important; box-shadow: inset 0 0 0 1px var(--vx-coral-line); }
 
 /* ---------- Bölüm renkleri ----------
    Kelimeler teal, Okuma hardal, Gramer mor, Pratik mercan. Zemin sakin kalır;

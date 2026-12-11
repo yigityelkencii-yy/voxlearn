@@ -316,7 +316,10 @@ function updateVxWebsiteNav(tabId) {
     if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
   });
   // Bölüm rengi: Kelimeler teal, Okuma hardal, Gramer mor, Pratik mercan (css/site.css).
-  const sec = { words: 'words', review: 'words', reading: 'reading', grammar: 'grammar', practice: 'practice' }[key];
+  // Renk, üst menüde seçili görünen bölümü izler. Üst menüde yeri olmayan sayfalar
+  // (sözlük, deyimler, kelime kökleri, cümle ameliyatı) site haritasındaki gruplarının rengini alır.
+  const sec = { words: 'words', review: 'words', reading: 'reading', grammar: 'grammar', practice: 'practice' }[key]
+    || { dict: 'words', idioms: 'words', morphology: 'words', autopsy: 'grammar' }[tabId];
   if (sec) document.documentElement.dataset.vxSec = sec;
   else delete document.documentElement.dataset.vxSec;
   updateVxReviewCount();
