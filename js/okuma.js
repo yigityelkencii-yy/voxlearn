@@ -447,7 +447,7 @@ function renderReadingQuestionsUI() {
   if (!currentReadingQuestions || currentReadingQuestions.length === 0) {
     container.innerHTML = `
       <div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#DFDBD2] text-center text-xs text-[#687885] space-y-1">
-        <p>📋 Bu metin için soru havuzu bulunmuyor.</p>
+        <p>Bu metin için soru havuzu bulunmuyor.</p>
         <p class="text-[11px] text-[#687885]">Metindeki kelimelerin üzerine tıklayarak anlam ve telaffuz çalışabilirsiniz.</p>
       </div>
     `;
@@ -485,10 +485,10 @@ function renderReadingQuestionsUI() {
 
             if (isConfirmed) {
               if (opt.key === q.answer) {
-                btnStyle = 'bg-[#EAF5F0] border-[#1B6B4A] text-[#1B6B4A] font-semibold ring-1 ring-emerald-500/40';
-                badgeStyle = 'bg-emerald-500 text-white font-bold';
+                btnStyle = 'vx-ans-ok font-semibold';
+                badgeStyle = 'bg-[#165B68] text-white font-bold';
               } else if (opt.key === confirmedChoice) {
-                btnStyle = 'bg-[#FAEEEC] border-[#C45742] text-[#9E3F2E] font-semibold ring-1 ring-rose-500/40 line-through opacity-80';
+                btnStyle = 'vx-ans-bad font-semibold line-through';
                 badgeStyle = 'bg-[#C45742] text-white font-bold';
               } else {
                 btnStyle = 'bg-[#F7F6F2] border-[#DFDBD2] text-[#687885] opacity-60';
@@ -497,7 +497,7 @@ function renderReadingQuestionsUI() {
             } else {
               // Not confirmed yet: highlight selected option freely
               if (opt.key === selected) {
-                btnStyle = 'bg-[#E5F0F2] border-[#165B68] text-[#142330] font-medium ring-1 ring-rose-500/50 shadow-sm';
+                btnStyle = 'bg-[#E5F0F2] border-[#165B68] text-[#142330] font-medium shadow-sm';
                 badgeStyle = 'bg-[#165B68] text-white font-bold';
               }
             }
@@ -677,7 +677,7 @@ function showReadingWordPopover(el, contextSentence) {
       rMemEl.innerText = 'Tekrar Listesi';
     } else {
       rMemEl.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-500/10 text-[#465866] border border-slate-500/20';
-      rMemEl.innerText = '⚪ Yeni';
+      rMemEl.innerText = 'Yeni';
     }
   }
 
@@ -745,7 +745,7 @@ function addReadingWordToLearn(word) {
   showFloatingToast(`"${word}" bağlamsal cümlesiyle tekrar listene eklendi!`);
   const learnBtn = document.getElementById('rModalLearnBtn');
   if (learnBtn) {
-    learnBtn.innerHTML = '<span>✅</span> <span>Tekrar Listesine Eklendi!</span>';
+    learnBtn.innerHTML = '<span class="vx-ic vx-ic-check" aria-hidden="true"></span> <span>Tekrar Listesine Eklendi!</span>';
   }
 }
 // ==================== 13. ACADEMIC WRITING VOCABULARY UPGRADER ====================
@@ -910,7 +910,7 @@ function openUpgradeOptions(tokenIdx) {
     return `
       <button onclick="applyWordUpgrade('${escapeHtmlAttr(formattedAlt)}')" class="w-full p-2.5 rounded-xl bg-[#F7F6F2] hover:bg-[#E5F0F2] border border-[#DFDBD2] hover:border-[#BBD6DC] text-left transition flex items-center justify-between group">
         <span class="text-sm font-semibold text-[#142330] group-hover:text-[#9E3F2E]">${escapeHtmlAttr(formattedAlt)}</span>
-        <span class="text-xs text-[#687885] group-hover:text-[#1B6B4A] font-mono">Uygula ➔</span>
+        <span class="text-xs text-[#687885] group-hover:text-[#1B6B4A] font-mono">Uygula <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span></span>
       </button>
     `;
   }).join('');
@@ -942,11 +942,11 @@ function copyUpgradedText() {
     navigator.clipboard.writeText(text).then(() => {
       const btn = document.getElementById('copyUpgradedBtn');
       if (btn) {
-        btn.innerHTML = '<span>✅</span> <span>Kopyalandı!</span>';
-        setTimeout(() => { btn.innerHTML = '<span>📋</span> <span>Metni Kopyala</span>'; }, 2000);
+        btn.innerHTML = '<span class="vx-ic vx-ic-check" aria-hidden="true"></span> <span>Kopyalandı!</span>';
+        setTimeout(() => { btn.innerHTML = '<span class="vx-ic vx-ic-copy" aria-hidden="true"></span> <span>Metni Kopyala</span>'; }, 2000);
       }
     });
   } else {
-    showFloatingToast('📋 Cümle panoya kopyalandı.');
+    showFloatingToast('<span class="vx-ic vx-ic-copy" aria-hidden="true"></span> Cümle panoya kopyalandı.');
   }
 }

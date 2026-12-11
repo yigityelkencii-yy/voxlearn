@@ -787,7 +787,7 @@ const grammarTopicsData = {
   "id": "b2-mixed-conditionals",
   "title": "Mixed Conditionals (Karma Koşul Cümleleri)",
   "desc": "Koşulun geçmişte, sonucun ise şu anda (veya koşulun genel/şimdi, sonucun geçmişte) olduğu hibrit koşul cümleleridir.",
-  "usage": "• Geçmiş Koşul ➔ Şimdiki Sonuç: Geçmişte yapılan/yapılmayan bir eylemin bugünkü devam eden etkisini vurgularken (now, today, currently).\n• Genel Koşul ➔ Geçmiş Sonuç: Kişinin kalıcı bir özelliğinin geçmişteki bir olayı nasıl etkilediğini anlatırken.",
+  "usage": "• Geçmiş Koşul → Şimdiki Sonuç: Geçmişte yapılan/yapılmayan bir eylemin bugünkü devam eden etkisini vurgularken (now, today, currently).\n• Genel Koşul → Geçmiş Sonuç: Kişinin kalıcı bir özelliğinin geçmişteki bir olayı nasıl etkilediğini anlatırken.",
   "formula": "• Yaygın Kalıp (Type 3 + Type 2): If + Past Perfect (had + V3), ... would + V1 (now / today)\n• Ters Kalıp (Type 2 + Type 3): If + Past Simple (V2), ... would have + V3 (yesterday)",
   "forms": {
     "positive": "If I had taken that job, I would be a manager now. (O işi kabul etseydim şu an müdür olurdum.)",
@@ -850,7 +850,7 @@ const grammarTopicsData = {
   "title": "Reported Speech (Dolaylı Anlatım ve Zaman Kayması)",
   "desc": "Bir başkasının söylediği sözü, soruyu veya emri kendi cümlemizle dolaylı olarak aktarma yapısıdır.",
   "usage": "Aktarma fiili geçmiş zamanda (said, told, asked) olduğunda, içerideki cümlenin zamanı bir derece geçmişe kayar (backshift) ve zaman/yer zarfları dönüşür.",
-  "formula": "• Zaman Kayması: Present ➔ Past | Past / Present Perfect ➔ Past Perfect (had V3) | will ➔ would | can ➔ could\n• Soru Aktarımı: asked + if / whether (veya Wh-) + Özne + Yüklem (Düz cümle sırası!)\n• Emir / Rica: told / asked + Kişi + (not) to V1",
+  "formula": "• Zaman Kayması: Present → Past | Past / Present Perfect → Past Perfect (had V3) | will → would | can → could\n• Soru Aktarımı: asked + if / whether (veya Wh-) + Özne + Yüklem (Düz cümle sırası!)\n• Emir / Rica: told / asked + Kişi + (not) to V1",
   "forms": {
     "positive": "He said (that) he was working on a new project. (Yeni bir proje üzerinde çalıştığını söyledi.)",
     "negative": "The doctor told me not to skip breakfast. (Doktor bana kahvaltıyı atlamamamı söyledi.)",
@@ -2988,11 +2988,11 @@ function renderIdiomLibrary() {
 
   if (pool.length === 0) {
     grid.innerHTML = `
-      <div class="col-span-full p-8 text-center bg-[#F7F6F2] border border-[#DFDBD2] rounded-2xl space-y-2">
-        <div class="text-3xl"></div>
-        <div class="text-[#142330] font-medium text-sm">Eşleşen Deyim Bulunamadı</div>
-        <p class="text-xs text-[#687885]">"${escapeHtmlAttr(idiomSearchQuery)}" aramasına uygun kayıt bulunamadı.</p>
-        <button onclick="clearIdiomSearch()" class="mt-2 px-4 py-2 rounded-xl bg-[#FDF4E7] text-[#945610] border border-[#EDD0A5] text-xs font-semibold">
+      <div class="col-span-full vx-empty bg-[#F7F6F2] border border-[#DFDBD2] rounded-2xl">
+        <span class="vx-ic vx-ic-search" aria-hidden="true"></span>
+        <p class="vx-empty__title">Eşleşen deyim yok</p>
+        <p class="vx-empty__text">"${escapeHtmlAttr(idiomSearchQuery)}" aramasına uygun kayıt bulunamadı.</p>
+        <button onclick="clearIdiomSearch()" class="vx-btn vx-btn-secondary">
           Aramayı Temizle
         </button>
       </div>
@@ -3010,8 +3010,8 @@ function renderIdiomLibrary() {
             <span class="px-2.5 py-0.5 rounded-full bg-[#FDF4E7] text-[#945610] border border-[#EDD0A5] text-[10px] font-bold tracking-wider">${item.category}</span>
             <span class="text-[#687885] font-mono text-[11px]">#${item.id}</span>
           </div>
-          <button type="button" onclick="event.stopPropagation(); speakText('${escapeHtmlAttr(item.idiom)}')" title="Sesli Dinle" class="p-1.5 rounded-lg bg-[#F7F6F2] hover:bg-[#0F4550]/20 text-[#945610] transition active:scale-95">
-            🔊
+          <button type="button" onclick="event.stopPropagation(); speakText('${escapeHtmlAttr(item.idiom)}')" title="Sesli Dinle" class="p-1.5 rounded-lg bg-[#F7F6F2] hover:bg-[#0F4550]/20 text-[#945610] transition active:scale-95" aria-label="Sesli Dinle">
+            <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span>
           </button>
         </div>
 
@@ -3305,7 +3305,7 @@ function renderGrammarVersus() {
           </div>
           <div class="p-2.5 rounded-lg bg-[#E5F0F2] border border-[#BBD6DC] text-xs text-[#142330] flex items-center justify-between gap-2">
             <span>${item.sideA.example}</span>
-            <button onclick="speakText(this.dataset.sentence)" data-sentence="${escapeHtmlAttr(item.sideA.example.split('(')[0].trim())}" title="Dinle" class="text-xs text-[#687885] hover:text-[#142330] transition shrink-0 p-1">🔊</button>
+            <button onclick="speakText(this.dataset.sentence)" data-sentence="${escapeHtmlAttr(item.sideA.example.split('(')[0].trim())}" title="Dinle" class="text-xs text-[#687885] hover:text-[#142330] transition shrink-0 p-1" aria-label="Dinle"><span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></button>
           </div>
         </div>
 
@@ -3324,7 +3324,7 @@ function renderGrammarVersus() {
           </div>
           <div class="p-2.5 rounded-lg bg-[#FAEEEC] border border-[#E8C2B9] text-xs text-[#142330] flex items-center justify-between gap-2">
             <span>${item.sideB.example}</span>
-            <button onclick="speakText(this.dataset.sentence)" data-sentence="${escapeHtmlAttr(item.sideB.example.split('(')[0].trim())}" title="Dinle" class="text-xs text-[#687885] hover:text-[#142330] transition shrink-0 p-1">🔊</button>
+            <button onclick="speakText(this.dataset.sentence)" data-sentence="${escapeHtmlAttr(item.sideB.example.split('(')[0].trim())}" title="Dinle" class="text-xs text-[#687885] hover:text-[#142330] transition shrink-0 p-1" aria-label="Dinle"><span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></button>
           </div>
         </div>
       </div>
@@ -3397,7 +3397,7 @@ function handleSpotterWordClick(idx) {
     if (scoreEl) scoreEl.innerText = spotterScore;
 
     if (tokenBtn) {
-      tokenBtn.className = 'px-2.5 py-1.5 rounded-xl bg-[#EAF5F0] border-2 border-emerald-400 text-[#1B6B4A] font-bold text-sm sm:text-base animate-pulse shadow-xs';
+      tokenBtn.className = 'px-2.5 py-1.5 rounded-xl vx-ans-ok font-bold text-sm sm:text-base';
     }
 
     if (feedbackBox) {
@@ -3408,7 +3408,7 @@ function handleSpotterWordClick(idx) {
         </div>
         <div class="flex items-center gap-2 text-xs">
           <span class="text-[#B03535] font-mono line-through">${q.sentence[idx]}</span>
-          <span class="text-[#687885]">➔</span>
+          <span class="text-[#687885]"><span class="vx-ic vx-ic-arrow" aria-hidden="true"></span></span>
           <span class="text-[#1B6B4A] font-mono font-bold">${q.correctWord}</span>
         </div>
         <p class="text-[#465866] text-xs leading-relaxed pt-1">${q.explanation}</p>
@@ -3521,7 +3521,7 @@ function renderScrambleContainers() {
           <div class="h-11 px-3.5 py-1.5 rounded-xl border border-[#1B6B4A] bg-[#EAF5F0] text-[#1B6B4A] font-medium text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-emerald-950/50 select-none">
             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/30 text-[#1B6B4A] font-bold">${idx + 1}</span>
             <span>${escapeHtmlAttr(w)}</span>
-            <span class="text-xs">🔒</span>
+            <span class="text-xs"><span class="vx-ic vx-ic-lock" aria-hidden="true"></span></span>
           </div>
         `;
       }
@@ -3531,7 +3531,7 @@ function renderScrambleContainers() {
           <button type="button" onclick="handleScrambleSlotClick(${idx})" class="h-11 px-3.5 py-1.5 rounded-xl border-2 border-[#165B68] bg-[#E5F0F2] text-[#9E3F2E] font-medium text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-rose-950/50 active:scale-95 transition hover:bg-[#165B68] text-white animate-pulse">
             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#C45742]/40 text-[#142330] font-bold">${idx + 1}</span>
             <span>${escapeHtmlAttr(w)}</span>
-            <span class="text-[10px] opacity-80">✕</span>
+            <span class="text-[10px] opacity-80"><span class="vx-ic vx-ic-close" aria-hidden="true"></span></span>
           </button>
         `;
       }
@@ -3540,7 +3540,7 @@ function renderScrambleContainers() {
         <button type="button" onclick="handleScrambleSlotClick(${idx})" class="h-11 px-3.5 py-1.5 rounded-xl bg-[#165B68] text-white border border-[#165B68] font-medium text-xs sm:text-sm transition hover:bg-[#0F4550] shadow-sm flex items-center gap-1.5 active:scale-95">
           <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#F7F6F2] text-[#9E3F2E] font-bold">${idx + 1}</span>
           <span>${escapeHtmlAttr(w)}</span>
-          <span class="text-[10px] text-[#9E3F2E] opacity-60">✕</span>
+          <span class="text-[10px] text-[#9E3F2E] opacity-60"><span class="vx-ic vx-ic-close" aria-hidden="true"></span></span>
         </button>
       `;
     }).join('');
@@ -3652,7 +3652,7 @@ function checkScrambleSentence() {
       feedbackBox.innerHTML = `
         <div class="text-[#1B6B4A] font-bold flex items-center justify-between">
           <span>Tebrikler! Numaralı tüm yuvalar doğru ve kilitlendi.</span>
-          <button onclick="speakText(this.dataset.sentence)" data-sentence="${escapeHtmlAttr(q.correct)}" class="p-1 text-[#465866] hover:text-[#142330] transition" title="Cümleyi Dinle">🔊</button>
+          <button onclick="speakText(this.dataset.sentence)" data-sentence="${escapeHtmlAttr(q.correct)}" class="p-1 text-[#465866] hover:text-[#142330] transition" title="Cümleyi Dinle" aria-label="Cümleyi Dinle"><span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></button>
         </div>
         <div class="text-[#142330] font-medium text-sm sm:text-base tracking-wide font-serif-hero">${escapeHtmlAttr(q.correct)}</div>
       `;
@@ -3678,7 +3678,7 @@ function checkScrambleSentence() {
       feedbackBox.className = 'p-3.5 rounded-xl bg-[#E5F0F2] border border-[#BBD6DC] text-xs text-[#9E3F2E] text-left space-y-1';
       feedbackBox.innerHTML = `
         <div class="font-bold flex items-center gap-1.5 text-[#9E3F2E]">
-          <span>❌</span> <span>${wrongIndices.length} adet kelimenin yeri hatalı (Kırmızı ile işaretlendi).</span>
+          <span class="vx-ic vx-ic-x-circle" aria-hidden="true"></span> <span>${wrongIndices.length} adet kelimenin yeri hatalı (Kırmızı ile işaretlendi).</span>
         </div>
         <p class="text-[11px] text-[#465866] leading-relaxed">${hintMsg}</p>
         <div class="text-[10px] text-[#9E3F2E] font-mono">İpucu: Yeşil yanan doğru kelimeleriniz kilitlendi; sadece kırmızı yuvalara tıklayıp düzeltin.</div>
@@ -3697,7 +3697,7 @@ function nextScrambleQuestion() {
     if (feedbackBox) {
       feedbackBox.className = 'p-5 rounded-xl bg-[#EAF5F0] border border-[#B5DEC9] text-center space-y-2';
       feedbackBox.innerHTML = `
-        <h4 class="font-serif-hero text-xl text-[#1B6B4A] font-semibold">Tüm Cümleler Kuruldu! 🧩</h4>
+        <h4 class="font-serif-hero text-xl text-[#1B6B4A] font-semibold">Tüm Cümleler Kuruldu!</h4>
         <p class="text-xs text-[#465866]">Skorun: <strong>${scrambleScore} / ${sentenceScrambleData.length}</strong> doğru cümle.</p>
         <button onclick="startScrambleGame()" class="mt-2 px-4 py-2 rounded-lg bg-[#1B6B4A] hover:bg-[#145339] text-white text-xs font-medium transition">
           Baştan Başla
@@ -3736,7 +3736,7 @@ function renderTimeline(period) {
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#ECE9E1] border border-[#DFDBD2] text-[#465866]">${item.period}</span>
-          <button onclick="speakText(this.dataset.sentence)" data-sentence="${escapeHtmlAttr(item.example)}" title="Örneği Dinle" class="text-xs text-[#687885] hover:text-[#142330] transition p-1">🔊</button>
+          <button onclick="speakText(this.dataset.sentence)" data-sentence="${escapeHtmlAttr(item.example)}" title="Örneği Dinle" class="text-xs text-[#687885] hover:text-[#142330] transition p-1" aria-label="Örneği Dinle"><span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></button>
         </div>
         <h4 class="font-serif-hero text-base font-semibold text-[#142330]">${item.name}</h4>
         <div class="p-2 rounded-lg bg-[#F7F6F2] border border-[#E8C2B9] font-mono text-xs text-[#9E3F2E]">
@@ -3880,7 +3880,7 @@ function renderGrammarTopicList() {
     if (countEl) countEl.innerText = items.length + ' konu';
   }
   if (!items.length) {
-    container.innerHTML = `<div class="p-6 text-center text-sm text-[#687885] rounded-2xl border border-[#DFDBD2]">Aramanla eşleşen konu bulunamadı.</div>`;
+    container.innerHTML = `<div class="vx-empty rounded-2xl border border-[#DFDBD2]"><span class="vx-ic vx-ic-search" aria-hidden="true"></span><p class="vx-empty__title">Eşleşen konu yok</p><p class="vx-empty__text">Konunun Türkçe ya da İngilizce adının bir kısmını yazmayı dene.</p></div>`;
     return;
   }
   container.innerHTML = `<div class="bg-white border border-[#DFDBD2] rounded-2xl divide-y divide-[#ECE9E1] overflow-hidden">` + items.map(({ t, l, i }) => {
@@ -4120,7 +4120,7 @@ function renderGrammarLesson(keepScroll) {
                 <div class="font-medium text-[#142330]">${gEsc(ex.en)}</div>
                 <div onclick="revealGrammarTr(this)" class="text-[#687885] text-sm mt-0.5 ${grammarHideTr ? 'g-tr-hidden' : ''}">${gEsc(ex.tr)}</div>
               </div>
-              <button type="button" onclick="speakText(this.dataset.sentence)" data-sentence="${escapeHtmlAttr(ex.en)}" aria-label="Dinle" class="w-10 h-10 rounded-lg bg-[#ECE9E1] border border-[#DFDBD2] text-[#142330] shrink-0 flex items-center justify-center">🔊</button>
+              <button type="button" onclick="speakText(this.dataset.sentence)" data-sentence="${escapeHtmlAttr(ex.en)}" aria-label="Dinle" class="w-10 h-10 rounded-lg bg-[#ECE9E1] border border-[#DFDBD2] text-[#142330] shrink-0 flex items-center justify-center"><span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></button>
             </div>`).join('')}
         </div>
       </div>
@@ -4356,7 +4356,7 @@ function grammarDetectSpans(text) {
 function grammarLinkChip(topicId, label) {
   const info = (typeof findGrammarTopic === 'function') ? findGrammarTopic(topicId) : null;
   if (!info) return '';
-  return `<button type="button" onclick="event.stopPropagation(); openGrammarPeek('${topicId}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#E5F0F2] border border-sky-500/30 text-[#165B68] text-xs font-medium hover:bg-[#E5F0F2] transition"><span>📘</span><span>${label || 'Kural'}: ${gEsc(info.topic.title)}</span><span class="text-[#165B68]">›</span></button>`;
+  return `<button type="button" onclick="event.stopPropagation(); openGrammarPeek('${topicId}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#E5F0F2] border border-sky-500/30 text-[#165B68] text-xs font-medium hover:bg-[#E5F0F2] transition"><span><span class="vx-ic vx-ic-book" aria-hidden="true"></span></span><span>${label || 'Kural'}: ${gEsc(info.topic.title)}</span><span class="text-[#165B68]">›</span></button>`;
 }
 
 function openGrammarPeek(topicId, phrase) {
@@ -4372,7 +4372,7 @@ function openGrammarPeek(topicId, phrase) {
         <div class="text-[11px] font-mono text-[#9E3F2E]">${info.lvl} · Gramer</div>
         <h3 class="font-serif-hero text-xl sm:text-2xl text-[#142330] leading-tight">${gEsc(t.title)}</h3>
       </div>
-      <button type="button" onclick="closeGrammarPeek()" aria-label="Kapat" class="shrink-0 w-10 h-10 rounded-xl bg-[#ECE9E1] border border-[#DFDBD2] text-[#142330] text-lg">✕</button>
+      <button type="button" onclick="closeGrammarPeek()" aria-label="Kapat" class="shrink-0 w-10 h-10 rounded-xl bg-[#ECE9E1] border border-[#DFDBD2] text-[#142330] text-lg"><span class="vx-ic vx-ic-close" aria-hidden="true"></span></button>
     </div>
     ${phrase ? `<div class="text-sm text-[#465866]">Metindeki ifade: <span class="px-1.5 py-0.5 rounded bg-[#FDF4E7] text-[#945610] font-medium">${gEsc(phrase)}</span></div>` : ''}
     ${t.ozet ? `<p class="text-[15px] text-[#142330] leading-relaxed"><span class="text-[#9E3F2E] font-semibold">Ana fikir:</span> ${gEsc(t.ozet)}</p>` : ''}
@@ -4584,7 +4584,7 @@ function grammarDiffHtml(ops) {
 
 function grammarProduceResultHtml(r, c) {
   if (r.goster) {
-    return `<div class="text-sm text-[#465866]">Örnek cevap: <span class="text-[#142330]">${gEsc(c.en[0])}</span> <button type="button" onclick="speakText(this.dataset.s)" data-s="${escapeHtmlAttr(c.en[0])}" class="ml-1">🔊</button>${c.en.length > 1 ? `<div class="text-xs text-[#687885] mt-1">Diğer kabul edilenler: ${c.en.slice(1, 4).map(gEsc).join(' · ')}</div>` : ''}</div>`;
+    return `<div class="text-sm text-[#465866]">Örnek cevap: <span class="text-[#142330]">${gEsc(c.en[0])}</span> <button type="button" onclick="speakText(this.dataset.s)" data-s="${escapeHtmlAttr(c.en[0])}" class="ml-1" aria-label="Dinle"><span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></button>${c.en.length > 1 ? `<div class="text-xs text-[#687885] mt-1">Diğer kabul edilenler: ${c.en.slice(1, 4).map(gEsc).join(' · ')}</div>` : ''}</div>`;
   }
   const errs = r.hatalar || [];
   return `
@@ -4594,7 +4594,7 @@ function grammarProduceResultHtml(r, c) {
         : `<div class="text-[#945610]">Tam eşleşmedi. En yakın örnek cevap: <span class="text-[#142330]">${gEsc(r.en_yakin)}</span></div>
            <div class="p-2 rounded-lg bg-[#F7F6F2] border border-[#DFDBD2] leading-relaxed">${grammarDiffHtml(r.fark)}</div>
            <div class="text-[11px] text-[#687885]">yeşil eksik · sarı farklı · kırmızı fazla</div>`}
-      ${errs.length ? `<div class="space-y-1">${errs.map(e => `<div class="text-[#9E3F2E]">⚠ <span class="font-medium">“${gEsc(e.parca)}”</span> — ${gEsc(e.mesaj)}</div>`).join('')}</div>` : ''}
+      ${errs.length ? `<div class="space-y-1">${errs.map(e => `<div class="text-[#9E3F2E]"><span class="vx-ic vx-ic-alert" aria-hidden="true"></span> <span class="font-medium">“${gEsc(e.parca)}”</span> — ${gEsc(e.mesaj)}</div>`).join('')}</div>` : ''}
       <button type="button" onclick="speakText(this.dataset.s)" data-s="${escapeHtmlAttr(r.en_yakin)}" class="text-xs text-[#165B68]">Örneği dinle</button>
     </div>`;
 }
@@ -4628,9 +4628,9 @@ function grammarOwnResultHtml(r) {
     <div class="rounded-xl border ${r.hedef.var && !r.hatalar.length ? 'border-[#B5DEC9] bg-[#EAF5F0]' : 'border-[#EDD0A5] bg-[#FDF4E7]'} p-3 space-y-1.5 text-sm">
       ${r.hedef.var
         ? `<div class="text-[#1B6B4A]">✓ Hedef yapı bulundu${r.hedef.bulunan ? `: <span class="text-[#142330] font-medium">“${gEsc(r.hedef.bulunan)}”</span>` : ''}</div>`
-        : `<div class="text-[#945610]">⚠ Bu konunun yapısı cümlede doğru biçimde bulunamadı. Aranan: <span class="text-[#142330]">${gEsc(r.hedef.ad)}</span></div>`}
+        : `<div class="text-[#945610]"><span class="vx-ic vx-ic-alert" aria-hidden="true"></span> Bu konunun yapısı cümlede doğru biçimde bulunamadı. Aranan: <span class="text-[#142330]">${gEsc(r.hedef.ad)}</span></div>`}
       ${r.hatalar.length
-        ? r.hatalar.map(e => `<div class="text-[#9E3F2E]">⚠ <span class="font-medium">“${gEsc(e.parca)}”</span> — ${gEsc(e.mesaj)} ${e.konu && e.konu !== grammarOpenLessonId ? grammarLinkChip(e.konu, 'Kural') : ''}</div>`).join('')
+        ? r.hatalar.map(e => `<div class="text-[#9E3F2E]"><span class="vx-ic vx-ic-alert" aria-hidden="true"></span> <span class="font-medium">“${gEsc(e.parca)}”</span> — ${gEsc(e.mesaj)} ${e.konu && e.konu !== grammarOpenLessonId ? grammarLinkChip(e.konu, 'Kural') : ''}</div>`).join('')
         : `<div class="text-[#465866]">Yaygın hata bulunmadı (kontrol her hatayı yakalamaz).</div>`}
     </div>`;
 }
@@ -4750,7 +4750,7 @@ function renderGrammarListen() {
     else if (done) cls = 'bg-[#F7F6F2] border-[#ECE9E1] text-[#687885]';
     return `<button type="button" ${done ? '' : `onclick="pickGrammarListen('${side}')"`} class="w-full text-left p-4 rounded-xl border text-base sm:text-lg ${cls}">
       <span class="font-mono text-xs text-[#687885] mr-2">${side.toUpperCase()}</span>${gEsc(it[side])}
-      ${done ? `<span onclick="event.stopPropagation(); speakText(this.dataset.s, 0.85)" data-s="${escapeHtmlAttr(it[side])}" class="float-right text-sm">🔊</span>` : ''}
+      ${done ? `<span onclick="event.stopPropagation(); speakText(this.dataset.s, 0.85)" data-s="${escapeHtmlAttr(it[side])}" class="float-right text-sm"><span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></span>` : ''}
     </button>`;
   };
   box.innerHTML = `
@@ -4861,8 +4861,8 @@ function renderIrregularVerbs(list) {
   if (list.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="5" class="py-8 text-center text-[#687885] text-xs">
-          Aramanızla eşleşen düzensiz fiil bulunamadı.
+        <td colspan="5">
+          <div class="vx-empty"><span class="vx-ic vx-ic-search" aria-hidden="true"></span><p class="vx-empty__title">Eşleşen fiil yok</p><p class="vx-empty__text">Aramayı kısaltmayı ya da fiilin yalın hâlini yazmayı dene.</p></div>
         </td>
       </tr>
     `;
@@ -4877,8 +4877,8 @@ function renderIrregularVerbs(list) {
         <td class="py-3 px-3.5 sm:px-4">
           <div class="flex items-center gap-2">
             <span class="font-bold text-[#142330] tracking-wide">${item.v1}</span>
-            <button onclick="speakText(this.dataset.word)" data-word="${escapeHtmlAttr(item.v1)}" title="Dinle" class="text-xs text-[#687885] hover:text-[#142330] transition opacity-60 group-hover:opacity-100">
-              🔊
+            <button onclick="speakText(this.dataset.word)" data-word="${escapeHtmlAttr(item.v1)}" title="Dinle" class="text-xs text-[#687885] hover:text-[#142330] transition opacity-60 group-hover:opacity-100" aria-label="Dinle">
+              <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span>
             </button>
           </div>
         </td>
@@ -6182,10 +6182,10 @@ function handleVerbFormAnswer(optIdx) {
   const blankSpan = document.getElementById('vfBlankSpan');
   if (blankSpan) {
     if (isCorrect) {
-      blankSpan.className = 'px-3 py-1 rounded-xl bg-[#EAF5F0] border-2 border-emerald-400 font-bold text-[#1B6B4A] font-mono shadow-md inline-block animate-pulse mx-1';
+      blankSpan.className = 'px-3 py-1 rounded-xl vx-ans-ok font-bold inline-block mx-1';
       blankSpan.innerText = q.answer;
     } else {
-      blankSpan.className = 'px-3 py-1 rounded-xl bg-[#C45742]/25 border-2 border-rose-400 font-bold text-[#9E3F2E] font-mono inline-block mx-1';
+      blankSpan.className = 'px-3 py-1 rounded-xl vx-ans-bad font-bold inline-block mx-1';
       blankSpan.innerText = q.answer;
     }
   }

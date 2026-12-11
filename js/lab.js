@@ -580,10 +580,10 @@ function renderMorphologyCard(idx) {
     ];
 
     const colorMap = {
-      blue: { bg: 'bg-[#EEF2F6]', border: 'border-[#BBD6DC]', text: 'text-[#2C4A7A]', title: 'text-[#2C4A7A]', dot: '🔵' },
-      sky: { bg: 'bg-[#E5F0F2]', border: 'border-[#BBD6DC]', text: 'text-[#165B68]', title: 'text-[#165B68]', dot: '🔹' },
-      rose: { bg: 'bg-[#E5F0F2]', border: 'border-[#BBD6DC]', text: 'text-[#9E3F2E]', title: 'text-[#9E3F2E]', dot: '🔴' },
-      emerald: { bg: 'bg-[#EAF5F0]', border: 'border-[#B5DEC9]', text: 'text-[#1B6B4A]', title: 'text-[#1B6B4A]', dot: '🟢' }
+      blue: { bg: 'bg-[#EEF2F6]', border: 'border-[#BBD6DC]', text: 'text-[#2C4A7A]', title: 'text-[#2C4A7A]', dot: '<span class="vx-dot vx-dot-blue" aria-hidden="true"></span>' },
+      sky: { bg: 'bg-[#E5F0F2]', border: 'border-[#BBD6DC]', text: 'text-[#165B68]', title: 'text-[#165B68]', dot: '<span class="vx-dot vx-dot-sky" aria-hidden="true"></span>' },
+      rose: { bg: 'bg-[#E5F0F2]', border: 'border-[#BBD6DC]', text: 'text-[#9E3F2E]', title: 'text-[#9E3F2E]', dot: '<span class="vx-dot vx-dot-rose" aria-hidden="true"></span>' },
+      emerald: { bg: 'bg-[#EAF5F0]', border: 'border-[#B5DEC9]', text: 'text-[#1B6B4A]', title: 'text-[#1B6B4A]', dot: '<span class="vx-dot vx-dot-emerald" aria-hidden="true"></span>' }
     };
 
     const gridColsClass = parts.length >= 4 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' : (parts.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-3');
@@ -622,7 +622,7 @@ function renderMorphologyCard(idx) {
     famContainer.innerHTML = item.family.map(f => `
       <button type="button" onclick="speakText('${f}')" class="px-2.5 py-1 rounded-xl bg-[#ECE9E1] hover:bg-[#E5F0F2] border border-[#DFDBD2] hover:border-[#165B68] text-xs font-mono text-[#2C4A7A] transition flex items-center gap-1">
         <span>${f}</span>
-        <span class="text-[10px] opacity-60">🔊</span>
+        <span class="text-[10px] opacity-60"><span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></span>
       </button>
     `).join('');
   }
@@ -684,7 +684,7 @@ function initMorphQuiz() {
                  p.color === 'sky' ? 'bg-[#E5F0F2] border-[#BBD6DC] text-[#165B68]' :
                  p.color === 'rose' ? 'bg-[#E5F0F2] border-[#BBD6DC] text-[#9E3F2E]' :
                  'bg-[#EAF5F0] border-[#B5DEC9] text-[#1B6B4A]';
-      const icon = p.color === 'blue' ? '🔵' : p.color === 'sky' ? '🔹' : p.color === 'rose' ? '🔴' : '🟢';
+      const icon = `<span class="vx-dot vx-dot-${['blue','sky','rose'].includes(p.color) ? p.color : 'emerald'}" aria-hidden="true"></span>`;
       return `
         <div class="px-3 py-1.5 rounded-xl ${bg} border font-mono text-xs shadow-sm">
           ${icon} ${p.text} <span class="text-[10px] opacity-75">(${p.meaning})</span>
@@ -726,9 +726,9 @@ function handleMorphQuizAnswer(chosenIdx) {
     const btn = document.getElementById('morphQuizBtn-' + idx);
     if (btn) {
       if (c.word === currentMorphQuiz.target.word) {
-        btn.classList.add('border-[#1B6B4A]', 'bg-[#EAF5F0]', 'ring-1', 'ring-emerald-500');
+        btn.classList.add('vx-ans-ok');
       } else if (idx === chosenIdx) {
-        btn.classList.add('border-[#165B68]', 'bg-[#E5F0F2]', 'ring-1', 'ring-rose-500');
+        btn.classList.add('vx-ans-bad');
       }
     }
   });
@@ -758,7 +758,7 @@ function handleMorphQuizAnswer(chosenIdx) {
       feedback.className = 'p-4 rounded-2xl border border-[#BBD6DC] bg-[#E5F0F2] text-[#9E3F2E] text-xs sm:text-sm font-medium';
       feedback.innerHTML = `
         <div class="flex items-center gap-2 font-bold mb-1">
-          <span>❌</span> <span>Doğru Cevap: ${currentMorphQuiz.target.word}</span>
+          <span class="vx-ic vx-ic-x-circle" aria-hidden="true"></span> <span>Doğru Cevap: ${currentMorphQuiz.target.word}</span>
         </div>
         <div>${currentMorphQuiz.target.formula}</div>
       `;
@@ -787,7 +787,7 @@ function renderMorphRootsDirectory() {
       <div class="space-y-1 pt-1">
         ${r.examples.map(ex => `
           <div class="flex items-center justify-between text-[11px] text-[#465866] font-mono">
-            <span class="text-[#2C4A7A] cursor-pointer hover:underline" onclick="speakText('${ex.word}')">${ex.word} 🔊</span>
+            <span class="text-[#2C4A7A] cursor-pointer hover:underline" onclick="speakText('${ex.word}')">${ex.word} <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span></span>
             <span class="text-[#687885] font-sans">${ex.tr}</span>
           </div>
         `).join('')}
@@ -1170,7 +1170,7 @@ function renderAutopsySentence() {
         <span class="text-[#142330]">${data.analysis.clause}</span>
       </div>
       <div class="p-2 rounded-xl bg-[#FDF4E7] border border-[#EDD0A5] flex flex-col gap-0.5">
-        <span class="font-mono text-[10px] text-[#945610] font-bold uppercase">🟡 Bağlaç (Connector):</span>
+        <span class="font-mono text-[10px] text-[#945610] font-bold uppercase">Bağlaç (Connector):</span>
         <span class="text-[#142330]">${data.analysis.connectors}</span>
       </div>
     `;
