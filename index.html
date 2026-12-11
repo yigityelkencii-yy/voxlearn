@@ -852,8 +852,8 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button onclick="toggleExamFlag()" id="examFlagBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-[#DFDBD2] bg-[#F7F6F2] text-[#465866] hover:text-[#142330] transition flex items-center gap-1">
-              <span id="examFlagIcon" class="vx-ic vx-ic-flag" aria-hidden="true"></span> <span>Sonra Bak</span>
+            <button onclick="toggleExamFlag()" id="examFlagBtn" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-[#DFDBD2] bg-[#F7F6F2] text-[#465866] hover:text-[#142330] transition flex items-center gap-1">
+              <span id="examFlagIcon" class="vx-ic vx-ic-flag" aria-hidden="true"></span> <span id="examFlagLabel">Sonra bak</span>
             </button>
             <button onclick="confirmFinishExam()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-[#165B68] text-white hover:bg-[#0F4550] text-white border border-[#BBD6DC] transition shadow-sm">
               Sınavı Bitir <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>

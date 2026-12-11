@@ -2,7 +2,7 @@
 // Site dosyaları kurulumda bir kerede indirilir ve sonraki açılışlarda ağı beklemeden buradan açılır.
 // HER YAYINDA CACHE_NAME sürümünü artır: yeni sürüm ancak böyle iner. Yeni service worker
 // tüm dosyaları baştan indirir, sonra eski önbelleği siler; açık sayfa bir sonraki açılışta yenilenir.
-const CACHE_NAME = 'voxlearn-cache-v76';
+const CACHE_NAME = 'voxlearn-cache-v77';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

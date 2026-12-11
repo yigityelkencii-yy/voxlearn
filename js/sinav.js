@@ -3111,13 +3111,17 @@ function renderExamQuestion() {
   // Flag button status
   const flagBtn = document.getElementById('examFlagBtn');
   const flagIcon = document.getElementById('examFlagIcon');
-  if (examFlagged.has(examCurrentIndex)) {
+  const flagLabel = document.getElementById('examFlagLabel');
+  const isFlagged = examFlagged.has(examCurrentIndex);
+  if (isFlagged) {
     flagBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium border border-[#EDD0A5] bg-[#FDF4E7] text-[#945610] transition flex items-center gap-1 shadow-sm';
-    
   } else {
     flagBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium border border-[#DFDBD2] bg-[#F7F6F2] text-[#465866] hover:text-[#142330] transition flex items-center gap-1';
-    
   }
+  flagBtn.setAttribute('aria-pressed', String(isFlagged));
+  if (flagIcon) flagIcon.className = 'vx-ic ' + (isFlagged ? 'vx-ic-flag-fill' : 'vx-ic-flag');
+  if (flagLabel) flagLabel.textContent = isFlagged ? 'İşaretlendi' : 'Sonra bak';
+  flagBtn.setAttribute('aria-label', isFlagged ? 'Sonra bak, işaretlendi' : 'Sonra bak');
 
   // Render Options
   const optionsContainer = document.getElementById('examOptionsContainer');

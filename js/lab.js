@@ -726,8 +726,10 @@ function handleMorphQuizAnswer(chosenIdx) {
     const btn = document.getElementById('morphQuizBtn-' + idx);
     if (btn) {
       if (c.word === currentMorphQuiz.target.word) {
+        btn.classList.remove('bg-[#F7F6F2]', 'hover:bg-[#ECE9E1]', 'border-[#DFDBD2]', 'hover:border-[#BBD6DC]');
         btn.classList.add('vx-ans-ok');
       } else if (idx === chosenIdx) {
+        btn.classList.remove('bg-[#F7F6F2]', 'hover:bg-[#ECE9E1]', 'border-[#DFDBD2]', 'hover:border-[#BBD6DC]');
         btn.classList.add('vx-ans-bad');
       }
     }

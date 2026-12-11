@@ -612,8 +612,16 @@ html[data-vx-theme="dark"] .vx-skeleton i { background: linear-gradient(90deg, #
 
 /* ---------- Hareket azaltma: bütün animasyonlar durur ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html *, html *::before, html *::after,
+  html .anim-swipe-right, html .anim-swipe-left, html .anim-enter, html .tab-enter-active, html .animate-pulse,
+  html .vx-ans-ok, html .vx-ans-bad, html .vx-ans-ok::after, html .anim-correct-pop, html .anim-shake,
+  html #fcProgressBar, html [id$="ProgressBar"], html .quiz-opt-btn, html .cloze-opt-btn,
+  html .card-flipper.vx-card-known, html .card-flipper.vx-card-known-strong, html .card-flipper.vx-card-again,
+  html .vx-btn, html .btn-primary-glow, html .vx-btn-primary, html .btn-emerald-tactile, html .btn-glass-subtle,
+  html .vx-btn-secondary, html .btn-rose-tactile, html .btn-amber-tactile, html button[class~="bg-[#165B68]"], html #fcControls button,
+  html #cardFlipper, html #clozeQuestionBox, html #quizQuestionBox, html #readingQuestionsCard, html #examOptionsContainer {
     animation-duration: .001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: .001ms !important;
     transition-delay: 0s !important;
@@ -643,6 +651,10 @@ html[data-vx-theme="dark"] .vx-skeleton i { background: linear-gradient(90deg, #
 .vx-ic-leaf { --vx-ic: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7%22/%3E%3C/svg%3E"); }
 .vx-ic-book { --vx-ic: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5%22/%3E%3C/svg%3E"); }
 .vx-ic-eye { --vx-ic: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.8%22/%3E%3C/svg%3E"); }
+
+.vx-ic-flag-fill { --vx-ic: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22black%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 4h11l-2 4 2 4H6z%22/%3E%3Cpath d=%22M6 21V4%22 fill=%22none%22/%3E%3C/svg%3E"); }
+html[data-vx-theme="dark"] .vx-ans-ok[class] { background-color: var(--vx-teal-soft) !important; border-color: var(--vx-teal) !important; }
+html[data-vx-theme="dark"] .vx-ans-bad[class] { background-color: var(--vx-coral-soft) !important; border-color: var(--vx-coral) !important; }
 
 /* Mobil menüde bulunduğun bölüm */
 .vx-mobile-menu__home.is-active, .vx-mobile-menu__group-title.is-active { color: var(--vx-teal); box-shadow: inset 3px 0 0 var(--vx-teal); padding-left: 12px; }
