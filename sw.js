@@ -34,12 +34,20 @@ const ASSETS_TO_CACHE = [
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  // cache: 'reload' tarayıcının HTTP önbelleğini atlar; böylece yeni sürüm gerçekten yeni dosyalarla kurulur.
-  // Bir dosya inmezse kurulum başarısız olur ve eski sürüm eksiksiz çalışmaya devam eder.
+  // Her dosya sürüm etiketli adresten indirilir (?sw=<CACHE_NAME>): böylece ne tarayıcının ne de
+  // GitHub Pages'in ara önbelleği eski bir kopya verebilir; tek bir yayının dosyaları birlikte kurulur.
+  // Önbelleğe etiketsiz adresle yazılır. Bir dosya inmezse hiçbiri yazılmaz, kurulum başarısız olur
+  // ve eski sürüm eksiksiz çalışmaya devam eder.
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll(ASSETS_TO_CACHE.map((url) => new Request(url, { cache: 'reload' })))
-    )
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const fresh = await Promise.all(ASSETS_TO_CACHE.map(async (url) => {
+        const tagged = url + (url.includes('?') ? '&' : '?') + 'sw=' + CACHE_NAME;
+        const res = await fetch(new Request(tagged, { cache: 'reload' }));
+        if (!res.ok) throw new Error('önbelleğe alınamadı: ' + url + ' (' + res.status + ')');
+        return [url, res];
+      }));
+      await Promise.all(fresh.map(([url, res]) => cache.put(url, res)));
+    })
   );
 });
 

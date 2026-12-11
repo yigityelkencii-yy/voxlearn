@@ -181,7 +181,8 @@ function openGrammarTopicsList() {
   if (typeof grammarOpenLessonId !== 'undefined' && grammarOpenLessonId) closeGrammarLesson();
 }
 function openReadingSub(sub) {
-  switchTab('reading', true);
+  // Okuma zaten açıksa yeniden başlatma: açık metin ve verilen cevaplar korunur.
+  switchTab('reading');
   if (typeof switchReadingSubTab === 'function') switchReadingSubTab(sub);
 }
 const VX_SITE_MAP = [
@@ -237,8 +238,8 @@ function vxSiteGo(groupKey, idx) {
 }
 // Bir grubun alt bölüm bağlantıları (Keşfet ve mobil menü ortak kullanır).
 function vxSiteSubLinks(g) {
-  return `<div class="vx-site-sublinks" role="list">${g.items.map((it, i) => `
-    <button type="button" role="listitem" onclick="vxSiteGo('${g.key}', ${i})">${it.label}${it.count ? ' <span class="vx-nav-count" data-vx-review-count hidden>0</span>' : ''}</button>`).join('')}
+  return `<div class="vx-site-sublinks">${g.items.map((it, i) => `
+    <button type="button" onclick="vxSiteGo('${g.key}', ${i})">${it.label}${it.count ? ' <span class="vx-nav-count" data-vx-review-count hidden>0</span>' : ''}</button>`).join('')}
   </div>`;
 }
 function vxSiteExtrasLinks() {
