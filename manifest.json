@@ -3,8 +3,8 @@
   "short_name": "VoxLearn",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F7F6F2",
-  "theme_color": "#165B68",
+  "background_color": "#fbfaf6",
+  "theme_color": "#146b65",
   "description": "Üniversite Hazırlık & Akademik İngilizce Çalışma Sistemi",
   "icons": [
     {

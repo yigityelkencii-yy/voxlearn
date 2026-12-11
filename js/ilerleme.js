@@ -57,7 +57,7 @@ function renderTodayView() {
 
     <section class="vx-explore-list" aria-label="VoxLearn bölümleri">
       ${VX_SITE_MAP.map((g, i) => `
-        <div class="vx-explore-group">
+        <div class="vx-explore-group" data-vx-sec="${g.key}">
           <button type="button" class="vx-explore-item" onclick="vxSiteGo('${g.key}', -1)">
             <span class="vx-explore-number">${String(i + 1).padStart(2, '0')}</span>
             <span>
