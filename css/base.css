@@ -93,7 +93,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background-color: var(--accent-primary) !important;
   background-image: none !important;
   border: 1px solid var(--accent-primary) !important;
-  color: #FFFFFF !important;
+  color: var(--vx-on-accent, #FFFFFF) !important;
   box-shadow: 0 1px 2px rgba(20, 35, 48, 0.08) !important;
   font-weight: 600;
   transition: background-color 0.15s ease, transform 0.12s ease;
@@ -125,7 +125,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .btn-emerald-tactile {
   background-color: var(--accent-primary) !important;
   border: 1px solid var(--accent-primary) !important;
-  color: #FFFFFF !important;
+  color: var(--vx-on-accent, #FFFFFF) !important;
   font-weight: 600 !important;
 }
 .btn-emerald-tactile:hover { background-color: var(--accent-primary-hover) !important; }

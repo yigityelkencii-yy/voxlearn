@@ -252,7 +252,7 @@ function renderVxMobileMenu() {
     <div class="vx-mobile-menu__links">
       <button type="button" class="vx-mobile-menu__home" data-vx-nav="today" onclick="toggleVxSiteMenu(false); selectMode('today')">Keşfet</button>
       ${VX_SITE_MAP.map(g => `
-        <div class="vx-mobile-menu__group">
+        <div class="vx-mobile-menu__group" data-vx-sec="${g.key}">
           <button type="button" class="vx-mobile-menu__group-title" data-vx-nav="${g.key}" onclick="vxSiteGo('${g.key}', -1)">${g.name}</button>
           ${vxSiteSubLinks(g)}
         </div>`).join('')}
@@ -284,7 +284,7 @@ function setVxTheme(theme, save = true) {
     btn.setAttribute('aria-label', t); btn.title = t;
   });
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isDark ? '#1c2224' : '#F7F6F2');
+  if (meta) meta.setAttribute('content', isDark ? '#232427' : '#fbfaf6');
   if (save) { try { localStorage.setItem(VX_THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {} }
 }
 function toggleVxTheme() {
@@ -315,6 +315,10 @@ function updateVxWebsiteNav(tabId) {
     btn.classList.toggle('is-active', on);
     if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
   });
+  // Bölüm rengi: Kelimeler teal, Okuma hardal, Gramer mor, Pratik mercan (css/site.css).
+  const sec = { words: 'words', review: 'words', reading: 'reading', grammar: 'grammar', practice: 'practice' }[key];
+  if (sec) document.documentElement.dataset.vxSec = sec;
+  else delete document.documentElement.dataset.vxSec;
   updateVxReviewCount();
 }
 function updateVxReviewCount() {
