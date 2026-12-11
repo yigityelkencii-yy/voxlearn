@@ -1,6 +1,7 @@
 /* VoxLearn — Açılış: en son yüklenir; tüm dosyalar tanımlandıktan sonra siteyi başlatır. */
 // ==================== INITIAL STARTUP ====================
 loadVxTheme();
+renderVxMobileMenu();
 loadCustomWords();
 loadVoiceAccent();
 loadMemory();

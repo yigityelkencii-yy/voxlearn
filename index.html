@@ -31,7 +31,7 @@
       <span class="w-2 h-2 rounded-full bg-[#4ADE80] shrink-0"></span>
       <div>
         <div class="font-semibold">Günlük çalışma hedefi tamamlandı</div>
-        <div class="text-[#465866]">Bugünkü kelimeler kaydedildi.</div>
+        <div class="vx-toast-sub">Bugünkü çalışman kaydedildi.</div>
       </div>
     </div>
   </div>
@@ -47,7 +47,7 @@
         <button type="button" data-vx-nav="words" onclick="openLearnWords()">Kelimeler</button>
         <button type="button" data-vx-nav="review" onclick="openReviewSection()">Tekrar <span class="vx-nav-count" data-vx-review-count hidden>0</span></button>
         <button type="button" data-vx-nav="reading" onclick="selectMode('reading')">Okuma</button>
-        <button type="button" data-vx-nav="grammar" onclick="openGrammarGuide()">Yapılar</button>
+        <button type="button" data-vx-nav="grammar" onclick="openGrammarGuide()">Gramer</button>
         <button type="button" data-vx-nav="practice" onclick="selectMode('cloze')">Pratik</button>
       </nav>
       <div class="vx-site-utilities">
@@ -62,153 +62,18 @@
     </div>
   </header>
 
-  <nav class="vx-mobile-menu" id="vxMobileMenu" aria-label="Mobil site menüsü">
-    <div class="vx-mobile-menu__links">
-      <button type="button" onclick="selectMode('today'); toggleVxSiteMenu(false)">Keşfet</button>
-      <button type="button" onclick="openLearnWords(); toggleVxSiteMenu(false)">Kelimeler</button>
-      <button type="button" onclick="openReviewSection(); toggleVxSiteMenu(false)">Tekrar <span class="vx-nav-count" data-vx-review-count hidden>0</span></button>
-      <button type="button" onclick="selectMode('reading'); toggleVxSiteMenu(false)">Okuma</button>
-      <button type="button" onclick="openGrammarGuide(); toggleVxSiteMenu(false)">Yapılar</button>
-      <button type="button" onclick="selectMode('cloze'); toggleVxSiteMenu(false)">Pratik</button>
-    </div>
-    <div class="vx-mobile-menu__tools">
-      <button type="button" onclick="selectMode('progress'); toggleVxSiteMenu(false)">İlerleme</button>
-      <button type="button" onclick="toggleVxSiteMenu(false); toggleMistakeVaultModal()">Hata havuzu</button>
-    </div>
-  </nav>
+  <!-- Mobil menü içeriği js/nav.js içindeki VX_SITE_MAP listesinden çizilir (renderVxMobileMenu). -->
+  <nav class="vx-mobile-menu" id="vxMobileMenu" aria-label="Mobil site menüsü"></nav>
 
-  <!-- Legacy shell stays in the document to preserve all existing interactions. -->
   <!-- Doğru cevap serisi ışıması (updateHeatStreak) -->
   <div id="vxHeat" aria-hidden="true"><div id="vxHeatWarm"></div><div id="vxHeatFire"></div><div id="vxHeatCool"></div><div id="vxHeatEdge"></div></div>
 
   <div id="appShell" class="min-h-screen lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
 
-    <!-- DESKTOP SIDEBAR RAIL -->
-    <aside id="appSidebar" class="hidden lg:flex flex-col w-[240px] sticky top-0 h-screen bg-[#F1EFE9] border-r border-[#DFDBD2] px-3.5 py-5 justify-between select-none z-30">
-      <div class="space-y-6">
-        <!-- Brand -->
-        <button type="button" onclick="selectMode('today')" class="w-full flex items-center gap-2.5 px-2 py-1 text-left rounded-lg hover:bg-[#E3DFD5]/60 transition">
-          <div class="w-8 h-8 rounded-lg bg-[#165B68] text-white flex items-center justify-center font-serif text-lg font-semibold shrink-0">
-            V
-          </div>
-          <div>
-            <div class="text-[15px] font-bold text-[#142330] leading-tight tracking-tight">VoxLearn</div>
-            <div class="text-[11px] text-[#687885] leading-tight">Akademik İngilizce</div>
-          </div>
-        </button>
-
-        <!-- Primary Navigation (6 Core Sections) -->
-        <nav aria-label="Ana menü" class="space-y-1">
-          <button type="button" onclick="selectMode('today')" id="sideNav-today" class="vx-nav-item active">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-              <span>Bugün</span>
-            </span>
-          </button>
-
-          <button type="button" onclick="openReviewSection()" id="sideNav-review" class="vx-nav-item">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>Tekrar</span>
-            </span>
-            <span id="sideReviewBadge" class="hidden text-[11px] font-semibold tabular-nums px-1.5 py-0.5 rounded-md bg-[#FAEEEC] text-[#9E3F2E]">0</span>
-          </button>
-
-          <button type="button" onclick="openLearnSection()" id="sideNav-learn" class="vx-nav-item">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-              <span>Öğren</span>
-            </span>
-          </button>
-
-          <button type="button" onclick="openPracticeSection()" id="sideNav-practice" class="vx-nav-item">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-              <span>Pratik</span>
-            </span>
-          </button>
-
-          <button type="button" onclick="openLibrarySection()" id="sideNav-library" class="vx-nav-item">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
-              <span>Kütüphane</span>
-            </span>
-          </button>
-
-          <button type="button" onclick="selectMode('progress')" id="sideNav-progress" class="vx-nav-item">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-              <span>İlerleme</span>
-            </span>
-          </button>
-        </nav>
-      </div>
-
-      <!-- Bottom Quiet Utilities -->
-      <div class="space-y-1.5 pt-4 border-t border-[#DFDBD2]">
-        <button type="button" onclick="openLevelPickerModal()" class="vx-nav-item text-xs py-1.5">
-          <span class="text-[#687885]">Çalışma Kuru</span>
-          <span id="sideActiveLevelLabel" class="font-semibold text-[#142330] bg-white px-2 py-0.5 rounded border border-[#DFDBD2]">Tümü</span>
-        </button>
-
-        <button type="button" onclick="openQuickDictSearch()" class="vx-nav-item text-xs py-1.5">
-          <span class="flex items-center gap-2">
-            <svg class="w-3.5 h-3.5 text-[#687885]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <span>Sözlükte Ara</span>
-          </span>
-          <kbd>/</kbd>
-        </button>
-
-        <button type="button" onclick="toggleFocusMode()" id="btnFocusToggle" title="Odak Modunu Aç/Kapat [F]" class="vx-nav-item text-xs py-1.5">
-          <span class="flex items-center gap-2">
-            <svg class="w-3.5 h-3.5 text-[#687885]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-            <span id="focusBtnLabel">Odak Modu</span>
-          </span>
-          <kbd>F</kbd>
-        </button>
-
-        <div class="flex items-center justify-between px-2 pt-2 text-[11px] text-[#687885] tabular-nums">
-          <button type="button" onclick="toggleMistakeVaultModal()" class="hover:text-[#142330] transition">
-            Hata Havuzu: <strong id="navVaultCount" class="text-[#142330]">0</strong>
-          </button>
-          <button type="button" onclick="openWelcomeGuideFromMenu()" class="hover:text-[#142330] transition">
-            Rehber
-          </button>
-        </div>
-        <!-- Legacy stat span hooks kept safely hidden or synced -->
-        <span id="navKnownCount" class="hidden">0</span>
-        <span id="navLearnCount" class="hidden">0</span>
-        <span id="navStreakCount" class="hidden">0</span>
-        <span id="activeModeIcon" class="hidden"></span>
-        <span id="activeModeText" class="hidden">Bugün</span>
-      </div>
-    </aside>
 
     <!-- RIGHT WORKSPACE COLUMN -->
     <div class="flex flex-col min-w-0">
 
-      <!-- MOBILE TOP HEADER (< 1024px) -->
-      <header id="mobileTopBar" class="lg:hidden sticky top-0 z-30 bg-[#F7F6F2]/95 backdrop-blur-sm border-b border-[#DFDBD2] px-4 h-14 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button type="button" onclick="selectMode('today')" class="w-7 h-7 rounded-lg bg-[#165B68] text-white flex items-center justify-center font-serif text-sm font-semibold shrink-0">
-            V
-          </button>
-          <div class="min-w-0">
-            <div id="mobileTopSectionLabel" class="text-sm font-semibold text-[#142330] truncate">Bugün</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="openLevelPickerModal()" id="mobileLevelBtn" class="px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-[#DFDBD2] text-xs font-medium text-[#142330]">
-            Kur: <span id="mobileActiveLevelLabel">Tümü</span>
-          </button>
-          <button type="button" onclick="openQuickDictSearch()" aria-label="Sözlükte ara" class="w-9 h-9 rounded-lg bg-white border border-[#DFDBD2] text-[#465866] flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          </button>
-          <button type="button" onclick="toggleFocusMode()" aria-label="Odak modu" class="w-9 h-9 rounded-lg bg-white border border-[#DFDBD2] text-[#465866] flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-          </button>
-        </div>
-      </header>
 
       <!-- CONTEXTUAL SECTION SUB-NAV BAR -->
       <div id="sectionSubNav" class="hidden sticky top-14 lg:top-0 z-20 bg-[#F7F6F2]/95 backdrop-blur-sm border-b border-[#DFDBD2] px-4 sm:px-6 lg:px-8">
@@ -1473,7 +1338,7 @@
         </div>
 
         <!-- Alt Sekme Seçici: Konular, Karşılaştırma, Hata Avcısı, Cümle Kurma, Zaman Çizelgesi, Preposition Avcısı, Düzensiz Fiiller -->
-        <div class="flex items-center gap-1 bg-[#ECE9E1] p-1 rounded-xl border border-[#DFDBD2] text-xs font-medium max-w-full overflow-x-auto scrollbar-none">
+        <div id="grammarSubTabBar" class="flex items-center gap-1 bg-[#ECE9E1] p-1 rounded-xl border border-[#DFDBD2] text-xs font-medium max-w-full overflow-x-auto scrollbar-none">
           <button onclick="setGrammarSubTab('topics')" id="gSubTab-topics" class="px-3 py-1.5 rounded-lg bg-[#165B68] text-white border border-[#165B68] font-medium transition shrink-0 shadow-sm">
             Konular
           </button>
@@ -2511,35 +2376,6 @@
     </div> <!-- end Right Workspace Column -->
   </div> <!-- end #appShell -->
 
-  <!-- MOBILE BOTTOM NAVIGATION BAR (< 1024px) -->
-  <nav id="mobileBottomNav" aria-label="Alt gezinme" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-sm border-t border-[#DFDBD2] pb-safe">
-    <div class="grid grid-cols-6 max-w-lg mx-auto">
-      <button type="button" onclick="selectMode('today')" id="mobNav-today" class="vx-mobile-tab active">
-        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        <span>Bugün</span>
-      </button>
-      <button type="button" onclick="openReviewSection()" id="mobNav-review" class="vx-mobile-tab">
-        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-        <span>Tekrar</span>
-      </button>
-      <button type="button" onclick="openLearnSection()" id="mobNav-learn" class="vx-mobile-tab">
-        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-        <span>Öğren</span>
-      </button>
-      <button type="button" onclick="openPracticeSection()" id="mobNav-practice" class="vx-mobile-tab">
-        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-        <span>Pratik</span>
-      </button>
-      <button type="button" onclick="openLibrarySection()" id="mobNav-library" class="vx-mobile-tab">
-        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
-        <span>Kaynak</span>
-      </button>
-      <button type="button" onclick="selectMode('progress')" id="mobNav-progress" class="vx-mobile-tab">
-        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-        <span>İlerleme</span>
-      </button>
-    </div>
-  </nav>
   <!-- ==================== LEARNER TRACK & PLACEMENT TEST MODAL ==================== -->
   <div id="learnerTrackModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#142330]/35">
     <div class="absolute inset-0" onclick="closeLearnerTrackModal()"></div>

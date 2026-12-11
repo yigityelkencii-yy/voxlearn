@@ -321,9 +321,6 @@ body.focus-mode-active #focusExitBtn {
   box-shadow: var(--shadow-sheet);
 }
 body.focus-mode-active .vx-site-header,
-body.focus-mode-active #appSidebar,
-body.focus-mode-active #mobileTopBar,
-body.focus-mode-active #mobileBottomNav,
 body.focus-mode-active #sectionSubNav,
 body.focus-mode-active #levelFilterBar {
   display: none !important;

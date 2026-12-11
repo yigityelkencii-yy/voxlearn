@@ -13,7 +13,6 @@
 }
 body { background: var(--vx-ground) !important; color: var(--vx-ink) !important; }
 #appShell { display: block !important; min-height: 0 !important; }
-#appSidebar, #mobileTopBar, #mobileBottomNav { display: none !important; }
 #mainWorkspace {
   max-width: 1160px !important;
   padding: 3.1rem 1.5rem 4.75rem !important;
@@ -95,7 +94,6 @@ body { background: var(--vx-ground) !important; color: var(--vx-ink) !important;
 .vx-site-utility.is-active { color: var(--vx-ink); background: #e9e6de; }
 .vx-nav-count { display: inline-block; min-width: 18px; margin-left: 3px; padding: 1px 5px; border-radius: 999px; background: #f1ddd7; color: #984c3e; font-size: 10.5px; font-weight: 700; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; }
 .vx-nav-count[hidden] { display: none; }
-.vx-mobile-menu__links .vx-nav-count { margin-left: 8px; margin-right: auto; font-size: 12px; }
 .vx-mobile-menu-trigger { display: none; }
 
 .vx-mobile-menu {
@@ -110,8 +108,15 @@ body { background: var(--vx-ground) !important; color: var(--vx-ink) !important;
 .vx-mobile-menu.is-open { display: block; }
 .vx-mobile-menu__label { color: var(--vx-muted); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin: 0 0 10px; }
 .vx-mobile-menu__links { border-top: 1px solid var(--vx-line); }
-.vx-mobile-menu__links button { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 16px 2px; text-align: left; border: 0; border-bottom: 1px solid var(--vx-line); background: transparent; color: var(--vx-ink); font: inherit; font-size: 17px; font-weight: 650; }
-.vx-mobile-menu__links button::after { content: '↗'; color: var(--vx-coral); font-size: 15px; }
+.vx-mobile-menu__home, .vx-mobile-menu__group-title { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 16px 2px; text-align: left; border: 0; border-bottom: 1px solid var(--vx-line); background: transparent; color: var(--vx-ink); font: inherit; font-size: 17px; font-weight: 650; }
+.vx-mobile-menu__home::after, .vx-mobile-menu__group-title::after { content: '↗'; color: var(--vx-coral); font-size: 15px; }
+.vx-mobile-menu__group { padding-bottom: 14px; border-bottom: 1px solid var(--vx-line); }
+.vx-mobile-menu__group .vx-mobile-menu__group-title { padding-bottom: 10px; border-bottom: 0; }
+
+/* Bir bölümün içindekiler: Keşfet sayfasında ve mobil menüde aynı görünüm. */
+.vx-site-sublinks { display: flex; flex-wrap: wrap; gap: 6px; }
+.vx-site-sublinks button { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--vx-line); border-radius: 999px; background: transparent; color: var(--vx-ink); font: inherit; font-size: 13px; font-weight: 550; line-height: 1.2; text-align: left; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
+.vx-site-sublinks button:hover, .vx-site-sublinks button:focus-visible { border-color: var(--vx-teal); color: var(--vx-teal); }
 .vx-mobile-menu__tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
 .vx-mobile-menu__tools button { padding: 12px; border: 1px solid var(--vx-line); border-radius: 8px; background: #fff; color: var(--vx-ink); text-align: left; font: inherit; font-size: 13px; font-weight: 600; }
 
@@ -124,6 +129,14 @@ body { background: var(--vx-ground) !important; color: var(--vx-ink) !important;
 .vx-ask-search { margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; padding: 9px 0; border: 0; border-bottom: 1px solid var(--vx-ink); background: transparent; color: var(--vx-ink); font: inherit; font-size: 13px; font-weight: 650; }
 .vx-ask-search span { color: var(--vx-coral); font-size: 18px; line-height: .7; }
 .vx-explore-list { padding-top: 11px; }
+.vx-explore-group { padding-bottom: 22px; border-bottom: 1px solid var(--vx-line); }
+.vx-explore-group .vx-explore-item { padding-bottom: 12px; border-bottom: 0; }
+.vx-explore-group .vx-site-sublinks { padding-left: 96px; }
+.vx-explore-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 24px; }
+.vx-explore-actions .vx-ask-search { margin-top: 0; }
+.vx-explore-due { padding: 9px 0; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: var(--vx-teal); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.vx-explore-due b { font-weight: 750; font-variant-numeric: tabular-nums; }
+.vx-explore-due::after { content: ' →'; }
 .vx-explore-item { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 20px; align-items: center; width: 100%; padding: 25px 0; border: 0; border-bottom: 1px solid var(--vx-line); background: transparent; color: inherit; text-align: left; font: inherit; transition: padding .18s ease; }
 .vx-explore-item:hover { padding-left: 9px; padding-right: 9px; background: rgba(255,255,255,.42); }
 .vx-explore-number { color: var(--vx-coral); font-family: var(--vx-serif); font-size: 19px; font-style: italic; }
@@ -166,6 +179,7 @@ body { background: var(--vx-ground) !important; color: var(--vx-ink) !important;
 .card-flipper.vx-card-known-strong { animation: vx-card-known-strong .36s cubic-bezier(.2,.8,.2,1) both; border-color: #6d9890 !important; }
 .card-flipper.vx-card-again { animation: vx-card-again .24s ease both; border-color: #c9988c !important; }
 #goalToast { bottom: 24px !important; }
+#goalToast .vx-toast-sub { color: #b9c6cd; }
 
 /* Surface hierarchy: canvas < navigation < ordinary sheets < current exercise. */
 body {
@@ -394,6 +408,10 @@ html[data-vx-theme="dark"] #vxHeat { mix-blend-mode: screen; }
   .vx-explore-header { padding-top: .2rem; padding-bottom: 2.1rem; }
   .vx-explore-item { grid-template-columns: 39px minmax(0, 1fr); gap: 10px; padding: 22px 0; }
   .vx-explore-link { grid-column: 2; margin-top: -1px; }
+  .vx-explore-group .vx-explore-item { padding-bottom: 12px; }
+  .vx-explore-group .vx-site-sublinks { padding-left: 49px; }
+  /* Gramer alt sekmeleri telefonda yana kaymasın, hepsi görünsün. */
+  #grammarSubTabBar { flex-wrap: wrap; overflow: visible; }
   .vx-explore-name { font-size: 1.85rem; }
   #sectionSubNav { top: 67px !important; }
 }
