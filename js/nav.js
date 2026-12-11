@@ -250,15 +250,16 @@ function renderVxMobileMenu() {
   if (!menu) return;
   menu.innerHTML = `
     <div class="vx-mobile-menu__links">
-      <button type="button" class="vx-mobile-menu__home" onclick="toggleVxSiteMenu(false); selectMode('today')">Keşfet</button>
+      <button type="button" class="vx-mobile-menu__home" data-vx-nav="today" onclick="toggleVxSiteMenu(false); selectMode('today')">Keşfet</button>
       ${VX_SITE_MAP.map(g => `
         <div class="vx-mobile-menu__group">
-          <button type="button" class="vx-mobile-menu__group-title" onclick="vxSiteGo('${g.key}', -1)">${g.name}</button>
+          <button type="button" class="vx-mobile-menu__group-title" data-vx-nav="${g.key}" onclick="vxSiteGo('${g.key}', -1)">${g.name}</button>
           ${vxSiteSubLinks(g)}
         </div>`).join('')}
     </div>
     <div class="vx-mobile-menu__tools">${vxSiteExtrasLinks()}</div>`;
-  updateVxReviewCount();
+  if (typeof currentActiveTabId !== 'undefined' && currentActiveTabId) updateVxWebsiteNav(currentActiveTabId);
+  else updateVxReviewCount();
 }
 
 // Sayfanın üstüne yapışan çubukların (site başlığı + bölüm alt menüsü) toplam yüksekliği.
@@ -289,10 +290,19 @@ function setVxTheme(theme, save = true) {
 function toggleVxTheme() {
   setVxTheme(document.documentElement.dataset.vxTheme === 'dark' ? 'light' : 'dark');
 }
+// Kullanıcı bir tema seçmediyse telefonun/bilgisayarın açık-koyu ayarı izlenir.
+const VX_THEME_MEDIA = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function vxSavedTheme() {
+  try { const t = localStorage.getItem(VX_THEME_STORAGE_KEY); return t === 'dark' || t === 'light' ? t : null; } catch (e) { return null; }
+}
 function loadVxTheme() {
-  let theme = 'light';
-  try { theme = localStorage.getItem(VX_THEME_STORAGE_KEY) || 'light'; } catch (e) {}
-  setVxTheme(theme, false);
+  const saved = vxSavedTheme();
+  setVxTheme(saved || (VX_THEME_MEDIA && VX_THEME_MEDIA.matches ? 'dark' : 'light'), false);
+}
+if (VX_THEME_MEDIA) {
+  const onSystemTheme = e => { if (!vxSavedTheme()) setVxTheme(e.matches ? 'dark' : 'light', false); };
+  if (VX_THEME_MEDIA.addEventListener) VX_THEME_MEDIA.addEventListener('change', onSystemTheme);
+  else if (VX_THEME_MEDIA.addListener) VX_THEME_MEDIA.addListener(onSystemTheme);
 }
 
 function updateVxWebsiteNav(tabId) {

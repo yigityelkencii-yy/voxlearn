@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="VoxLearn">
   <link rel="manifest" href="manifest.json">
-  <script>try{if(localStorage.getItem('voxlearn_ui_theme_v1')==='dark')document.documentElement.dataset.vxTheme='dark';}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('voxlearn_ui_theme_v1');if(t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.vxTheme='dark';}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
 
   <!-- Exit Focus Mode Floating Button -->
   <button type="button" id="focusExitBtn" onclick="toggleFocusMode(false)" aria-label="Odak modundan çık">
-    <span aria-hidden="true">✕</span><span>Odaktan çık</span>
+    <span class="vx-ic vx-ic-close" aria-hidden="true"></span><span>Odaktan çık</span>
   </button>
 
   <!-- Quiet Confirmation Toast (Goal / Backup / Actions) -->
@@ -334,12 +334,13 @@
 
           <!-- Empty Learn State Box -->
           <div id="fcEmptyLearnBox" class="hidden p-8 rounded-2xl bg-white border border-[#DFDBD2] text-center space-y-4 max-w-md mx-auto">
+            <span class="vx-ic vx-ic-check" aria-hidden="true" style="width:36px;height:36px;color:var(--vx-teal)"></span>
             <h3 class="font-serif-hero text-2xl font-medium text-[#142330]">Tekrar listeniz şu an boş</h3>
             <p class="text-sm text-[#465866] leading-relaxed">
               Bu kurda tekrar gerektiren kelime bulunmuyor. Çalışma destesinde "Tekrar et" olarak işaretlediğiniz kelimeler burada toplanır.
             </p>
-            <button type="button" onclick="setFcSource('batch')" class="px-5 py-2.5 rounded-xl vx-btn-primary text-xs font-semibold">
-              Çalışma Destesine Dön →
+            <button type="button" onclick="setFcSource('batch')" class="vx-btn vx-btn-primary">
+              Çalışma destesine dön
             </button>
           </div>
 
@@ -417,7 +418,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button onclick="speakClozeSentence()" id="btnSpeakCloze" title="Cümleyi Dinle (V veya E)" class="px-2.5 py-1 rounded-xl bg-[#F7F6F2] hover:bg-[#ECE9E1] text-xs text-[#465866] hover:text-[#142330] border border-[#DFDBD2] flex items-center gap-1.5 transition active:scale-95">
-              <span>🔊</span>
+              <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span>
               <span class="hidden sm:inline">Cümleyi Dinle</span>
               <kbd class="hidden sm:inline text-[9px] px-1 py-0.5 rounded bg-[#F7F6F2] text-[#687885] font-mono">V</kbd>
             </button>
@@ -430,7 +431,7 @@
         <!-- Sentence Display with Blank -->
         <div class="p-5 sm:p-6 rounded-2xl bg-[#F7F6F2] border border-[#ECE9E1] space-y-2">
           <p id="clozeSentenceText" class="text-base sm:text-lg font-medium text-[#142330] leading-relaxed sm:leading-loose">
-            Loading sentence...
+            <span class="vx-skeleton" aria-label="Cümle hazırlanıyor"><i></i><i></i><i></i></span>
           </p>
           <div class="flex items-center justify-between text-[11px] text-[#687885] pt-1.5 border-t border-[#ECE9E1]">
             <span class="flex items-center gap-1.5"><span class="text-[#945610] font-bold">Tıkla:</span> Cümledeki veya şıklardaki herhangi bir kelimeye tıklayarak anlamını görebilirsin.</span>
@@ -444,15 +445,15 @@
             <span id="inspectorPos" lang="en" class="text-[10px] px-2 py-0.5 rounded-md bg-[#E5F0F2] text-[#2C4A7A] font-bold font-mono uppercase tracking-wider">WORD</span>
             <span id="inspectorWord" class="font-extrabold text-[#142330] text-sm">...</span>
             <span id="inspectorIpa" class="text-[#687885] font-mono text-xs"></span>
-            <span class="text-[#687885]">➔</span>
+            <span class="text-[#687885]"><span class="vx-ic vx-ic-arrow" aria-hidden="true"></span></span>
             <span id="inspectorMeaning" class="text-[#945610] font-bold text-xs sm:text-sm">...</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="speakInspectorWord()" class="px-2.5 py-1 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] hover:text-[#142330] transition flex items-center gap-1 text-xs font-semibold" title="Telaffuz Dinle">
-              <span>🔊</span> <span class="hidden sm:inline">Dinle</span>
+              <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span> <span class="hidden sm:inline">Dinle</span>
             </button>
-            <button type="button" onclick="closeWordInspector()" class="p-1 rounded-lg hover:bg-[#ECE9E1] text-[#687885] hover:text-[#142330] transition" title="Kapat">
-              ✕
+            <button type="button" onclick="closeWordInspector()" class="p-1 rounded-lg hover:bg-[#ECE9E1] text-[#687885] hover:text-[#142330] transition" title="Kapat" aria-label="Kapat">
+              <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -492,7 +493,7 @@
         <div id="clozeNextBtn" class="hidden pt-2">
           <button onclick="nextClozeQuestion()" class="w-full py-3.5 rounded-2xl bg-[#165B68] hover:bg-[#0F4550] text-white shadow-xs shadow-rose-950/40 font-bold text-sm shadow-xs shadow-indigo-600/25 transition active:scale-95 flex items-center justify-center gap-2">
             <span>Sonraki Soruya Geç</span>
-            <span>➔</span>
+            <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
           </button>
         </div>
 
@@ -517,7 +518,7 @@
         </div>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
           <button onclick="startClozeTest()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#165B68] text-white hover:bg-[#0F4550] text-white font-medium text-xs sm:text-sm transition border border-[#BBD6DC] shadow-xs shadow-rose-950/50">
-            Yeni Soru Grubu ➔
+            Yeni Soru Grubu <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
           </button>
           <button onclick="switchTab('flashcards')" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#F7F6F2] hover:bg-[#ECE9E1] text-[#465866] font-medium text-xs sm:text-sm transition border border-[#DFDBD2]">
             Kartlara Dön
@@ -577,7 +578,7 @@
       <div id="quizNextBtn" class="hidden pt-2">
         <button onclick="nextQuizQuestion()" class="w-full py-3.5 rounded-2xl bg-[#165B68] hover:bg-[#0F4550] text-white shadow-xs shadow-rose-950/40 font-bold text-sm shadow-xs shadow-indigo-600/25 transition active:scale-95 flex items-center justify-center gap-2">
           <span>Sonraki Soru</span>
-          <span>➔</span>
+          <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
         </button>
       </div>
 
@@ -599,7 +600,7 @@
         </div>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
           <button onclick="startQuiz()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#165B68] text-white hover:bg-[#0F4550] text-white font-medium text-xs sm:text-sm transition border border-[#BBD6DC] shadow-xs shadow-rose-950/50">
-            Tekrar Çöz ➔
+            Tekrar Çöz <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
           </button>
           <button onclick="switchTab('flashcards')" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#F7F6F2] hover:bg-[#ECE9E1] text-[#465866] font-medium text-xs sm:text-sm transition border border-[#DFDBD2]">
             Kartlara Dön
@@ -646,7 +647,7 @@
         </div>
         <div class="pt-2">
           <button onclick="startMatchGame()" class="px-6 py-3 rounded-xl bg-[#165B68] text-white hover:bg-[#0F4550] text-white font-medium text-xs sm:text-sm transition border border-[#BBD6DC] shadow-xs shadow-rose-950/50">
-            Yeni Tur Başlat ➔
+            Yeni Tur Başlat <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
           </button>
         </div>
       </div>
@@ -661,7 +662,7 @@
           <input type="text" id="searchInput" placeholder="Sözlük & Çeviri Kütüphanesi: İngilizce veya Türkçe ara... (örn: orange, gazelle, turuncu, emsal)" 
                  class="w-full bg-white border border-[#DFDBD2] rounded-2xl px-4 py-2.5 pl-10 pr-9 text-sm text-[#142330] placeholder-[#687885] focus:outline-none focus:border-[#BBD6DC] transition font-medium">
           <svg class="w-4 h-4 text-[#687885] absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-          <button type="button" id="searchClearBtn" onclick="clearDictSearch()" title="Aramayı Temizle" class="hidden absolute right-3 top-2.5 text-[#687885] hover:text-[#142330] p-0.5 rounded-full hover:bg-[#ECE9E1] text-xs cursor-pointer font-bold">✕</button>
+          <button type="button" id="searchClearBtn" onclick="clearDictSearch()" title="Aramayı Temizle" class="hidden absolute right-3 top-2.5 text-[#687885] hover:text-[#142330] p-0.5 rounded-full hover:bg-[#ECE9E1] text-xs cursor-pointer font-bold" aria-label="Aramayı Temizle"><span class="vx-ic vx-ic-close" aria-hidden="true"></span></button>
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto">
@@ -674,7 +675,7 @@
             <span></span> <span>Dikte Modu</span>
           </button>
           <button onclick="openCustomWordModal()" class="px-3.5 py-2 rounded-2xl bg-[#165B68] text-white hover:bg-[#0F4550] text-white font-medium text-xs border border-[#BBD6DC] transition shadow-sm flex items-center gap-1.5 shrink-0">
-            <span>➕</span> <span>Yeni Kelime Ekle</span>
+            <span class="vx-ic vx-ic-plus" aria-hidden="true"></span> <span>Yeni Kelime Ekle</span>
           </button>
         </div>
       </div>
@@ -702,10 +703,10 @@
             <div class="text-[11px] font-mono tracking-widest text-[#687885] uppercase">Sesli Telaffuz & İpucu</div>
             <div class="flex items-center justify-center gap-3">
               <button onclick="playDictationWordAudio()" class="px-5 py-2.5 rounded-xl bg-[#165B68] text-white hover:bg-[#0F4550] text-white font-medium text-xs sm:text-sm transition border border-[#BBD6DC] shadow-xs shadow-rose-950/40 flex items-center gap-2">
-                <span>🔊</span> <span>Kelimeyi Dinle</span>
+                <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span> <span>Kelimeyi Dinle</span>
               </button>
               <button onclick="playDictationSentenceAudio()" class="px-4 py-2.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] hover:text-[#142330] font-medium text-xs sm:text-sm transition border border-[#DFDBD2] flex items-center gap-2">
-                <span>🗣️</span> <span>Cümle İçinde Dinle</span>
+                <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span> <span>Cümle İçinde Dinle</span>
               </button>
             </div>
             <div id="dictationHintTr" class="text-sm font-semibold text-[#1B6B4A] pt-1">
@@ -736,7 +737,7 @@
               Kontrol Et (Enter)
             </button>
             <button onclick="nextDictationWord()" id="dictationNextBtn" class="hidden px-6 py-2.5 rounded-xl bg-[#1B6B4A] hover:bg-[#145339] text-white font-medium text-xs sm:text-sm transition shadow-xs">
-              Sonraki Kelime ➔
+              Sonraki Kelime <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -846,16 +847,16 @@
 
           <!-- 30:00 Countdown Timer -->
           <div id="examTimerContainer" class="px-4 py-1.5 rounded-xl bg-[#F7F6F2] border border-[#DFDBD2] font-mono text-sm font-bold text-[#945610] flex items-center gap-2 shadow-inner">
-            <span>⏱️</span>
+            <span>⏱</span>
             <span id="examTimerDisplay">30:00</span>
           </div>
 
           <div class="flex items-center gap-2">
             <button onclick="toggleExamFlag()" id="examFlagBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-[#DFDBD2] bg-[#F7F6F2] text-[#465866] hover:text-[#142330] transition flex items-center gap-1">
-              <span id="examFlagIcon">🚩</span> <span>Sonra Bak</span>
+              <span id="examFlagIcon" class="vx-ic vx-ic-flag" aria-hidden="true"></span> <span>Sonra Bak</span>
             </button>
             <button onclick="confirmFinishExam()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-[#165B68] text-white hover:bg-[#0F4550] text-white border border-[#BBD6DC] transition shadow-sm">
-              Sınavı Bitir ➔
+              Sınavı Bitir <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -898,10 +899,10 @@
           <!-- Bottom Nav (Prev, Next) -->
           <div class="flex items-center justify-between pt-4 border-t border-[#DFDBD2]">
             <button onclick="prevExamQuestion()" id="examPrevBtn" class="px-5 py-2 rounded-xl bg-[#F7F6F2] hover:bg-[#ECE9E1] text-[#465866] text-xs font-medium border border-[#DFDBD2] transition flex items-center gap-1.5">
-              <span>⬅️</span> <span>Önceki Soru</span>
+              <span>⬅</span> <span>Önceki Soru</span>
             </button>
             <button onclick="nextExamQuestion()" id="examNextBtn" class="px-6 py-2 rounded-xl bg-[#165B68] text-white hover:bg-[#0F4550] text-white text-xs font-medium border border-[#BBD6DC] transition shadow-xs shadow-rose-950/40 flex items-center gap-1.5">
-              <span>Sonraki Soru</span> <span>➡️</span>
+              <span>Sonraki Soru</span> <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -912,8 +913,8 @@
     <!-- EXAM SCORECARD MODAL -->
     <div id="examScorecardModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#142330]/35 overflow-y-auto">
       <div class="bg-white border border-[#DFDBD2] rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-sm relative my-8 max-h-[90vh] overflow-y-auto">
-        <button onclick="closeExamScorecardModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm">
-          ✕
+        <button onclick="closeExamScorecardModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm" aria-label="Kapat">
+          <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
         </button>
 
         <div class="text-center space-y-2">
@@ -989,7 +990,7 @@
 
         <div class="pt-2 flex flex-col sm:flex-row items-center gap-2.5">
           <button onclick="closeExamScorecardModal()" class="w-full sm:w-1/3 py-2.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] font-medium text-xs transition border border-[#DFDBD2]">
-            Kapat ✕
+            Kapat <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
           </button>
           <button onclick="closeExamScorecardModal(); toggleMistakeVaultModal();" class="w-full sm:w-1/3 py-2.5 rounded-xl bg-[#E5F0F2] hover:bg-[#0F4550] border border-[#BBD6DC] text-[#9E3F2E] hover:text-[#142330] font-medium text-xs transition flex items-center justify-center gap-1.5 active:scale-95 shadow-sm">
             <span></span> <span>Hataları Telafi Et</span>
@@ -1053,7 +1054,7 @@
               </button>
             </div>
             <button onclick="toggleCustomPasteArea()" id="togglePasteBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition btn-glass-subtle text-[#465866] flex items-center gap-1.5 whitespace-nowrap shrink-0">
-              <span>📋</span> <span>Kendi Metnini Yapıştır</span>
+              <span class="vx-ic vx-ic-copy" aria-hidden="true"></span> <span>Kendi Metnini Yapıştır</span>
             </button>
           </div>
 
@@ -1074,7 +1075,7 @@
           <div class="flex justify-end gap-2">
             <button onclick="toggleCustomPasteArea()" class="px-4 py-2 rounded-xl text-xs text-[#687885] hover:text-[#142330] transition">İptal</button>
             <button onclick="analyzeCustomReadingText()" class="px-5 py-2 rounded-xl btn-primary-glow font-medium text-xs transition">
-              Metni Yükle & Çözümle ➔
+              Metni Yükle & Çözümle <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -1101,7 +1102,7 @@
                     <span></span> <span class="text-[11px] font-sans">Gramer gözlüğü</span>
                   </button>
                   <button type="button" onclick="speakCurrentReadingPassage()" id="btnSpeakPassage" class="px-3 py-1.5 rounded-xl btn-glass-subtle text-xs flex items-center gap-1.5 transition text-[#465866] hover:text-[#142330]">
-                    <span>🔊</span> <span class="text-[11px] font-sans">Metni Dinle</span>
+                    <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span> <span class="text-[11px] font-sans">Metni Dinle</span>
                   </button>
                 </div>
               </div>
@@ -1160,7 +1161,7 @@
               <!-- Reset / Retry button -->
               <div class="pt-2 flex items-center justify-between border-t border-[#ECE9E1]">
                 <button type="button" onclick="resetReadingQuestions()" class="text-xs text-[#687885] hover:text-[#142330] transition flex items-center gap-1 font-mono">
-                  <span>🔄</span> <span>Soruları Sıfırla</span>
+                  <span class="vx-ic vx-ic-refresh" aria-hidden="true"></span> <span>Soruları Sıfırla</span>
                 </button>
                 <span class="text-[10px] font-mono text-[#1B6B4A]" id="readingFeedbackSummary"></span>
               </div>
@@ -1213,7 +1214,7 @@
               <span id="upgraderMatchesCount" class="px-2 py-0.5 rounded-full bg-[#E5F0F2] text-[#9E3F2E] font-bold text-[11px]">0 Geliştirilebilir Kelime</span>
             </div>
             <button onclick="copyUpgradedText()" id="copyUpgradedBtn" class="px-3.5 py-1.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#142330] text-xs font-medium border border-[#DFDBD2] transition flex items-center gap-1.5">
-              <span>📋</span> <span>Metni Kopyala</span>
+              <span class="vx-ic vx-ic-copy" aria-hidden="true"></span> <span>Metni Kopyala</span>
             </button>
           </div>
 
@@ -1234,8 +1235,8 @@
     <!-- Reading Word Popover / Details Modal -->
     <div id="readingWordModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#142330]/35">
       <div class="bg-white border border-[#DFDBD2] rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-sm relative">
-        <button onclick="closeReadingWordModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm">
-          ✕
+        <button onclick="closeReadingWordModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm" aria-label="Kapat">
+          <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
         </button>
 
         <div class="space-y-1 text-left">
@@ -1248,8 +1249,8 @@
           <div class="flex items-center gap-2 text-xs font-mono text-[#165B68] pt-0.5">
             <span id="rModalIpa">/ipa/</span>
             <span id="rModalPos" class="text-[#687885] italic">verb</span>
-            <button id="rModalSpeakBtn" onclick="speakText(this.dataset.word)" data-word="" class="p-1 rounded text-[#687885] hover:text-[#142330] transition">
-              🔊
+            <button id="rModalSpeakBtn" onclick="speakText(this.dataset.word)" data-word="" class="p-1 rounded text-[#687885] hover:text-[#142330] transition" aria-label="Dinle">
+              <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -1305,15 +1306,15 @@
     <!-- Upgrade Word Options Popover Modal -->
     <div id="upgradeOptionsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#142330]/35">
       <div class="bg-white border border-[#DFDBD2] rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-sm relative">
-        <button onclick="closeUpgradeOptionsModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm">
-          ✕
+        <button onclick="closeUpgradeOptionsModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm" aria-label="Kapat">
+          <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
         </button>
 
         <div class="text-left space-y-1">
           <div class="text-[10px] font-mono tracking-widest text-[#687885] uppercase">Akademik Alternatifler</div>
           <h4 class="font-serif-hero text-xl font-semibold text-[#142330] flex items-center gap-2">
             <span id="upgradeTargetWord" class="text-[#B03535] line-through opacity-80">simple</span>
-            <span class="text-xs text-[#687885]">➔</span>
+            <span class="text-xs text-[#687885]"><span class="vx-ic vx-ic-arrow" aria-hidden="true"></span></span>
             <span class="text-xs text-[#687885] font-sans font-normal" id="upgradeTargetDesc">Kategori</span>
           </h4>
         </div>
@@ -1466,7 +1467,7 @@
             <div class="flex items-center justify-between text-xs text-[#687885] font-mono">
               <span class="uppercase tracking-widest text-[10px] text-[#B03535]">Cümledeki Fiil Halini Seç:</span>
               <button onclick="speakVerbFormSentence()" id="vfSpeakBtn" title="Cümleyi Dinle (V veya S)" class="px-2.5 py-1 rounded-lg bg-[#F7F6F2] hover:bg-[#ECE9E1] text-[#465866] hover:text-[#142330] transition flex items-center gap-1.5 text-[11px]">
-                <span>🔊</span> <span class="hidden sm:inline">Cümleyi Dinle</span> <kbd class="hidden sm:inline text-[9px] px-1 rounded bg-[#F7F6F2] text-[#687885]">V</kbd>
+                <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span> <span class="hidden sm:inline">Cümleyi Dinle</span> <kbd class="hidden sm:inline text-[9px] px-1 rounded bg-[#F7F6F2] text-[#687885]">V</kbd>
               </button>
             </div>
 
@@ -1506,7 +1507,7 @@
             </span>
             <div class="flex items-center gap-2 ml-auto">
               <button onclick="nextVerbFormQuestion()" id="vfNextBtn" class="hidden px-6 py-2.5 rounded-xl btn-primary-glow font-medium text-xs sm:text-sm text-white transition shadow-xs active:scale-95 flex items-center gap-1.5">
-                <span>Sonraki Soru ➔</span>
+                <span>Sonraki Soru <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span></span>
                 <kbd class="text-[10px] px-1 py-0.2 rounded bg-[#F7F6F2] font-mono hidden sm:inline">Enter</kbd>
               </button>
             </div>
@@ -1619,7 +1620,7 @@
 
           <div class="flex justify-center pt-1">
             <button onclick="nextSpotterQuestion()" id="spotterNextBtn" class="hidden px-6 py-2.5 rounded-xl bg-[#165B68] text-white hover:bg-[#0F4550] text-white font-medium text-xs sm:text-sm transition border border-[#BBD6DC] shadow-xs shadow-rose-950/50">
-              Sonraki Soru ➔
+              Sonraki Soru <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -1672,7 +1673,7 @@
             </button>
             
             <button onclick="nextScrambleQuestion()" id="scrambleNextBtn" class="hidden px-6 py-2.5 rounded-xl bg-[#1B6B4A] hover:bg-[#145339] text-white font-medium text-xs sm:text-sm transition shadow-xs">
-              Sonraki ➔
+              Sonraki <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -1682,7 +1683,7 @@
       <div id="grammarTimelineSection" class="hidden space-y-5">
         <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between p-4 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] text-xs">
           <div class="text-[#687885]">
-            📋 İngilizcedeki temel 9 zamanın formülleri, sinyal kelimeleri ve kullanım anları tek bakışta.
+            İngilizcedeki temel 9 zamanın formülleri, sinyal kelimeleri ve kullanım anları tek bakışta.
           </div>
           <!-- Filter: Tümü / Geçmiş / Şimdiki / Gelecek -->
           <div class="flex items-center gap-1 bg-[#F7F6F2] p-1 rounded-xl border border-[#DFDBD2] font-mono text-[11px] shrink-0">
@@ -1740,8 +1741,8 @@
 
         <!-- Prompt Box -->
         <div class="p-6 sm:p-8 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-3 relative">
-          <button type="button" onclick="speakCollocPrompt()" title="Telaffuzu Dinle [S]" class="absolute top-4 right-4 p-2 rounded-xl bg-[#F7F6F2] hover:bg-[#E3DFD5] text-[#9E3F2E] border border-[#DFDBD2] transition active:scale-95">
-            🔊
+          <button type="button" onclick="speakCollocPrompt()" title="Telaffuzu Dinle [S]" class="absolute top-4 right-4 p-2 rounded-xl bg-[#F7F6F2] hover:bg-[#E3DFD5] text-[#9E3F2E] border border-[#DFDBD2] transition active:scale-95" aria-label="Telaffuzu Dinle [S]">
+            <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span>
           </button>
           <div class="text-xs font-mono text-[#687885] uppercase tracking-widest">Kalıp / Edat Tamamlama:</div>
           <div id="collocPromptWord" class="font-serif-hero text-3xl sm:text-4xl font-normal text-[#142330] tracking-wide">
@@ -1765,10 +1766,10 @@
 
         <div class="flex items-center justify-between pt-2 text-xs">
           <button onclick="resetCollocArena()" class="text-[#687885] hover:text-[#142330] transition font-mono flex items-center gap-1.5">
-            <span>🔄</span> Baştan Başla
+            <span class="vx-ic vx-ic-refresh" aria-hidden="true"></span> Baştan Başla
           </button>
           <button onclick="nextCollocQuestion()" id="collocNextBtn" class="hidden px-6 py-2.5 rounded-xl btn-primary-glow font-medium text-xs transition shadow-md">
-            Sıradaki Kalıp ➔
+            Sıradaki Kalıp <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
           </button>
         </div>
 
@@ -1811,7 +1812,7 @@
             <input type="text" id="idiomSearchInput" oninput="handleIdiomSearchInput(this.value)" placeholder="Deyim, Türkçe anlam veya kök hikayesi ara... (örn: bite the bullet, kurşun, şans, sır, zaman)"
                    class="w-full bg-[#F7F6F2] border border-[#DFDBD2] focus:border-[#EDD0A5] rounded-xl px-4 py-2.5 pl-10 pr-10 text-xs sm:text-sm text-[#142330] placeholder-[#687885] focus:outline-none transition font-sans">
             <svg class="w-4 h-4 text-[#687885] absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-            <button id="idiomSearchClearBtn" onclick="clearIdiomSearch()" class="hidden absolute right-3 top-2.5 text-[#687885] hover:text-[#142330] transition p-1 text-xs">✕</button>
+            <button id="idiomSearchClearBtn" onclick="clearIdiomSearch()" class="hidden absolute right-3 top-2.5 text-[#687885] hover:text-[#142330] transition p-1 text-xs" aria-label="Kapat"><span class="vx-ic vx-ic-close" aria-hidden="true"></span></button>
           </div>
 
           <!-- Kategori Filtre Butonları & Canlı Sayaç -->
@@ -1889,7 +1890,7 @@
       <div class="hidden flex items-center justify-between gap-2 p-2 bg-[#F1EFE9] border border-[#BBD6DC] rounded-2xl shadow-sm overflow-x-auto scrollbar-none">
         <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
           <button type="button" onclick="switchTab('morphology')" id="acadTab-morphology-morphology" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 bg-[#165B68] text-white shadow-md ring-1 ring-indigo-400">
-        <span>🧩</span> <span>Kelime Röntgeni</span>
+        <span class="vx-ic vx-ic-puzzle" aria-hidden="true"></span> <span>Kelime Röntgeni</span>
       </button>
       <button type="button" onclick="switchTab('autopsy')" id="acadTab-autopsy-morphology" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
         <span></span> <span>Cümle Ameliyatı</span>
@@ -1920,7 +1921,7 @@
             <span></span> <span>Röntgen Masası</span>
           </button>
           <button type="button" onclick="setMorphologySubTab('quiz')" id="mSubTab-quiz" class="px-3.5 py-1.5 rounded-lg text-[#687885] hover:text-[#142330] transition shrink-0 flex items-center gap-1.5">
-            <span>🎮</span> <span>Röntgen Pratiği</span>
+            <span class="vx-ic vx-ic-play" aria-hidden="true"></span> <span>Röntgen Pratiği</span>
           </button>
           <button type="button" onclick="setMorphologySubTab('roots')" id="mSubTab-roots" class="px-3.5 py-1.5 rounded-lg text-[#687885] hover:text-[#142330] transition shrink-0 flex items-center gap-1.5">
             <span></span> <span>12 Temel Kök Atlası</span>
@@ -1963,8 +1964,8 @@
             <div>
               <div class="flex items-center gap-3">
                 <h3 id="morphMainWord" class="font-serif-hero text-3xl sm:text-4xl font-bold tracking-tight text-[#142330]">indestructible</h3>
-                <button type="button" onclick="speakMorphCurrentWord()" title="Telaffuzu Dinle" class="w-9 h-9 rounded-full bg-[#EEF2F6] border border-[#BBD6DC] hover:bg-[#E5F0F2] text-[#2C4A7A] flex items-center justify-center transition">
-                  🔊
+                <button type="button" onclick="speakMorphCurrentWord()" title="Telaffuzu Dinle" class="w-9 h-9 rounded-full bg-[#EEF2F6] border border-[#BBD6DC] hover:bg-[#E5F0F2] text-[#2C4A7A] flex items-center justify-center transition" aria-label="Telaffuzu Dinle">
+                  <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span>
                 </button>
               </div>
               <div class="flex items-center gap-2 mt-1">
@@ -2006,7 +2007,7 @@
 
             <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-2">
               <div class="text-xs font-mono uppercase tracking-wider text-[#687885] flex items-center gap-1.5">
-                <span>🌳</span> <span>Aynı Kökten Türeyen Aile</span>
+                <span class="vx-ic vx-ic-leaf" aria-hidden="true"></span> <span>Aynı Kökten Türeyen Aile</span>
               </div>
               <div id="morphFamilyContainer" class="flex flex-wrap gap-2 pt-1">
                 <!-- Word pills injected here -->
@@ -2021,7 +2022,7 @@
         <div class="p-6 sm:p-8 bg-white border border-[#BBD6DC] rounded-3xl shadow-sm space-y-6">
           <div class="flex items-center justify-between pb-3 border-b border-[#DFDBD2]">
             <div class="flex items-center gap-2">
-              <span class="text-xl">🎮</span>
+              <span class="vx-ic vx-ic-play text-xl" aria-hidden="true"></span>
               <h3 class="font-serif-hero text-xl font-bold text-[#142330]">Röntgen Pratiği / Kök Tahmin Testi</h3>
             </div>
             <div class="flex items-center gap-2 font-mono text-xs">
@@ -2072,7 +2073,7 @@
       <div class="hidden flex items-center justify-between gap-2 p-2 bg-[#F1EFE9] border border-[#BBD6DC] rounded-2xl shadow-sm overflow-x-auto scrollbar-none">
         <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
           <button type="button" onclick="switchTab('morphology')" id="acadTab-morphology-autopsy" class="px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 shrink-0 text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1]">
-        <span>🧩</span> <span>Kelime Röntgeni</span>
+        <span class="vx-ic vx-ic-puzzle" aria-hidden="true"></span> <span>Kelime Röntgeni</span>
       </button>
       <button type="button" onclick="switchTab('autopsy')" id="acadTab-autopsy-autopsy" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 bg-[#165B68] text-white shadow-md ring-1 ring-indigo-400">
         <span></span> <span>Cümle Ameliyatı</span>
@@ -2125,7 +2126,7 @@
 
           <button type="button" onclick="toggleAutopsyLayer('conn')" id="laserBtn-conn" class="px-2.5 py-1.5 rounded-xl border border-[#EDD0A5] bg-[#FDF4E7] text-[#945610] font-medium transition flex items-center gap-1.5 shadow-sm">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span>🟡 Bağlaç</span>
+            <span>Bağlaç</span>
           </button>
         </div>
 
@@ -2135,8 +2136,8 @@
             <span></span> <span>Cümlenin Özünü Göster</span>
           </button>
 
-          <button type="button" onclick="speakAutopsySentence()" title="Cümleyi Dinle" class="p-1.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] hover:text-[#142330] transition text-xs">
-            🔊
+          <button type="button" onclick="speakAutopsySentence()" title="Cümleyi Dinle" class="p-1.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] hover:text-[#142330] transition text-xs" aria-label="Cümleyi Dinle">
+            <span class="vx-ic vx-ic-speaker" aria-hidden="true"></span>
           </button>
         </div>
       </div>
@@ -2223,8 +2224,8 @@
 
   <div id="mistakeVaultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#142330]/35">
     <div class="bg-white border border-[#DFDBD2] rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-sm relative max-h-[90vh] flex flex-col">
-      <button onclick="toggleMistakeVaultModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm">
-        ✕
+      <button onclick="toggleMistakeVaultModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm" aria-label="Kapat">
+        <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
       </button>
 
       <div class="text-left space-y-1">
@@ -2247,7 +2248,7 @@
           <span>🃏</span> <span>Kart Olarak Çalış</span>
         </button>
         <button onclick="clearMistakeVault()" class="py-2.5 px-3.5 rounded-xl btn-glass-subtle text-[#687885] hover:text-[#9E3F2E] text-xs font-mono transition cursor-pointer">
-          🗑️ Temizle
+          <span class="vx-ic vx-ic-trash" aria-hidden="true"></span> Temizle
         </button>
       </div>
 
@@ -2262,7 +2263,7 @@
         <div id="vaultPracticeFeedback" class="hidden text-xs p-3 rounded-lg leading-relaxed"></div>
         <div class="flex justify-end pt-1">
           <button onclick="nextVaultPracticeItem()" id="vaultPracticeNextBtn" class="hidden px-5 py-2 rounded-xl btn-primary-glow text-xs font-medium">
-            Sıradaki Hata ➔
+            Sıradaki Hata <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
           </button>
         </div>
       </div>
@@ -2277,14 +2278,14 @@
   <!-- ==================== IRREGULAR VERBS 60-SEC BLITZ MODAL ==================== -->
   <div id="irregularBlitzModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#142330]/35">
     <div class="bg-white border border-[#DFDBD2] rounded-2xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-sm relative text-center">
-      <button onclick="closeIrregularBlitz()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm">
-        ✕
+      <button onclick="closeIrregularBlitz()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm" aria-label="Kapat">
+        <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
       </button>
 
       <!-- Timer & Score Header -->
       <div class="flex items-center justify-between pb-3 border-b border-[#DFDBD2] text-xs font-mono">
         <div class="flex items-center gap-1.5 text-[#945610] font-bold">
-          <span>⏱️ Kalan:</span>
+          <span>⏱ Kalan:</span>
           <span id="blitzTimerDisplay" class="text-sm">60s</span>
         </div>
         <div class="flex items-center gap-3">
@@ -2353,7 +2354,7 @@
               <h3 class="text-base font-bold text-[#142330]">Çalışma Kuru Seçimi</h3>
               <p class="text-xs text-[#687885]">Kelime kartları, testler ve sözlük için hedef havuzu seçin.</p>
             </div>
-            <button type="button" onclick="closeLevelPickerModal()" class="p-1.5 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] text-sm">✕</button>
+            <button type="button" onclick="closeLevelPickerModal()" class="p-1.5 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] text-sm" aria-label="Kapat"><span class="vx-ic vx-ic-close" aria-hidden="true"></span></button>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <button type="button" onclick="setLevelFilter('ALL'); closeLevelPickerModal();" class="p-2.5 rounded-xl border border-[#DFDBD2] hover:border-[#165B68] text-left bg-[#F7F6F2]"><div class="font-semibold text-[#142330]">Tüm Kelimeler</div><div class="text-[#687885]">3.750 kelime</div></button>
@@ -2392,8 +2393,8 @@
             <p class="text-[11px] text-[#687885]">Sıfırdan başlayanlardan C1 & AWL adaylarına özel optimize edilmiş çalışma rotaları</p>
           </div>
         </div>
-        <button type="button" onclick="closeLearnerTrackModal()" title="Kapat" class="p-2 rounded-xl text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm flex items-center justify-center w-8 h-8 shrink-0">
-          ✕
+        <button type="button" onclick="closeLearnerTrackModal()" title="Kapat" class="p-2 rounded-xl text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm flex items-center justify-center w-8 h-8 shrink-0" aria-label="Kapat">
+          <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
         </button>
       </div>
 
@@ -2409,7 +2410,7 @@
             <div class="text-xs text-[#465866] leading-snug">A1'den C1'e kalibre edilmiş sorularla seviyeni ölç, sana en uygun çalışma modlarını açalım.</div>
           </div>
           <button type="button" onclick="startPlacementTest()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs shrink-0 transition shadow-md active:scale-95 flex items-center justify-center gap-1.5">
-            <span>Testi Başlat</span> ➔
+            <span>Testi Başlat</span> <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
           </button>
         </div>
 
@@ -2425,7 +2426,7 @@
           <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#B5DEC9] hover:border-[#1B6B4A]/60 transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 group">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <span class="text-base">🌱</span>
+                <span class="vx-ic vx-ic-leaf text-base" aria-hidden="true"></span>
                 <span class="text-xs font-mono font-bold text-[#1B6B4A] uppercase tracking-wide">A1–A2 Temel Rota</span>
                 <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#EAF5F0] text-[#1B6B4A] border border-[#B5DEC9]">Sıfırdan Başlayanlar</span>
               </div>
@@ -2469,7 +2470,7 @@
           <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#BBD6DC] hover:border-[#165B68] transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 group">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <span class="text-base">🎓</span>
+                <span class="vx-ic vx-ic-book text-base" aria-hidden="true"></span>
                 <span class="text-xs font-mono font-bold text-[#B03535] uppercase tracking-wide">C1 & AWL İleri Düzey Rota</span>
                 <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#E5F0F2] text-[#9E3F2E] border border-[#BBD6DC]">Akademik & Sınav</span>
               </div>
@@ -2517,7 +2518,7 @@
           <div id="placementFeedbackText" class="font-medium"></div>
           <div class="flex justify-end">
             <button type="button" id="btnPlacementNext" onclick="nextPlacementQuestion()" class="px-4 py-2 rounded-xl btn-primary-glow text-white font-semibold text-xs">
-              Sonraki Soru ➔
+              Sonraki Soru <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -2568,8 +2569,8 @@
             <h3 class="font-serif-hero text-xl sm:text-2xl font-bold text-[#142330] leading-tight">VoxLearn'e Hoş Geldin</h3>
           </div>
         </div>
-        <button type="button" onclick="closeWelcomeGuideModal()" title="Kapat (ESC)" class="p-2 rounded-xl text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm flex items-center justify-center w-8 h-8 shrink-0">
-          ✕
+        <button type="button" onclick="closeWelcomeGuideModal()" title="Kapat (ESC)" class="p-2 rounded-xl text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm flex items-center justify-center w-8 h-8 shrink-0" aria-label="Kapat (ESC)">
+          <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
         </button>
       </div>
 
@@ -2594,42 +2595,42 @@
           
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-1">
-              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>1️⃣</span> <span>Seviye & Kur Seçimi</span></div>
+              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>1⃣</span> <span>Seviye & Kur Seçimi</span></div>
               <p class="text-[11px] text-[#687885] leading-snug">
                 Üst bardan dilediğin kuru seç (<strong class="text-[#1B6B4A]">A1–A2</strong>, <strong class="text-[#2C4A7A]">B1–B2</strong>, <strong class="text-[#9E3F2E]">C1</strong>, <strong class="text-[#945610]">AWL</strong>, <strong class="text-[#165B68]">Phrasal</strong>) veya <strong>Seviyemi Belirle</strong> testiyle sana özel rotayı oluştur.
               </p>
             </div>
 
             <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-1">
-              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>2️⃣</span> <span>Akıllı 20'lik Deste Kartları</span></div>
+              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>2⃣</span> <span>Akıllı 20'lik Deste Kartları</span></div>
               <p class="text-[11px] text-[#687885] leading-snug">
                 20 kelimelik destelerle çalış. Ön yüzde kelime ve IPA telaffuz, arkasında Türkçe anlam, örnek cümle ve edat kalıpları bulunur. <strong class="text-[#9E3F2E]">[←]</strong> ile tekrara bırak, <strong class="text-[#1B6B4A]">[→]</strong> ile bildiğini işaretle.
               </p>
             </div>
 
             <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-1">
-              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>3️⃣</span> <span>Aksan & Çift Yönlü Çalışma</span></div>
+              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>3⃣</span> <span>Aksan & Çift Yönlü Çalışma</span></div>
               <p class="text-[11px] text-[#687885] leading-snug">
-                <strong class="text-[#945610]">US / UK</strong> butonuyla Oxford İngilizcesi ve Amerikan telaffuzu arasında geçiş yap. <strong class="text-[#2C4A7A]">EN➔TR</strong> butonuyla kartları ters yüz ederek Türkçeden İngilizceye çağrışımını test et.
+                <strong class="text-[#945610]">US / UK</strong> butonuyla Oxford İngilizcesi ve Amerikan telaffuzu arasında geçiş yap. <strong class="text-[#2C4A7A]">EN→TR</strong> butonuyla kartları ters yüz ederek Türkçeden İngilizceye çağrışımını test et.
               </p>
             </div>
 
             <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-1">
-              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>4️⃣</span> <span>Okuma Labı 2.0 & Metin Röntgeni</span></div>
+              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>4⃣</span> <span>Okuma Labı 2.0 & Metin Röntgeni</span></div>
               <p class="text-[11px] text-[#687885] leading-snug">
                 Akademik makaleleri oku veya <strong>kendi metnini yapıştır</strong>: <em>Metin Röntgeni</em> akademik kelimeleri tespit eder, bilmediklerini tek tıkla tekrara ekler ve yapıştırdığın metinden otomatik 4 şıklı test üretir.
               </p>
             </div>
 
             <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-1">
-              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>5️⃣</span> <span>Akıllı Testler & Deneme Sınavı</span></div>
+              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>5⃣</span> <span>Akıllı Testler & Deneme Sınavı</span></div>
               <p class="text-[11px] text-[#687885] leading-snug">
                 <em>Kelime Testi (Quiz)</em> ve <em>Boşluk Doldurma (Cloze)</em> modlarıyla kelimeleri cümle bağlamında test et; <em>Hazırlık Muafiyet Deneme Sınavı</em> ile süreli sınav simülasyonuna gir.
               </p>
             </div>
 
             <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-1">
-              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>6️⃣</span> <span>Hata Havuzu & Tur Sonu Telafi</span></div>
+              <div class="font-bold text-[#142330] text-xs flex items-center gap-1.5"><span>6⃣</span> <span>Hata Havuzu & Tur Sonu Telafi</span></div>
               <p class="text-[11px] text-[#687885] leading-snug">
                 Tur bittiğinde net karneni gör; yanlış bildiğin kelimeleri tek tıkla <strong class="text-[#9E3F2E]">Hataları Hemen Pekiştir</strong> butonuyla sadece eksiklerine odaklanarak tekrarla.
               </p>
@@ -2640,7 +2641,7 @@
         <!-- 3. Klavye Kısayolları -->
         <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#DFDBD2] space-y-2.5">
           <div class="text-xs font-mono uppercase tracking-wider text-[#165B68] font-bold flex items-center gap-1.5">
-            <span>⌨️</span> <span>Hızlı Klavye Kısayolları (Masaüstü)</span>
+            <span>⌨</span> <span>Hızlı Klavye Kısayolları (Masaüstü)</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono text-[#465866]">
             <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-[#F7F6F2] border border-[#DFDBD2] text-[#142330] font-bold">Boşluk</kbd> <span>Çevir / Geç</span></div>
@@ -2670,7 +2671,7 @@
             <span></span> Seviyemi Belirle
           </button>
           <button type="button" onclick="closeWelcomeGuideModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl btn-primary-glow text-white font-semibold text-xs sm:text-sm shrink-0">
-            Anladım, Çalışmaya Başla ➔
+            Anladım, Çalışmaya Başla <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
           </button>
         </div>
       </div>
@@ -2682,8 +2683,8 @@
   <div id="streakModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#142330]/35 overflow-y-auto">
     <div class="bg-white border border-[#DFDBD2] rounded-2xl max-w-2xl w-full p-6 sm:p-7 space-y-5 shadow-sm relative my-8 max-h-[90vh] overflow-y-auto">
       
-      <button onclick="toggleStreakModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm">
-        ✕
+      <button onclick="toggleStreakModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm" aria-label="Kapat">
+        <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
       </button>
 
       <div class="text-center space-y-2">
@@ -2767,17 +2768,17 @@
         <div class="text-[11px] font-mono tracking-wider text-[#687885] uppercase">Veri Güvenliği & Cihazlar Arası Aktarım:</div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="exportProgressJSON()" class="py-2.5 px-3 rounded-xl text-xs font-medium border transition bg-[#F7F6F2] hover:bg-[#ECE9E1] text-[#142330] border-[#DFDBD2] flex items-center justify-center gap-1.5 shadow-sm">
-            <span>📤</span> <span>İlerlememi Yedekle (.json)</span>
+            <span class="vx-ic vx-ic-upload" aria-hidden="true"></span> <span>İlerlememi Yedekle (.json)</span>
           </button>
           <button type="button" onclick="document.getElementById('importBackupInput').click()" class="py-2.5 px-3 rounded-xl text-xs font-medium border transition bg-[#F7F6F2] hover:bg-[#ECE9E1] text-[#142330] border-[#DFDBD2] flex items-center justify-center gap-1.5 shadow-sm">
-            <span>📥</span> <span>Yedeği Geri Yükle</span>
+            <span class="vx-ic vx-ic-download" aria-hidden="true"></span> <span>Yedeği Geri Yükle</span>
           </button>
         </div>
         <input type="file" id="importBackupInput" accept=".json" class="hidden" onchange="importProgressJSON(event)">
       </div>
 
       <button onclick="toggleStreakModal()" class="w-full py-3 rounded-xl bg-[#165B68] text-white hover:bg-[#0F4550] text-white font-medium text-xs sm:text-sm transition border border-[#BBD6DC] shadow-xs shadow-rose-950/50">
-        Çalışmaya Devam Et ➔
+        Çalışmaya Devam Et <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span>
       </button>
 
     </div>
@@ -2787,15 +2788,15 @@
   <div id="customWordModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#142330]/35">
     <div class="bg-white border border-[#DFDBD2] rounded-2xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-sm relative">
       
-      <button onclick="closeCustomWordModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm">
-        ✕
+      <button onclick="closeCustomWordModal()" class="absolute top-4 right-4 p-2 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] transition text-sm" aria-label="Kapat">
+        <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
       </button>
 
       <div class="space-y-1">
         <div class="text-[11px] font-mono tracking-widest text-[#687885] uppercase">Özel Kelime Defteri</div>
         <h3 class="font-serif-hero text-2xl font-medium text-[#142330] flex items-center gap-2">
           <span>Yeni Kelime Ekle</span>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-[#FDF4E7] text-[#945610] border border-[#EDD0A5] font-sans">⭐ Özel</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[#FDF4E7] text-[#945610] border border-[#EDD0A5] font-sans"><span class="vx-ic vx-ic-star" aria-hidden="true"></span> Özel</span>
         </h3>
         <p class="text-[#687885] text-xs">
           Kendi kelimelerini ekleyerek kartlarda ve testlerde pratik yapabilirsin.
@@ -2844,7 +2845,7 @@
             Vazgeç
           </button>
           <button type="submit" class="w-2/3 py-2.5 rounded-xl bg-[#165B68] text-white hover:bg-[#0F4550] text-white text-xs font-medium transition border border-[#BBD6DC] shadow-xs shadow-rose-950/50 flex items-center justify-center gap-1.5">
-            <span>💾</span> <span>Kelimeyi Kaydet</span>
+            <span class="vx-ic vx-ic-save" aria-hidden="true"></span> <span>Kelimeyi Kaydet</span>
           </button>
         </div>
       </form>
