@@ -3,7 +3,7 @@
 // HER YAYINDA CACHE_NAME sürümünü artır: yeni sürüm ancak böyle iner. Yeni service worker
 // tüm dosyaları baştan indirir, sonra eski önbelleği siler; açık sayfa bir sonraki açılışta yenilenir.
 // İstisna: VERSIONED_ASSETS'teki büyük kelime dosyaları yalnız parmak izi değiştiyse yeniden iner.
-const CACHE_NAME = 'voxlearn-cache-v87';
+const CACHE_NAME = 'voxlearn-cache-v88';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

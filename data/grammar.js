@@ -1419,6 +1419,161 @@ const GRAMMAR_NEW = {
         { s: "The new policy ___ a significant improvement in air quality.", o: ["resulted in", "resulted from", "led"], c: 0, n: "Neden → sonuç: resulted in." }
       ],
       ilgili: ["c1-hedging", "b2-linkers", "c1-participle-clauses"]
+    },
+    {
+      id: "c1-ellipsis-substitution",
+      title: "Ellipsis & substitution: tekrardan kaçınma",
+      desc: "Önceki cümlede geçen bir öbeği tekrarlamak yerine atma (ellipsis) ya da one, do so, so / not ile yerine koyma (substitution).",
+      usage: "Doğal konuşmada ve akademik yazıda aynı ismi, fiil öbeğini ya da cümleyi tekrarlamamak için kullanılır. Okuma sorularında so, one, do so gibi kelimelerin neyi karşıladığını bulmak sık sorulur.",
+      formula: "• İsim yerine: one / ones → I don't like the red shirt; I prefer the blue one.\n• Fiil öbeği yerine: do / do so / so do I → She plays the piano, and so does her brother.\n• Cümle yerine: so / not → Will it rain? I think so. / I hope not.\n• Yardımcı fiilde durma: I haven't finished yet, but I will.\n• to'da durma: I didn't want to go, but I had to.",
+      forms: {
+        positive: "‘Is the library open on Sundays?’ ‘I believe so.’ (‘Kütüphane pazar günleri açık mı?’ ‘Sanırım öyle.’)",
+        negative: "‘Will the exam be postponed?’ ‘I'm afraid not.’ (‘Sınav ertelenecek mi?’ ‘Korkarım hayır.’)",
+        question: "I've read the report. Have you? (Raporu okudum. Sen okudun mu?)"
+      },
+      examples: [
+        { en: "The committee was asked to review the policy, and it did so within a month.", tr: "Komiteden politikayı incelemesi istendi ve komite bunu bir ay içinde yaptı." },
+        { en: "Some participants completed the task quickly; others did not.", tr: "Bazı katılımcılar görevi hızla tamamladı; diğerleri tamamlamadı." },
+        { en: "These results are more reliable than the ones reported earlier.", tr: "Bu sonuçlar daha önce bildirilenlerden daha güvenilir." }
+      ],
+      mistake: { wrong: "‘Do you think he will come?’ ‘I don't think.’", correct: "‘Do you think he will come?’ ‘I don't think so.’", note: "think, hope, believe, expect, suppose ve be afraid ile önceki cümleyi so / not karşılar; tek başına ‘I don't think’ eksik kalır." },
+      ozet: "Aynı şeyi tekrar söyleme: isim yerine one, fiil öbeği yerine do (so), cümle yerine so / not kullan ya da yardımcı fiilde dur.",
+      sinyal: ["one / ones", "do so / did so", "so do I / neither do I", "I think so / I hope not", "yardımcı fiilde biten cümle: …, but I will.", "to ile biten cümle: I'd like to."],
+      tr: "Türkçede tekrarı çoğu zaman fiili atarak ya da ‘öyle, değil’ diyerek önleriz: ‘Sanırım öyle’ → I think so. İngilizcede fiil tamamen atılamaz; en azından yardımcı fiil kalır: ‘Ben de öyle’ → So do I.",
+      incelik: [
+        "Olumsuzda iki yol vardır: I don't think so (yaygın) / I think not (resmî). hope ve be afraid ile yalnız not kullanılır: I hope not (I don't hope so ✗).",
+        "Sayılamayan isimleri one karşılamaz: Fresh bread tastes better than frozen (frozen one ✗).",
+        "do so resmî ve akademiktir; konuşmada genelde yalnız do / did kullanılır: She said she'd call, and she did.",
+        "So do I (ben de) ↔ Neither / Nor do I (ben de değil); yardımcı fiil ilk cümleye uyar: She can swim. So can I. He didn't come. Neither did we."
+      ],
+      hatalar: [
+        { y: "I like coffee, and so I do.", d: "I like coffee, and so do I.", n: "So + yardımcı fiil + özne (devrik sıra)." },
+        { y: "‘Will it rain tomorrow?’ ‘I don't hope so.’", d: "‘Will it rain tomorrow?’ ‘I hope not.’", n: "hope ile olumsuz karşılık: I hope not." }
+      ],
+      test: [
+        { s: "‘Is she coming to the meeting?’ ‘I think ___.’", o: ["so", "it", "that"], c: 0, n: "Önceki cümleyi so karşılar." },
+        { s: "I wanted the large boxes, but they only had small ___.", o: ["one", "ones", "them"], c: 1, n: "Çoğul isim (boxes) → ones." },
+        { s: "He promised to apologise, and he ___ the next day.", o: ["did so", "made so", "did it so"], c: 0, n: "Resmî dilde fiil öbeği yerine do so." },
+        { s: "‘I can't swim very well.’ ‘___ can I.’", o: ["So", "Neither", "Either"], c: 1, n: "Olumsuz cümleye katılma: Neither can I." }
+      ],
+      ilgili: ["c1-inversion", "b1-question-tags", "b2-linkers"]
+    },
+    {
+      id: "c1-advanced-relatives",
+      title: "Advanced relative clauses: in which, most of whom, whereby",
+      desc: "Resmî ilgi cümleleri: edatın başa alınması (in which, to whom), miktar + of which / whom, whereby, cansızlar için whose ve cümlenin tamamını niteleyen which.",
+      usage: "Akademik metinlerde ve resmî yazıda bilgiyi tek cümlede yoğun biçimde bağlamak için kullanılır. YDS ve YÖKDİL türü sınavlarda boşluk doldurma ve cümle tamamlama sorularında sık çıkar.",
+      formula: "• Edat + which / whom: the house in which she was born / the person to whom I spoke\n• Miktar + of + which / whom: most of whom, some of which, none of whom, both of which, the majority of whom\n• whereby (= by which): a system whereby users pay monthly\n• Cümleyi niteleyen which: He failed the exam, which surprised everyone.\n• whose + isim (cansızlar için de): a company whose profits fell",
+      forms: {
+        positive: "The study involved 200 students, most of whom were in their first year. (Çalışmaya 200 öğrenci katıldı; bunların çoğu birinci sınıftaydı.)",
+        negative: "She interviewed ten candidates, none of whom had the required experience. (On adayla görüştü; hiçbiri gereken deneyime sahip değildi.)",
+        question: "Is this the article to which you were referring? (Bahsettiğin makale bu mu?)"
+      },
+      examples: [
+        { en: "The conditions under which the experiment was conducted were carefully controlled.", tr: "Deneyin yürütüldüğü koşullar dikkatle kontrol edildi." },
+        { en: "The company introduced a scheme whereby employees can work from home twice a week.", tr: "Şirket, çalışanların haftada iki gün evden çalışabildiği bir uygulama başlattı." },
+        { en: "The train was delayed by two hours, which meant we missed the ceremony.", tr: "Tren iki saat gecikti; bu da töreni kaçırmamız anlamına geldi." }
+      ],
+      mistake: { wrong: "The people to who I spoke were very helpful.", correct: "The people to whom I spoke were very helpful.", note: "Edattan sonra who değil whom gelir; that de edattan sonra kullanılamaz (to that ✗)." },
+      ozet: "Resmî dilde edatı ilgi zamirinin önüne al (in which, to whom); bir grubun bir kısmından söz ederken most / some / none of whom / which kullan.",
+      sinyal: ["in / on / at / by / under + which", "to / with / for + whom", "most / some / all / none / both of whom", "of which", "whereby", ", which (cümlenin tamamı için)"],
+      tr: "Türkçede ‘doğduğu ev, konuştuğum kişi, çoğu birinci sınıf olan öğrenciler’ gibi tek bir ortaçla kurduğumuz yapılar İngilizcede edat + which / whom ile kurulur. Edat ya cümlenin sonunda kalır (the house which she was born in) ya da resmî dilde başa alınır (the house in which she was born).",
+      incelik: [
+        "Edat başa alınınca that ve who kullanılmaz: the topic about which (about that ✗), the man with whom (with who ✗).",
+        "Edat sonda kalırsa ilgi zamiri atılabilir: the house she was born in. Bu kullanım konuşma diline daha yakındır.",
+        "Cümlenin tamamını niteleyen which'ten önce virgül gelir ve that ile değiştirilemez: He apologised, which was unexpected.",
+        "whose cansız isimler için de kullanılır: a theory whose assumptions are questionable (the assumptions of which daha resmîdir).",
+        "where yerine in which, when yerine on / in which da kullanılabilir: the year in which the war ended."
+      ],
+      hatalar: [
+        { y: "There were 30 applicants, most of them were rejected.", d: "There were 30 applicants, most of whom were rejected.", n: "İki cümle virgülle bağlanacaksa ilgi zamiri gerekir: most of whom. Ya da iki ayrı cümle kurulur: … applicants. Most of them were rejected." },
+        { y: "This is the book about that we talked.", d: "This is the book about which we talked.", n: "Edattan sonra that gelmez." }
+      ],
+      test: [
+        { s: "The professor ___ I sent my thesis has not replied yet.", o: ["to whom", "to who", "whom to"], c: 0, n: "Edat + whom." },
+        { s: "The survey included 500 adults, half of ___ lived in rural areas.", o: ["them", "whom", "who"], c: 1, n: "Miktar + of + whom." },
+        { s: "They introduced a system ___ students can borrow laptops for free.", o: ["whereby", "whereas", "wherever"], c: 0, n: "whereby = by which (bu yolla)." },
+        { s: "She passed all her exams, ___ made her parents very proud.", o: ["that", "which", "what"], c: 1, n: "Cümlenin tamamını niteleyen virgüllü which." }
+      ],
+      ilgili: ["b1-relative-clauses", "c1-participle-clauses", "c1-nominalisation"]
+    },
+    {
+      id: "c1-advanced-concession",
+      title: "Advanced concession: albeit, much as, tired as she was",
+      desc: "Zıtlık ve kabul bildiren ileri yapılar: albeit, much as, however + sıfat, sıfat + as / though, notwithstanding, while / whilst.",
+      usage: "B2'deki although / despite yapılarının resmî ve vurgulu karşılıklarıdır. Akademik yazıda karşı görüşü kabul edip kendi iddiasını öne çıkarmak için, sınavlarda ise bağlaç seçimi sorularında kullanılır.",
+      formula: "• albeit + sıfat / zarf / isim öbeği (fiilsiz): a slow, albeit steady, improvement\n• Sıfat / zarf + as / though + özne + fiil: Tired as she was, she kept working.\n• Much as + özne + fiil: Much as I like him, I can't agree.\n• However + sıfat / zarf + özne + fiil: However hard he tried, he couldn't open it.\n• notwithstanding + isim (resmî): Notwithstanding these limitations, the study is valuable.\n• Ayrı cümle bağlayıcıları: Even so, / That said, / Nonetheless,",
+      forms: {
+        positive: "Small as it is, the flat is very comfortable. (Küçük olmasına rağmen daire çok rahat.)",
+        negative: "Much as I respect her, I don't agree with her decision. (Ona ne kadar saygı duysam da kararına katılmıyorum.)",
+        question: "Difficult as it may be, is it really impossible? (Zor olabilir ama gerçekten imkânsız mı?)"
+      },
+      examples: [
+        { en: "The economy grew, albeit at a slower rate than expected.", tr: "Ekonomi büyüdü, ancak beklenenden daha yavaş bir hızla." },
+        { en: "However carefully you plan, something unexpected will happen.", tr: "Ne kadar dikkatle planlarsan planla, beklenmedik bir şey olacaktır." },
+        { en: "Notwithstanding its small sample size, the study offers useful insights.", tr: "Örneklemi küçük olmasına rağmen çalışma yararlı bilgiler sunuyor." }
+      ],
+      mistake: { wrong: "Albeit it was raining, we went out.", correct: "Although it was raining, we went out.", note: "albeit yalnız fiilsiz bir öbek alır (albeit slowly, albeit briefly); özne + fiil gelecekse although kullanılır." },
+      ozet: "Zıtlığı vurgulamak için sıfatı başa al (Tired as she was), ‘ne kadar … olsa da’ için However + sıfat, fiilsiz kısa bir ek için albeit kullan.",
+      sinyal: ["albeit", "much as", "sıfat + as / though + özne", "however + sıfat / zarf", "notwithstanding", "even so / that said / nonetheless", "while / whilst (cümle başında)"],
+      tr: "Türkçedeki ‘-mesine rağmen, ne kadar … -se de, gerçi’ yapılarına karşılık gelir: ‘Ne kadar çalışsa da başaramadı’ → However hard he worked, he didn't succeed. ‘Yorgun olmasına rağmen’ → Tired as she was.",
+      incelik: [
+        "Sıfat + as yapısında though da kullanılır: Strange though it may seem, … (Tuhaf görünse de …).",
+        "However + sıfat / zarf yapısında sıra bozulmaz: However hard he tried (However he tried hard ✗).",
+        "notwithstanding isimden sonra da gelebilir: These problems notwithstanding, … (çok resmî).",
+        "while / whilst cümle başında zıtlık bildirir: While I understand your concern, I think the plan is sound.",
+        "even so, nonetheless ve that said iki ayrı cümleyi bağlar; noktadan ya da noktalı virgülden sonra gelir."
+      ],
+      hatalar: [
+        { y: "However he tried hard, he couldn't open the door.", d: "However hard he tried, he couldn't open the door.", n: "However + sıfat / zarf + özne + fiil." },
+        { y: "Much as I like him but I can't agree with him.", d: "Much as I like him, I can't agree with him.", n: "Much as zaten zıtlık bağlacıdır; but eklenmez." }
+      ],
+      test: [
+        { s: "The results were encouraging, ___ based on a small sample.", o: ["albeit", "despite", "however"], c: 0, n: "Fiilsiz öbek → albeit." },
+        { s: "___ as it may seem, the theory is supported by evidence.", o: ["Strange", "Strangely", "Despite strange"], c: 0, n: "Sıfat + as + özne + fiil." },
+        { s: "___ hard she studied, she found the exam difficult.", o: ["However", "Although", "Despite"], c: 0, n: "However + zarf + özne + fiil." },
+        { s: "___ I admire his work, I think this book is weak.", o: ["Much as", "Despite", "In spite"], c: 0, n: "Much as + cümle = ne kadar … -se de." }
+      ],
+      ilgili: ["b2-linkers", "c1-inversion", "c1-hedging"]
+    },
+    {
+      id: "c1-future-in-the-past",
+      title: "Future in the past: was going to, was about to, was to",
+      desc: "Geçmişteki bir andan bakıldığında ileride olan ya da olması planlanan şeyleri anlatma: would, was going to, was about to, was to, was to have + V3.",
+      usage: "Anlatılarda, biyografilerde ve haberlerde ‘o zaman henüz olmamış’ olayları anlatmak için kullanılır. Gerçekleşmeyen planlar (was going to / was to have done) sınav sorularında anlam ayrımı olarak çıkar.",
+      formula: "• would + V1: geçmişten bakılan tahmin → I knew she would win.\n• was / were going to + V1: geçmişteki plan (çoğu zaman gerçekleşmedi) → I was going to call you, but I forgot.\n• was / were about to + V1: tam yapmak üzereydi → We were about to leave when it started raining.\n• was / were to + V1: resmî plan ya da kader → He was to become the country's first president.\n• was / were to have + V3: gerçekleşmeyen resmî plan → The bridge was to have opened in May.",
+      forms: {
+        positive: "In 1990, few people knew that the internet would change everything. (1990'da internetin her şeyi değiştireceğini pek az kişi biliyordu.)",
+        negative: "I wasn't going to tell anyone, but the news spread quickly. (Kimseye söylemeyecektim ama haber hızla yayıldı.)",
+        question: "Were you about to say something? (Bir şey söylemek üzere miydin?)"
+      },
+      examples: [
+        { en: "The meeting was to take place on Monday, but it was postponed.", tr: "Toplantının pazartesi yapılması planlanmıştı ama ertelendi." },
+        { en: "She left Izmir in 1998; she was never to return.", tr: "1998'de İzmir'den ayrıldı; bir daha asla geri dönmeyecekti." },
+        { en: "The new hospital was to have opened last year, but construction was delayed.", tr: "Yeni hastanenin geçen yıl açılması planlanmıştı ama inşaat gecikti." }
+      ],
+      mistake: { wrong: "I knew that he will be late.", correct: "I knew that he would be late.", note: "Ana fiil geçmişteyse (knew, thought, said) ondan sonraki gelecek would ile anlatılır." },
+      ozet: "Geçmişten ileriye bak: tahmin → would, plan → was going to, ‘tam … üzereydi’ → was about to, resmî plan ya da kader → was to.",
+      sinyal: ["was / were going to", "was / were about to … when", "was / were to + V1", "was to have + V3", "knew / thought / said … would", "was never to (bir daha … -meyecekti)"],
+      tr: "Türkçedeki ‘-ecekti’ ve ‘-mek üzereydi’ yapılarına karşılık gelir: ‘Seni arayacaktım’ → I was going to call you; ‘Çıkmak üzereydik’ → We were about to leave; ‘Bir daha dönmeyecekti’ → She was never to return.",
+      incelik: [
+        "was going to çoğu zaman planın gerçekleşmediğini ima eder: I was going to buy it, but it was sold out.",
+        "was about to + when kalıbı ani bir kesintiyi anlatır: I was about to go to bed when the phone rang.",
+        "was to + V1 resmîdir, haber ve tarih anlatımında kullanılır; olay gerçekleşmiş de olabilir: This discovery was to change medicine forever.",
+        "was to have + V3 planın gerçekleşmediğini açıkça gösterir: He was to have given a speech, but he fell ill.",
+        "Bu yapılar dolaylı anlatımda da ortaya çıkar: will → would, am going to → was going to."
+      ],
+      hatalar: [
+        { y: "We were about leaving when the phone rang.", d: "We were about to leave when the phone rang.", n: "be about to + V1." },
+        { y: "The ceremony was to have take place in June.", d: "The ceremony was to have taken place in June.", n: "was to have + V3." }
+      ],
+      test: [
+        { s: "I ___ call you, but my phone battery died.", o: ["was going to", "will", "am about to"], c: 0, n: "Gerçekleşmeyen geçmiş plan → was going to." },
+        { s: "We were ___ leave when it started to snow.", o: ["about to", "about", "going"], c: 0, n: "be about to + V1." },
+        { s: "Nobody knew then that the young writer ___ win the Nobel Prize.", o: ["would", "will", "is going to"], c: 0, n: "Geçmişten bakılan gelecek → would." },
+        { s: "The bridge was to ___ in May, but it is still closed.", o: ["have opened", "opened", "be opening"], c: 0, n: "Gerçekleşmeyen resmî plan → was to have + V3." }
+      ],
+      ilgili: ["b2-reported-speech", "b2-future-cont-perfect", "c1-past-modals"]
     }
   ]
 };
