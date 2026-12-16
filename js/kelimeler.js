@@ -1042,7 +1042,7 @@ function advanceCard(direction = 'neutral') {
   }, direction === 'right' ? 360 : 280);
 }
 
-function handleCardAction(isKnown) {
+function handleCardAction(isKnown, fromAutoPlay = false) {
   if (isSwiping || fcIndex >= currentBatchWords.length) return;
   const card = currentBatchWords[fcIndex];
   if (!card) return;
@@ -1053,8 +1053,9 @@ function handleCardAction(isKnown) {
   const entry = updateWordDecayStatus(card.w, isKnown);
   // Kart cevabı aralıklı tekrar takvimine de yazılır: "Biliyorum" kelimeyi bir üst kutuya taşır
   // (karttaki "… gün sonra" süresi), "Bilmiyorum" ilk kutuya döndürür. Böylece tekrar zamanı gelen
-  // kelimeler yalnız testlerden değil, kartlardan da dolar.
-  updateWordLeitner(card.w, isKnown);
+  // kelimeler yalnız testlerden değil, kartlardan da dolar. Oto Akış'ın kendiliğinden geçişi bir cevap
+  // değildir; takvimi değiştirmez.
+  if (!fromAutoPlay) updateWordLeitner(card.w, isKnown);
 
   if (!isKnown) {
     learnSet.add(card.w);
@@ -1386,7 +1387,7 @@ function scheduleAutoPlayStep() {
     autoPlayTimer = setTimeout(() => {
       if (!isAutoPlayActive) return;
       if (fcIndex < currentBatchWords.length - 1) {
-        handleSwipe('right');
+        handleSwipe('right', true);
       } else {
         stopAutoPlay();
       }
@@ -1417,9 +1418,9 @@ function flipCard() {
   }
 }
 
-function handleSwipe(direction) {
+function handleSwipe(direction, fromAutoPlay = false) {
   if (isSwiping || fcIndex >= currentBatchWords.length) return;
-  handleCardAction(direction === 'right');
+  handleCardAction(direction === 'right', fromAutoPlay);
 }
 
 function showBatchComplete() {

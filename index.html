@@ -147,7 +147,7 @@
                 <div class="space-y-1.5">
                   <div class="text-[11px] font-semibold uppercase tracking-wider text-[#687885]">Çalışma Kaynağı</div>
                   <div id="fcSourceBar" class="grid grid-cols-2 gap-1.5">
-                    <button type="button" onclick="setFcSource('batch')" id="fcSource-batch" class="py-1.5 px-2.5 rounded-lg font-medium border text-center bg-[#165B68] text-white border-[#165B68]">
+                    <button type="button" onclick="setFcSource('batch'); maybeAskStartLevel()" id="fcSource-batch" class="py-1.5 px-2.5 rounded-lg font-medium border text-center bg-[#165B68] text-white border-[#165B68]">
                       20'lik Deste
                     </button>
                     <button type="button" onclick="setFcSource('learn')" id="fcSource-learn" class="py-1.5 px-2.5 rounded-lg font-medium border text-center bg-[#F7F6F2] text-[#142330] border-[#DFDBD2]">
@@ -340,7 +340,7 @@
             <p class="text-sm text-[#465866] leading-relaxed">
               Bu kurda tekrar gerektiren kelime bulunmuyor. Çalışma destesinde "Tekrar et" olarak işaretlediğiniz kelimeler burada toplanır.
             </p>
-            <button type="button" onclick="setFcSource('batch')" class="vx-btn vx-btn-primary">
+            <button type="button" onclick="setFcSource('batch'); maybeAskStartLevel()" class="vx-btn vx-btn-primary">
               Çalışma destesine dön
             </button>
           </div>
