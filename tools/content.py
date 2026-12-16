@@ -159,7 +159,7 @@ WORD_RE = re.compile(r"[A-Za-zÇĞİÖŞÜçğıöşüâîû']+")
 
 
 # IPA: ABD yazımı (l r ɝ ɚ ɛ ʌ), uzunluk işareti yok, tek söyleniş
-IPA_BAD = r'[ɫɹːɜ]|e(?!ɪ)'
+IPA_BAD = r'[ɫɹːɜ;|()~]|e(?!ɪ)'
 
 
 def check(verbose=True):
