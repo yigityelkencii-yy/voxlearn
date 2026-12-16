@@ -4,6 +4,12 @@
   python3 tools/content.py check                 -> tüm veri dosyalarını denetler (hata varsa çıkış kodu 1)
   python3 tools/content.py apply FIX.json EXTR.tsv -> bir içerik partisini uygular, sonra check çalıştırır
   python3 tools/content.py reading-add NEW.json    -> data/reading.js'e yeni okuma metinleri ekler (doğru şık ilk sırada yazılır)
+  python3 tools/content.py words-add YENI.txt      -> yeni kelimeler ekler (satır biçimi words_add açıklamasında)
+  python3 tools/content.py sw-hash                 -> sw.js'teki kelime dosyası parmak izlerini günceller
+
+Kelimeler data/words/a1.js ... c1.js dosyalarında seviye seviye durur; data/words.js bunları birleştirip
+allWords'ü kurar. Kelime dosyalarını bu araç yazar ve sw.js'teki parmak izlerini kendisi günceller; böylece
+bir yayında yalnız değişen seviye dosyası yeniden iner. Dosyayı elle düzenlersen `sw-hash` çalıştır.
 
 FIX.json  : {"kelime": {"tr": "...", "ex": "...", "cloze_sent": "...", "cloze_word": "..."}}
             Her düzeltmede "_old" alanı varsa ({"tr": "eski"}) eski değer tutmuyorsa parti reddedilir.
@@ -12,10 +18,13 @@ EXTR.tsv  : kelime<TAB>örnek cümlenin Türkçesi   (data/ex-tr.js'e yazılır;
 data/ex-tr.js her çeviriyi İngilizce cümlenin parmak iziyle (vxHash) saklar; cümle sonradan değişirse
 çeviri sitede gösterilmez ve check bunu hata olarak bildirir.
 """
-import json, re, sys, os
+import json, re, sys, os, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORDS = os.path.join(ROOT, 'data', 'words.js')
+WORDS = os.path.join(ROOT, 'data', 'words.js')          # birleştirici: seviye dosyalarından allWords kurar
+WORDS_DIR = os.path.join(ROOT, 'data', 'words')         # kelimeler seviye seviye: a1.js ... c1.js
+WORD_LEVELS = ('A1', 'A2', 'B1', 'B2', 'C1')
+SW = os.path.join(ROOT, 'sw.js')
 EXTR = os.path.join(ROOT, 'data', 'ex-tr.js')
 ENRICH = os.path.join(ROOT, 'data', 'enrich.js')
 PATTERNS = os.path.join(ROOT, 'data', 'patterns.js')
@@ -41,14 +50,55 @@ def base36(n):
 
 
 # ---------- okuma / yazma ----------
+def word_file(lvl):
+    return os.path.join(WORDS_DIR, lvl.lower() + '.js')
+
+
+def word_file_head(lvl):
+    return (f'/* VoxLearn - {lvl} kelimeleri. ÜRETİLEN DOSYA: elle değil, tools/content.py ile güncelle.\n'
+            f' * data/words.js bütün seviyeleri birleştirip allWords dizisini kurar. */\n'
+            f'(globalThis.VX_WORDS = globalThis.VX_WORDS || {{}}).{lvl} = ')
+
+
+def file_hash(path):
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()[:16]
+
+
 def load_words():
-    s = open(WORDS, encoding='utf-8').read()
-    i, j = s.index('['), s.rindex(']')
-    return s[:i], json.loads(s[i:j + 1]), s[j + 1:]
+    """Seviye dosyalarındaki bütün kelimeler, words.js'in kurduğu sırayla (alfabetik)."""
+    words = []
+    for lvl in WORD_LEVELS:
+        s = open(word_file(lvl), encoding='utf-8').read()
+        words += json.loads(s[s.index('['):s.rindex(']') + 1])
+    words.sort(key=lambda x: x['w'].lower())
+    return words
 
 
-def save_words(head, arr, tail):
-    open(WORDS, 'w', encoding='utf-8').write(head + json.dumps(arr, ensure_ascii=False) + tail)
+def save_words(words):
+    """Kelimeleri seviyelerine göre dosyalara yazar ve sw.js'teki parmak izlerini günceller.
+    Yalnız içeriği değişen seviye dosyası yeniden yazılır (kullanıcı da yalnız onu yeniden indirir)."""
+    words = sorted(words, key=lambda x: x['w'].lower())
+    for w in words:
+        if w.get('lvl') not in WORD_LEVELS:
+            sys.exit(f'kelime seviyesi tanınmıyor: {w.get("w")} {w.get("lvl")}')
+    for lvl in WORD_LEVELS:
+        text = word_file_head(lvl) + json.dumps([w for w in words if w['lvl'] == lvl], ensure_ascii=False) + ';\n'
+        path = word_file(lvl)
+        if not os.path.exists(path) or open(path, encoding='utf-8').read() != text:
+            open(path, 'w', encoding='utf-8').write(text)
+    update_sw_hashes()
+
+
+# sw.js VERSIONED_ASSETS satırları: './data/words/a1.js': '<parmak izi>' ve './data/ex-tr.js': '...'
+SW_HASH_RE = re.compile(r"('\./(data/words/(?:a1|a2|b1|b2|c1)\.js|data/ex-tr\.js)': ')([0-9a-f]*)(')")
+VERSIONED_FILES = [f'data/words/{l.lower()}.js' for l in WORD_LEVELS] + ['data/ex-tr.js']
+
+
+def update_sw_hashes():
+    s = open(SW, encoding='utf-8').read()
+    t = SW_HASH_RE.sub(lambda m: m.group(1) + file_hash(os.path.join(ROOT, m.group(2))) + m.group(4), s)
+    if t != s:
+        open(SW, 'w', encoding='utf-8').write(t)
 
 
 EXTR_HEAD = '''/* VoxLearn - kelime kartı örnek cümlelerinin Türkçe çevirileri.
@@ -89,6 +139,7 @@ def save_extr(d, order):
         if w in d:
             lines.append(json.dumps(w, ensure_ascii=False) + ': ' + json.dumps(d[w], ensure_ascii=False))
     open(EXTR, 'w', encoding='utf-8').write(EXTR_HEAD + ',\n'.join(lines) + '\n' + EXTR_TAIL)
+    update_sw_hashes()
 
 
 def enrich_keys():
@@ -108,12 +159,12 @@ WORD_RE = re.compile(r"[A-Za-zÇĞİÖŞÜçğıöşüâîû']+")
 
 
 # IPA: ABD yazımı (l r ɝ ɚ ɛ ʌ), uzunluk işareti yok, tek söyleniş
-IPA_BAD = r'[ɫɹːɜ]|e(?!ɪ)'
+IPA_BAD = r'[ɫɹːɜ;|()~]|e(?!ɪ)'
 
 
 def check(verbose=True):
     errors, warns = [], []
-    _, words, _ = load_words()
+    words = load_words()
     by = {}
     for w in words:
         k = w.get('w')
@@ -133,6 +184,22 @@ def check(verbose=True):
         ipa = w.get('ipa', '')
         if ipa and (not re.fullmatch(r'/[^/,]+/', ipa) or re.search(IPA_BAD, ipa)):
             errors.append(f'words: "{k}" ipa ABD yazımına uymuyor (tek /.../; ɫ ɹ ː ɜ e yok): {ipa}')
+
+    for lvl in WORD_LEVELS:
+        path = word_file(lvl)
+        s = open(path, encoding='utf-8').read()
+        if not s.startswith(word_file_head(lvl)) or not s.endswith('];\n'):
+            errors.append(f'words: {os.path.relpath(path, ROOT)} başı ya da sonu bozuk (elle düzenlendi mi?)')
+        for w in json.loads(s[s.index('['):s.rindex(']') + 1]):
+            if w.get('lvl') != lvl:
+                errors.append(f'words: "{w.get("w")}" {lvl} dosyasında ama seviyesi {w.get("lvl")}')
+    sw = open(SW, encoding='utf-8').read()
+    found = {m.group(2): m.group(3) for m in SW_HASH_RE.finditer(sw)}
+    for rel in VERSIONED_FILES:
+        if rel not in found:
+            errors.append(f'sw.js: {rel} parmak izi satırı yok')
+        elif found[rel] != file_hash(os.path.join(ROOT, rel)):
+            errors.append(f'sw.js: {rel} parmak izi eski; `python3 tools/content.py sw-hash` çalıştır')
 
     ek = enrich_keys()
     for k in ek:
@@ -315,7 +382,7 @@ def check(verbose=True):
 
 # ---------- parti uygulama ----------
 def apply(fix_path, extr_path):
-    head, words, tail = load_words()
+    words = load_words()
     by = {w['w']: w for w in words}
     fixes = json.load(open(fix_path, encoding='utf-8')) if fix_path and fix_path != '-' else {}
     for k, f in fixes.items():
@@ -352,7 +419,7 @@ def apply(fix_path, extr_path):
             extr[k] = [vx_hash(by[k]['ex']), t.strip()]
             added += 1
     # düzeltilen cümlelerin eski çevirilerini tazele (aynı metin kalırsa hash güncellenmez -> check yakalar)
-    save_words(head, words, tail)
+    save_words(words)
     save_extr(extr, [w['w'] for w in words])
     print(f'{len(fixes)} düzeltme, {added} çeviri yazıldı')
     errors, _ = check()
@@ -413,7 +480,7 @@ def words_add(new_path):
     """Yeni kelimeler. Satır biçimi (| ile ayrılmış, 9 ya da 10 alan):
     kelime | pos | seviye | tr | örnek (*hedef* işaretli) | örnek çevirisi | colloc | syn | ipa | aile (v=.. n=..)
     Hedef kelime örnekte *...* arasına yazılır; cloze_sent / cloze_word bundan üretilir."""
-    head, words, tail = load_words()
+    words = load_words()
     have = {w['w'].lower() for w in words}
     extr = load_extr()
     new = []
@@ -456,8 +523,7 @@ def words_add(new_path):
         new.append(entry)
         extr[w] = [vx_hash(entry['ex']), extr_t]
     words.extend(new)
-    words.sort(key=lambda x: x['w'].lower())
-    save_words(head, words, tail)
+    save_words(words)
     save_extr(extr, [w['w'] for w in words])
     print(f'words-add: {len(new)} kelime eklendi, toplam {len(words)}')
     errors, _ = check()
@@ -472,6 +538,9 @@ if __name__ == '__main__':
     if len(sys.argv) >= 2 and sys.argv[1] == 'check':
         e, _ = check()
         sys.exit(1 if e else 0)
+    if len(sys.argv) == 2 and sys.argv[1] == 'sw-hash':
+        update_sw_hashes()
+        sys.exit(0)
     if len(sys.argv) == 4 and sys.argv[1] == 'apply':
         apply(sys.argv[2], sys.argv[3])
     print(__doc__)
