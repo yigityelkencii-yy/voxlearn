@@ -486,7 +486,7 @@ const GRAMMAR_PRODUCE = {
     ]
   },
   "c1-advanced-relatives": {
-    hedef: [{ re: String.raw`\b(in|on|at|by|for|with|to|from|under|about|through|during|of|without|against|between|among)\s+(which|whom)\b|\b(most|some|many|all|none|both|each|several|few|half|one|neither|either|majority|much|any)\s+of\s+(which|whom)\b|\bwhereby\b|,\s*which\b|\bwhose\s+[a-z]+`, ad: "in which / most of whom / whereby / whose" }],
+    hedef: [{ re: String.raw`\b(in|on|at|by|for|with|to|from|under|about|through|during|of|without|against|between|among)\s+(which|whom)\b|\b(most|some|many|all|none|both|each|several|few|half|one|neither|either|majority|much|any)\s+of\s+(which|whom)\b|\bwhereby\b|,\s*which\b|[a-z,]\s+whose\s+[a-z]+`, ad: "in which / most of whom / whereby / whose" }],
     ceviri: [
       { tr: "Çalışmaya 200 öğrenci katıldı, bunların çoğu birinci sınıftaydı.", en: ["The study involved 200 students, most of whom were in their first year.", "200 students took part in the study, most of whom were in their first year.", "The study included 200 students, most of whom were in their first year.", "200 students participated in the study, most of whom were in their first year.", "Two hundred students took part in the study, most of whom were in their first year."] },
       { tr: "Konuştuğum kişi çok yardımseverdi. (edat başta)", en: ["The person to whom I spoke was very helpful.", "The person with whom I spoke was very helpful.", "The person to whom I talked was very helpful.", "The person with whom I talked was very helpful."] },
@@ -494,7 +494,7 @@ const GRAMMAR_PRODUCE = {
     ]
   },
   "c1-advanced-concession": {
-    hedef: [{ re: String.raw`\balbeit\b|^\s*much as\b|^\s*\w+\s+(as|though)\s+(i|you|he|she|it|we|they|the|this|that|my|his|her|our|their)\b|\bhowever\s+(?!(?:i|you|he|she|it|we|they|the|this|that|there)\b)[a-z]+\s+(i|you|he|she|it|we|they|the|this|that|my|his|her|our|their)\b|\bnotwithstanding\b|^\s*(while|whilst)\s+(i|you|he|she|it|we|they|the|this|that|there|some|many|most)\b`, ad: "albeit / Tired as she was / However hard / While …" }],
+    hedef: [{ re: String.raw`\balbeit\b|^\s*much as\b|^\s*\w+\s+(as|though)\s+(i|you|he|she|it|we|they|the|this|that|my|his|her|our|their)\b|\bhowever\s+(?!(?:i|you|he|she|it|we|they|the|this|that|there)\b)[a-z]+\s+(i|you|he|she|it|we|they|the|this|that|my|his|her|our|their)\b|\bnotwithstanding\b|^\s*(while|whilst)\s+(i|you|he|she|we|they|some|many|most)\s+(may\s+|do\s+|can\s+|fully\s+|certainly\s+)?(understand|agree|accept|appreciate|admit|acknowledge|respect|recogni[sz]e|see|know|like|love|believe|sympathi[sz]e|value|realise|realize)\b|^\s*(while|whilst)\s+(it\s+is|it['’]s|there\s+is|there['’]s|this\s+is|that\s+is)\s+(true|possible|clear|understandable|undeniable|likely|no doubt|a fact)\b|^\s*(while|whilst)\s+[^,]{1,60}\bmay\b`, ad: "albeit / Tired as she was / However hard / While …" }],
     ceviri: [
       { tr: "Yorgun olmasına rağmen çalışmaya devam etti. (kadın, ‘as’ ile)", en: ["Tired as she was, she kept working.", "Tired as she was, she continued working.", "Tired as she was, she continued to work.", "Tired though she was, she kept working.", "Tired as she was, she kept on working."] },
       { tr: "Ne kadar çok çalıştıysa da sınavı geçemedi. (erkek)", en: ["However hard he studied, he couldn't pass the exam.", "However hard he studied, he could not pass the exam.", "However hard he studied, he didn't pass the exam.", "However hard he studied, he did not pass the exam.", "However hard he studied, he failed the exam.", "However much he studied, he couldn't pass the exam.", "However hard he worked, he couldn't pass the exam."] },
@@ -502,7 +502,7 @@ const GRAMMAR_PRODUCE = {
     ]
   },
   "c1-future-in-the-past": {
-    hedef: [{ re: String.raw`\b(was|were|wasn't|weren't)\s+(not\s+|never\s+|just\s+)?(going to|about to|to have|to)\s+\w+|\b(knew|thought|said|believed|expected|hoped|realised|realized|promised)\s+(that\s+)?[\w'’ ]{1,40}?(\bwould\b|['’]d\b)`, ad: "was going to / was about to / was to / knew … would" }],
+    hedef: [{ re: String.raw`\b(was|were|wasn't|weren't)\s+(not\s+|never\s+|just\s+)?(going to|about to|to have|to)\s+\w+|\b(knew|thought|said|believed|expected|hoped|realised|realized|promised)\s+(that\s+)?[\w'’ ]{1,40}?(\bwould\b|['’]d\s+(?:(?:already|just|never|always|also|still|really|probably|soon|definitely|certainly|only|ever)\s+)?(?!(?:already|just|never|always|also|still|really|probably|soon|definitely|certainly|only|ever|been|had|better|{V3only}|[a-z]*[^e\W]ed)\b)[a-z]+)`, ad: "was going to / was about to / was to / knew … would" }],
     ceviri: [
       { tr: "Seni arayacaktım ama unuttum.", en: ["I was going to call you, but I forgot.", "I was going to call you but I forgot.", "I was going to phone you, but I forgot.", "I was going to ring you, but I forgot."] },
       { tr: "Evden çıkmak üzereydik ki telefon çaldı.", en: ["We were about to leave the house when the phone rang.", "We were about to leave home when the phone rang.", "We were about to leave when the phone rang.", "We were just about to leave the house when the phone rang."] },

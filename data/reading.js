@@ -807,7 +807,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "B",
-        "explanation": "'The journey takes about thirty minutes.'"
+        "explanation": "'The journey takes about thirty minutes.' Beş dakika evden durağa gitme süresidir; otobüs yolculuğu yaklaşık otuz dakika sürer."
       },
       {
         "id": 3,
@@ -831,7 +831,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "C",
-        "explanation": "'In winter, the bus is sometimes late because of the snow.'"
+        "explanation": "'In winter, the bus is sometimes late because of the snow.' Metin gecikmenin nedenini kışın yağan kar olarak veriyor; Deniz'in ya da şoförün bir payı yok."
       }
     ]
   },
@@ -889,7 +889,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "A",
-        "explanation": "'She is knitting a green scarf for me.' Krep yapan baba, gazete okuyan anne."
+        "explanation": "'She is knitting a green scarf for me.' Büyükanne atkı örüyor; krep yapan baba, gazete okuyan annedir."
       },
       {
         "id": 3,
@@ -1603,7 +1603,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "D",
-        "explanation": "'I got lost on the huge campus and arrived late for my maths lecture.'"
+        "explanation": "'I got lost on the huge campus and arrived late for my maths lecture.' Derse geç kalmasının nedeni otobüs ya da sınıf değişikliği değil, büyük kampüste kaybolmasıdır."
       },
       {
         "id": 2,
@@ -1627,7 +1627,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "C",
-        "explanation": "'I joined the hiking club because I love nature.'"
+        "explanation": "'I joined the hiking club because I love nature.' Yazar doğa yürüyüşü kulübüne katıldı ve gerekçesi doğayı sevmesidir."
       },
       {
         "id": 3,
@@ -1651,7 +1651,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "A",
-        "explanation": "'after we cooked dinner together on Wednesday, we became good friends.'"
+        "explanation": "'after we cooked dinner together on Wednesday, we became good friends.' Çarşamba günü birlikte akşam yemeği pişirdikten sonra iyi arkadaş oldular."
       },
       {
         "id": 4,
@@ -1709,7 +1709,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "C",
-        "explanation": "'She was on the metro on her way to work when she suddenly realised that her phone was not in her bag.'"
+        "explanation": "'She was on the metro on her way to work when she suddenly realised that her phone was not in her bag.' Telefonunun çantasında olmadığını işe giderken metrodayken fark etti."
       },
       {
         "id": 2,
@@ -1781,7 +1781,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "C",
-        "explanation": "'Zeynep was so grateful that she bought cakes...' Grateful, minnettar demektir."
+        "explanation": "'Zeynep was so grateful that she bought cakes...' Grateful minnettar demektir; pasta almasının nedeni minnettarlığıdır."
       }
     ]
   },
@@ -1863,7 +1863,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "D",
-        "explanation": "'We didn't fly in a balloon because it was too expensive for us.'"
+        "explanation": "'We didn't fly in a balloon because it was too expensive for us.' Balona binmemelerinin nedeni hava ya da korku değil, fiyatın onlar için çok yüksek olmasıdır."
       },
       {
         "id": 4,
@@ -1887,7 +1887,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "D",
-        "explanation": "'The tunnels were narrow and dark, so it was a bit scary.'"
+        "explanation": "'The tunnels were narrow and dark, so it was a bit scary.' Yeraltı şehri, tünelleri dar ve karanlık olduğu için biraz korkutucuydu."
       }
     ]
   },
@@ -1921,7 +1921,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "C",
-        "explanation": "'Short, regular study sessions are usually better than one very long session.'"
+        "explanation": "'Short, regular study sessions are usually better than one very long session.' Metne göre kısa ve düzenli çalışma oturumları, tek bir çok uzun oturumdan genellikle daha iyidir."
       },
       {
         "id": 2,
@@ -1945,7 +1945,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "A",
-        "explanation": "Kendini test etmek 'more useful than reading the same page again and again'."
+        "explanation": "Metne göre kendini test etmek 'more useful than reading the same page again and again', yani aynı sayfayı tekrar tekrar okumaktan daha yararlıdır."
       },
       {
         "id": 3,
@@ -1993,7 +1993,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "C",
-        "explanation": "'If you stay up all night, you will feel tired and it will be harder to remember things in the exam.'"
+        "explanation": "'If you stay up all night, you will feel tired and it will be harder to remember things in the exam.' Bütün gece uyanık kalırsan yorgun olursun ve sınavda bilgileri hatırlamak zorlaşır."
       }
     ]
   },
@@ -3101,7 +3101,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "B",
-        "explanation": "'where the mild, rainy climate is ideal for tea plants.'"
+        "explanation": "'where the mild, rainy climate is ideal for tea plants.' Rize'nin çay için uygun olmasının nedeni ılıman ve yağışlı iklimidir."
       },
       {
         "id": 2,
@@ -3173,7 +3173,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "D",
-        "explanation": "'small, tulip-shaped glasses, which allow people to see its deep red colour.'"
+        "explanation": "'small, tulip-shaped glasses, which allow people to see its deep red colour.' İnce belli bardaklar çayın koyu kırmızı rengini görmeyi sağlar; çayı saatlerce sıcak tutmaktan söz edilmiyor."
       },
       {
         "id": 5,
@@ -3303,7 +3303,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "D",
-        "explanation": "'We also get some water from food, especially fruit, vegetables and soup.'"
+        "explanation": "'We also get some water from food, especially fruit, vegetables and soup.' İçeceklerin yanında suyun bir kısmını da yiyeceklerden, özellikle meyve, sebze ve çorbadan alırız."
       },
       {
         "id": 5,
@@ -3385,7 +3385,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "A",
-        "explanation": "'They are more likely to see a mistake as useful information about what to practise next.'"
+        "explanation": "'They are more likely to see a mistake as useful information about what to practise next.' Gelişim zihniyetine sahip öğrenciler hatayı, bir sonra neyi çalışacaklarını gösteren yararlı bir bilgi olarak görür."
       },
       {
         "id": 3,
@@ -3409,7 +3409,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "B",
-        "explanation": "'many teachers started praising effort instead of talent.'"
+        "explanation": "'many teachers started praising effort instead of talent.' Dweck'in fikirleri okullarda yaygınlaşınca birçok öğretmen yetenek yerine çabayı övmeye başladı."
       },
       {
         "id": 4,
@@ -3433,7 +3433,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "C",
-        "explanation": "Büyük çalışmalar ortalama etkinin küçük olduğunu, zorlanan öğrencilere ise daha çok yardımcı olduğunu gösteriyor."
+        "explanation": "Büyük çalışmalar ortalama etkinin küçük olduğunu, zorlanan öğrencilere ise daha çok yardımcı olabileceğini gösteriyor."
       },
       {
         "id": 5,
@@ -4565,7 +4565,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "D",
-        "explanation": "'This approach, known as citizen science, invites members of the public to collect or analyse data.'"
+        "explanation": "'This approach, known as citizen science, invites members of the public to collect or analyse data.' Vatandaş bilimi, halkın veri toplamasına ya da verileri incelemesine dayanan araştırma yaklaşımıdır."
       },
       {
         "id": 2,
@@ -4719,7 +4719,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "A",
-        "explanation": "'In wealthier countries, however, a considerable part of the waste happens at home.'"
+        "explanation": "'In wealthier countries, however, a considerable part of the waste happens at home.' Varlıklı ülkelerde israfın önemli bir kısmı evlerde, yani tüketici aşamasında oluşur."
       },
       {
         "id": 3,
@@ -4767,7 +4767,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "B",
-        "explanation": "'when food rots in landfills, it releases methane, a powerful greenhouse gas.'"
+        "explanation": "'when food rots in landfills, it releases methane, a powerful greenhouse gas.' Çöp sahalarında çürüyen yiyecekler güçlü bir sera gazı olan metan salar."
       },
       {
         "id": 5,
@@ -4897,7 +4897,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "B",
-        "explanation": "'Some workers report feeling pressured to accept every job in order to keep their ratings high.'"
+        "explanation": "'Some workers report feeling pressured to accept every job in order to keep their ratings high.' Bazı çalışanlar puanlarını yüksek tutmak için her işi kabul etmek zorunda hissettiklerini söylüyor."
       },
       {
         "id": 5,
@@ -5875,7 +5875,7 @@ const READING_PRESETS = [
     "shortTitle": "C1 • Tekrarlanabilirlik Krizi",
     "levelBadge": "C1 • İleri Düzey (Advanced Academic)",
     "title": "Science and the Replication Crisis",
-    "text": "Replication, the repetition of a study to see whether its results hold, is often described as a cornerstone of the scientific method. It was therefore unsettling when, in 2015, a large collaboration of researchers attempted to reproduce one hundred studies published in leading psychology journals and found that considerably fewer than half yielded statistically significant results the second time. Similar concerns have since been raised in fields ranging from economics to biomedical research, giving rise to what is now widely called the replication crisis. The causes are less a matter of fraud than of incentives. Journals have traditionally favoured novel, positive findings, so studies that find nothing are less likely to be published, a tendency known as publication bias. Researchers under pressure to publish may, often unconsciously, analyse their data in several ways until a significant result emerges, and small samples make such chance findings more likely. Crucially, a failed replication does not prove that the original finding was false; it may reflect differences in participants or methods. Nevertheless, the scale of the problem has prompted reforms. Many researchers now pre-register their hypotheses and analysis plans before collecting data, some journals agree to publish studies on the basis of their design rather than their results, and sharing data openly has become increasingly common. Paradoxically, the crisis may ultimately strengthen science, since it reflects the self-correcting scrutiny that distinguishes science from other ways of knowing.",
+    "text": "Replication, the repetition of a study to see whether its results hold, is often described as a cornerstone of the scientific method. It was therefore unsettling when, in 2015, a large collaboration of researchers attempted to reproduce one hundred studies published in leading psychology journals and found that considerably fewer than half yielded statistically significant results the second time. Similar concerns have since been raised in fields ranging from economics to biomedical research, giving rise to what is now widely called the replication crisis. The causes are less a matter of fraud than of incentives. Journals have traditionally favoured novel, positive findings, so studies that find nothing are less likely to be published, a tendency known as publication bias. Researchers under pressure to publish may, often unconsciously, analyse their data in several ways until a significant result emerges, which raises the risk of false positives. Small samples add a separate problem: they reduce statistical power, so the significant results they do produce are less reliable. Crucially, a failed replication does not prove that the original finding was false; it may reflect differences in participants or methods. Nevertheless, the scale of the problem has prompted reforms. Many researchers now pre-register their hypotheses and analysis plans before collecting data, some journals agree to publish studies on the basis of their design rather than their results, and sharing data openly has become increasingly common. Paradoxically, the crisis may ultimately strengthen science, since it reflects the self-correcting scrutiny that distinguishes science from other ways of knowing.",
     "questions": [
       {
         "id": 1,
@@ -5923,7 +5923,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "A",
-        "explanation": "'The causes are less a matter of fraud than of incentives.'"
+        "explanation": "'The causes are less a matter of fraud than of incentives.' Metne göre sorunun asıl kaynağı sahtekârlık değil, araştırma ve yayın sistemindeki teşviklerdir."
       },
       {
         "id": 3,
@@ -5971,7 +5971,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "A",
-        "explanation": "'a failed replication does not prove that the original finding was false; it may reflect differences in participants or methods.'"
+        "explanation": "'a failed replication does not prove that the original finding was false; it may reflect differences in participants or methods.' Başarısız bir tekrar, ilk bulgunun yanlış olduğunu kanıtlamaz; fark katılımcılardan ya da yöntemlerden kaynaklanabilir."
       },
       {
         "id": 5,
@@ -6337,7 +6337,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "B",
-        "explanation": "'we judge outcomes relative to a reference point, typically our current situation, rather than in terms of total wealth.'"
+        "explanation": "'we judge outcomes relative to a reference point, typically our current situation, rather than in terms of total wealth.' İnsanlar sonuçları toplam servetlerine göre değil, genellikle mevcut durumları olan bir referans noktasına göre değerlendirir."
       },
       {
         "id": 4,
