@@ -3528,7 +3528,7 @@ function renderScrambleContainers() {
 
       if (status === 'wrong') {
         return `
-          <button type="button" onclick="handleScrambleSlotClick(${idx})" class="h-11 px-3.5 py-1.5 rounded-xl border-2 border-[#165B68] bg-[#E5F0F2] text-[#9E3F2E] font-medium text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-rose-950/50 active:scale-95 transition hover:bg-[#165B68] text-white animate-pulse">
+          <button type="button" onclick="handleScrambleSlotClick(${idx})" class="h-11 px-3.5 py-1.5 rounded-xl border-2 border-[#165B68] bg-[#E5F0F2] text-[#9E3F2E] font-medium text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-rose-950/50 active:scale-95 transition hover:bg-[#E5F0F2] animate-pulse">
             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#C45742]/40 text-[#142330] font-bold">${idx + 1}</span>
             <span>${escapeHtmlAttr(w)}</span>
             <span class="text-[10px] opacity-80"><span class="vx-ic vx-ic-close" aria-hidden="true"></span></span>
