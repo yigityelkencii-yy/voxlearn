@@ -124,6 +124,18 @@ function openLearnWords() {
   switchTab('flashcards', true);
   setFcSource('batch', false);
   updateActiveModeButton('flashcards');
+  maybeAskStartLevel();
+}
+// İlk kez kart açan birine seviyesini sor: varsayılan "Tümü" yeni başlayana ilk turda C1 kelimeler getirir.
+// Yalnız bir kez sorulur; daha önce çalışmış ya da seviye seçmiş birine hiç gösterilmez.
+const STORAGE_LEVEL_ASKED_KEY = 'voxlearn_level_asked_v1';
+function maybeAskStartLevel() {
+  try {
+    if (localStorage.getItem(STORAGE_LEVEL_ASKED_KEY)) return;
+    localStorage.setItem(STORAGE_LEVEL_ASKED_KEY, '1');
+  } catch (e) { return; }
+  const isNewLearner = activeLevelFilter === 'ALL' && knownSet.size === 0 && learnSet.size === 0;
+  if (isNewLearner) openLevelPickerModal(true);
 }
 function openPracticeSection() { selectMode('cloze'); }
 function openLibrarySection() { openPureDictionary(); }
@@ -144,9 +156,16 @@ function openQuickDictSearch() {
   if (inp) setTimeout(() => { inp.focus({ preventScroll: true }); inp.select(); }, 60);
 }
 
-function openLevelPickerModal() {
+function openLevelPickerModal(firstTime) {
   const m = document.getElementById('levelPickerModal');
-  if (m) m.classList.remove('hidden');
+  if (!m) return;
+  const title = document.getElementById('levelPickerTitle');
+  const desc = document.getElementById('levelPickerDesc');
+  if (title) title.textContent = firstTime ? 'Hangi seviyeden başlayalım?' : 'Çalışma Kuru Seçimi';
+  if (desc) desc.textContent = firstTime
+    ? 'Kartlar seçtiğin seviyeden gelir. Emin değilsen aşağıdaki 10 soruluk testi çöz. Seviyeni sonra kartların üstündeki Kur şeridinden değiştirebilirsin.'
+    : 'Kelime kartları, testler ve sözlük için hedef havuzu seçin.';
+  m.classList.remove('hidden');
 }
 function closeLevelPickerModal() {
   const m = document.getElementById('levelPickerModal');

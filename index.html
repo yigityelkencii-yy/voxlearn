@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="VoxLearn">
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script>try{var t=localStorage.getItem('voxlearn_ui_theme_v1');if(t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.vxTheme='dark';}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -560,7 +561,7 @@
       <div id="quizQuestionBox" class="p-6 sm:p-7 rounded-3xl border border-[#DFDBD2] text-center space-y-4 shadow-sm">
         <div class="flex justify-between items-center text-xs">
           <span id="quizLvlBadge" class="px-2.5 py-0.5 rounded-lg bg-[#FAEEEC] text-[#9E3F2E] font-bold border border-[#E8C2B9] font-mono">B1</span>
-          <button onclick="speakQuizWord()" class="p-2 rounded-xl bg-[#F7F6F2] hover:bg-[#165B68] text-white text-[#687885] hover:text-[#142330] border border-[#DFDBD2] transition cursor-pointer">
+          <button onclick="speakQuizWord()" class="p-2 rounded-xl bg-[#F7F6F2] hover:bg-[#E3DFD5] text-[#687885] hover:text-[#142330] border border-[#DFDBD2] transition cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
           </button>
         </div>
@@ -992,7 +993,7 @@
           <button onclick="closeExamScorecardModal()" class="w-full sm:w-1/3 py-2.5 rounded-xl bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#465866] font-medium text-xs transition border border-[#DFDBD2]">
             Kapat <span class="vx-ic vx-ic-close" aria-hidden="true"></span>
           </button>
-          <button onclick="closeExamScorecardModal(); toggleMistakeVaultModal();" class="w-full sm:w-1/3 py-2.5 rounded-xl bg-[#E5F0F2] hover:bg-[#0F4550] border border-[#BBD6DC] text-[#9E3F2E] hover:text-[#142330] font-medium text-xs transition flex items-center justify-center gap-1.5 active:scale-95 shadow-sm">
+          <button onclick="closeExamScorecardModal(); toggleMistakeVaultModal();" class="w-full sm:w-1/3 py-2.5 rounded-xl bg-[#E5F0F2] hover:bg-[#E5F0F2] border border-[#BBD6DC] text-[#9E3F2E] font-medium text-xs transition flex items-center justify-center gap-1.5 active:scale-95 shadow-sm">
             <span></span> <span>Hataları Telafi Et</span>
           </button>
           <button onclick="restartMockExam()" class="w-full sm:w-1/3 py-2.5 rounded-xl bg-[#165B68] hover:bg-[#0F4550] text-white font-bold text-xs transition border border-[#165B68] shadow-xs shadow-rose-950/50">
@@ -1283,7 +1284,7 @@
             <span></span> <span>Özel Terim Arama:</span>
           </div>
           <div class="flex items-center gap-2">
-            <a id="rModalTurengLink" href="#" target="_blank" class="flex-1 py-1.5 px-2 rounded-lg bg-[#E5F0F2] hover:bg-[#0F4550] text-[#9E3F2E] text-[11px] font-medium border border-[#BBD6DC] text-center transition">
+            <a id="rModalTurengLink" href="#" target="_blank" class="flex-1 py-1.5 px-2 rounded-lg bg-[#E5F0F2] hover:bg-[#E5F0F2] text-[#9E3F2E] text-[11px] font-medium border border-[#BBD6DC] text-center transition">
               Tureng'de Gör ↗
             </a>
             <a id="rModalGTranslateLink" href="#" target="_blank" class="flex-1 py-1.5 px-2 rounded-lg bg-[#ECE9E1] hover:bg-[#E3DFD5] text-[#142330] text-[11px] font-medium border border-[#DFDBD2] text-center transition">
@@ -2351,8 +2352,8 @@
         <div class="bg-white border border-[#DFDBD2] rounded-2xl max-w-md w-full p-5 space-y-4 shadow-sm relative z-10 text-left">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-base font-bold text-[#142330]">Çalışma Kuru Seçimi</h3>
-              <p class="text-xs text-[#687885]">Kelime kartları, testler ve sözlük için hedef havuzu seçin.</p>
+              <h3 id="levelPickerTitle" class="text-base font-bold text-[#142330]">Çalışma Kuru Seçimi</h3>
+              <p id="levelPickerDesc" class="text-xs text-[#687885]">Kelime kartları, testler ve sözlük için hedef havuzu seçin.</p>
             </div>
             <button type="button" onclick="closeLevelPickerModal()" class="p-1.5 rounded-lg text-[#687885] hover:text-[#142330] hover:bg-[#ECE9E1] text-sm" aria-label="Kapat"><span class="vx-ic vx-ic-close" aria-hidden="true"></span></button>
           </div>
@@ -2439,7 +2440,7 @@
                 <span>✓ Basit Boşluk Doldurma</span>
               </div>
             </div>
-            <button type="button" onclick="selectLearnerTrack('beginner')" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#EAF5F0] hover:bg-[#1B6B4A] border border-[#B5DEC9] text-[#1B6B4A] font-semibold text-xs shrink-0 transition active:scale-95">
+            <button type="button" onclick="selectLearnerTrack('beginner')" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#EAF5F0] hover:bg-[#E3DFD5] border border-[#B5DEC9] text-[#1B6B4A] font-semibold text-xs shrink-0 transition active:scale-95">
               Bu Rotayı Seç
             </button>
           </div>
@@ -2483,7 +2484,7 @@
                 <span>✓ Muafiyet Deneme Sınavı</span>
               </div>
             </div>
-            <button type="button" onclick="selectLearnerTrack('advanced')" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#E5F0F2] hover:bg-[#0F4550] border border-[#BBD6DC] text-[#9E3F2E] font-semibold text-xs shrink-0 transition active:scale-95">
+            <button type="button" onclick="selectLearnerTrack('advanced')" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#E5F0F2] hover:bg-[#E5F0F2] border border-[#BBD6DC] text-[#9E3F2E] font-semibold text-xs shrink-0 transition active:scale-95">
               Bu Rotayı Seç
             </button>
           </div>
@@ -2667,7 +2668,7 @@
           Bu rehberi istediğin zaman <strong class="text-[#465866]">Mod</strong> menüsünün altındaki <strong class="text-[#465866]">? Rehber</strong> butonundan tekrar açabilirsin.
         </span>
         <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
-          <button type="button" onclick="closeWelcomeGuideModal(); openLearnerTrackModal();" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#E5F0F2] hover:bg-[#165B68] text-white border border-[#BBD6DC] text-[#9E3F2E] font-medium text-xs sm:text-sm shrink-0 flex items-center justify-center gap-1.5 transition">
+          <button type="button" onclick="closeWelcomeGuideModal(); openLearnerTrackModal();" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#E5F0F2] hover:bg-[#E5F0F2] border border-[#BBD6DC] text-[#9E3F2E] font-medium text-xs sm:text-sm shrink-0 flex items-center justify-center gap-1.5 transition">
             <span></span> Seviyemi Belirle
           </button>
           <button type="button" onclick="closeWelcomeGuideModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl btn-primary-glow text-white font-semibold text-xs sm:text-sm shrink-0">
