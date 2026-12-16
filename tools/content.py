@@ -107,6 +107,10 @@ TR_UPPER_OK = re.compile(r'^[\"“\'‘(¿¡0-9A-ZÇĞİÖŞÜÂÎÛ]')
 WORD_RE = re.compile(r"[A-Za-zÇĞİÖŞÜçğıöşüâîû']+")
 
 
+# IPA: ABD yazımı (l r ɝ ɚ ɛ ʌ), uzunluk işareti yok, tek söyleniş
+IPA_BAD = r'[ɫɹːɜ]|e(?!ɪ)'
+
+
 def check(verbose=True):
     errors, warns = [], []
     _, words, _ = load_words()
@@ -126,6 +130,9 @@ def check(verbose=True):
             warns.append(f'words: "{k}" cloze_sent + cloze_word örnek cümleyi vermiyor')
         if '  ' in ex or ex != ex.strip():
             errors.append(f'words: "{k}" örnek cümlede fazla boşluk')
+        ipa = w.get('ipa', '')
+        if ipa and (not re.fullmatch(r'/[^/,]+/', ipa) or re.search(IPA_BAD, ipa)):
+            errors.append(f'words: "{k}" ipa ABD yazımına uymuyor (tek /.../; ɫ ɹ ː ɜ e yok): {ipa}')
 
     ek = enrich_keys()
     for k in ek:
@@ -425,8 +432,8 @@ def words_add(new_path):
             sys.exit(f'satır {ln}: pos tanınmıyor: {pos}')
         if lvl not in ('A1', 'A2', 'B1', 'B2', 'C1'):
             sys.exit(f'satır {ln}: seviye: {lvl}')
-        if not (ipa.startswith('/') and ipa.endswith('/') and len(ipa) > 3):
-            sys.exit(f'satır {ln}: ipa: {ipa}')
+        if not (re.fullmatch(r'/[^/,]+/', ipa) and len(ipa) > 3) or re.search(IPA_BAD, ipa):
+            sys.exit(f'satır {ln}: ipa ABD yazımında tek söyleniş olmalı (ɫ ɹ ː ɜ e yok): {ipa}')
         m = re.fullmatch(r'([^*]*)\*([^*]+)\*([^*]*)', ex)
         if not m:
             sys.exit(f'satır {ln}: örnekte tam bir *hedef* olmalı: {ex}')
