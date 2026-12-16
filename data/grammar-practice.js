@@ -475,6 +475,8 @@ const GRAMMAR_PRODUCE = {
       { re: String.raw`\b(so|neither|nor)\s+(do|does|did|am|is|are|was|were|have|has|had|can|could|will|would|should)\s+(i|you|he|she|it|we|they|my|his|her|our|their|the)\b`, ad: "so do I / neither can we" },
       { re: String.raw`\b(think|hope|believe|expect|suppose|afraid|guess)\s+(so|not)\b`, ad: "I think so / I hope not" },
       { re: String.raw`\b(did|do|does|done|doing)\s+so\b`, ad: "do so" },
+      { re: String.raw`\b(but|and|or|so|though|although)\s+(i|you|he|she|it|we|they|[a-z]+)\s+(will|would|can|could|should|must|might|may|have|has|had|do|does|did|am|is|are|was|were)(\s+not|n['’]t)?\s*[.!?]*\s*$`, ad: "yardımcı fiilde durma: …, but I will." },
+      { re: String.raw`\b(had|have|has|want|wants|wanted|need|needs|needed|like|love|hate|try|tried|going|ought|used|plan|planned|hope|hoped|mean|meant|refuse|refused|promise|promised)\s+to\s*[.!?]*\s*$`, ad: "to'da durma: …, but I had to." },
       { re: String.raw`\b(the|a|this|that|these|those|which|new|old|other|red|blue|green|black|white|small|big|large|\w+er|\w+est)\s+ones?\b`, ad: "the blue one / the cheaper ones" }
     ],
     ceviri: [
@@ -484,7 +486,7 @@ const GRAMMAR_PRODUCE = {
     ]
   },
   "c1-advanced-relatives": {
-    hedef: [{ re: String.raw`\b(in|on|at|by|for|with|to|from|under|about|through|during|of|without|against|between|among)\s+(which|whom)\b|\b(most|some|many|all|none|both|each|several|few|half|one|neither|either|majority|much|any)\s+of\s+(which|whom)\b|\bwhereby\b|,\s*which\b`, ad: "in which / most of whom / whereby" }],
+    hedef: [{ re: String.raw`\b(in|on|at|by|for|with|to|from|under|about|through|during|of|without|against|between|among)\s+(which|whom)\b|\b(most|some|many|all|none|both|each|several|few|half|one|neither|either|majority|much|any)\s+of\s+(which|whom)\b|\bwhereby\b|,\s*which\b|\bwhose\s+[a-z]+`, ad: "in which / most of whom / whereby / whose" }],
     ceviri: [
       { tr: "Çalışmaya 200 öğrenci katıldı, bunların çoğu birinci sınıftaydı.", en: ["The study involved 200 students, most of whom were in their first year.", "200 students took part in the study, most of whom were in their first year.", "The study included 200 students, most of whom were in their first year.", "200 students participated in the study, most of whom were in their first year.", "Two hundred students took part in the study, most of whom were in their first year."] },
       { tr: "Konuştuğum kişi çok yardımseverdi. (edat başta)", en: ["The person to whom I spoke was very helpful.", "The person with whom I spoke was very helpful.", "The person to whom I talked was very helpful.", "The person with whom I talked was very helpful."] },
@@ -492,7 +494,7 @@ const GRAMMAR_PRODUCE = {
     ]
   },
   "c1-advanced-concession": {
-    hedef: [{ re: String.raw`\balbeit\b|^\s*much as\b|^\s*\w+\s+(as|though)\s+(i|you|he|she|it|we|they|the|this|that|my|his|her|our|their)\b|\bhowever\s+(hard|much|carefully|long|often|fast|many|difficult|expensive|good|bad|small|big|tired|busy|\w+ly)\s+(i|you|he|she|it|we|they|the|this|that)\b|\bnotwithstanding\b`, ad: "albeit / Tired as she was / However hard" }],
+    hedef: [{ re: String.raw`\balbeit\b|^\s*much as\b|^\s*\w+\s+(as|though)\s+(i|you|he|she|it|we|they|the|this|that|my|his|her|our|their)\b|\bhowever\s+(?!(?:i|you|he|she|it|we|they|the|this|that|there)\b)[a-z]+\s+(i|you|he|she|it|we|they|the|this|that|my|his|her|our|their)\b|\bnotwithstanding\b|^\s*(while|whilst)\s+(i|you|he|she|it|we|they|the|this|that|there|some|many|most)\b`, ad: "albeit / Tired as she was / However hard / While …" }],
     ceviri: [
       { tr: "Yorgun olmasına rağmen çalışmaya devam etti. (kadın, ‘as’ ile)", en: ["Tired as she was, she kept working.", "Tired as she was, she continued working.", "Tired as she was, she continued to work.", "Tired though she was, she kept working.", "Tired as she was, she kept on working."] },
       { tr: "Ne kadar çok çalıştıysa da sınavı geçemedi. (erkek)", en: ["However hard he studied, he couldn't pass the exam.", "However hard he studied, he could not pass the exam.", "However hard he studied, he didn't pass the exam.", "However hard he studied, he did not pass the exam.", "However hard he studied, he failed the exam.", "However much he studied, he couldn't pass the exam.", "However hard he worked, he couldn't pass the exam."] },
@@ -500,7 +502,7 @@ const GRAMMAR_PRODUCE = {
     ]
   },
   "c1-future-in-the-past": {
-    hedef: [{ re: String.raw`\b(was|were|wasn't|weren't)\s+(not\s+|never\s+|just\s+)?(going to|about to|to have|to)\s+\w+|\b(knew|thought|said|believed|expected|hoped|realised|realized|promised)\s+(that\s+)?[\w' ]{1,40}?\bwould\b`, ad: "was going to / was about to / was to / knew … would" }],
+    hedef: [{ re: String.raw`\b(was|were|wasn't|weren't)\s+(not\s+|never\s+|just\s+)?(going to|about to|to have|to)\s+\w+|\b(knew|thought|said|believed|expected|hoped|realised|realized|promised)\s+(that\s+)?[\w'’ ]{1,40}?(\bwould\b|['’]d\b)`, ad: "was going to / was about to / was to / knew … would" }],
     ceviri: [
       { tr: "Seni arayacaktım ama unuttum.", en: ["I was going to call you, but I forgot.", "I was going to call you but I forgot.", "I was going to phone you, but I forgot.", "I was going to ring you, but I forgot."] },
       { tr: "Evden çıkmak üzereydik ki telefon çaldı.", en: ["We were about to leave the house when the phone rang.", "We were about to leave home when the phone rang.", "We were about to leave when the phone rang.", "We were just about to leave the house when the phone rang."] },

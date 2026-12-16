@@ -2947,7 +2947,7 @@ const READING_PRESETS = [
     "shortTitle": "B1 • Depreme Hazırlık",
     "levelBadge": "B1 • Orta Seviye (Intermediate)",
     "title": "Being Ready for an Earthquake",
-    "text": "Turkey lies on several active fault lines, so earthquakes are a part of life in many cities. Scientists cannot predict exactly when an earthquake will happen, but people can prepare for one. Preparation starts at home. Heavy furniture such as bookcases and wardrobes should be fixed to the wall, because falling furniture causes many injuries. It is also a good idea to keep an emergency bag near the door. This bag should contain water, food that does not spoil, a torch with extra batteries, a whistle, a first aid kit, any necessary medicines and copies of important documents. Families should also agree on a meeting place outside, in case phone lines stop working. During the shaking, experts recommend 'Drop, Cover, Hold On': get down on your hands and knees, take cover under a strong table or desk, and hold on until the shaking stops. Running outside while the ground is moving is dangerous, and lifts should never be used. After the earthquake, check for the smell of gas before turning on lights or lighting a match. Being prepared does not stop an earthquake, but it can save lives.",
+    "text": "Turkey lies on several active fault lines, so earthquakes are a part of life in many cities. Scientists cannot predict exactly when an earthquake will happen, but people can prepare for one. Preparation starts at home. Heavy furniture such as bookcases and wardrobes should be fixed to the wall, because falling furniture causes many injuries. It is also a good idea to keep an emergency bag near the door. This bag should contain water, food that does not spoil, a torch with extra batteries, a whistle, a first aid kit, any necessary medicines and copies of important documents. Families should also agree on a meeting place outside, in case phone lines stop working. During the shaking, experts recommend 'Drop, Cover, Hold On': get down on your hands and knees, take cover under a strong table or desk, and hold on until the shaking stops. Running outside while the ground is moving is dangerous, and lifts should never be used. After the earthquake, do not light matches or lighters and do not touch electrical switches, even if you cannot smell gas. If you do smell gas, close the gas valve, open the windows and leave the building. Being prepared does not stop an earthquake, but it can save lives.",
     "questions": [
       {
         "id": 1,
@@ -3047,27 +3047,27 @@ const READING_PRESETS = [
       },
       {
         "id": 5,
-        "prompt": "What should you check before lighting a match after an earthquake?",
+        "prompt": "According to the text, what should you avoid after an earthquake, even if you cannot smell gas?",
         "options": [
           {
             "key": "A",
-            "text": "Whether the phone lines are working."
+            "text": "Opening the windows."
           },
           {
             "key": "B",
-            "text": "Whether the furniture is fixed to the wall."
+            "text": "Leaving the building."
           },
           {
             "key": "C",
-            "text": "Whether the emergency bag is full."
+            "text": "Checking your emergency bag."
           },
           {
             "key": "D",
-            "text": "Whether there is a smell of gas."
+            "text": "Lighting matches and touching electrical switches."
           }
         ],
         "answer": "D",
-        "explanation": "'check for the smell of gas before turning on lights or lighting a match.'"
+        "explanation": "Metin, gaz kokusu alınmasa bile kibrit ya da çakmak yakılmamasını ve elektrik düğmelerine dokunulmamasını söylüyor: 'do not light matches or lighters and do not touch electrical switches, even if you cannot smell gas.' Gaz kokusu varsa vana kapatılır, pencereler açılır ve bina terk edilir."
       }
     ]
   },
@@ -6135,7 +6135,7 @@ const READING_PRESETS = [
     "shortTitle": "C1 • Dil ve Düşünce",
     "levelBadge": "C1 • İleri Düzey (Advanced Academic)",
     "title": "Does Language Shape Thought?",
-    "text": "Do speakers of different languages think differently? The idea that language shapes thought is often associated with the linguist Benjamin Lee Whorf, who argued in the first half of the twentieth century that the categories of one's native language determine how one perceives the world. In its strong form, this hypothesis has been largely abandoned: people can clearly think about concepts for which their language has no single word, and translation, however imperfect, is possible. Yet a weaker version, which holds that language can influence certain habits of thought, has gained considerable experimental support. One frequently cited study exploited the fact that Russian, unlike English, has separate basic terms for lighter and darker blue. Russian speakers were faster at distinguishing two shades when they fell on opposite sides of this linguistic boundary, but the advantage disappeared when participants were simultaneously given a verbal task, suggesting that language was actively involved in the judgement. Similarly, speakers of some Aboriginal Australian languages, which describe location using cardinal directions rather than words like 'left' and 'right', show a remarkable ability to stay oriented. Turkish offers another intriguing case, since its grammar obliges speakers to indicate whether they witnessed a past event directly or learned of it indirectly; whether this affects how people remember the sources of information is still debated. Taken together, such findings suggest that language does not imprison thought, but it may well guide attention.",
+    "text": "Do speakers of different languages think differently? The idea that language shapes thought is often associated with the linguist Benjamin Lee Whorf, who argued in the first half of the twentieth century that the categories of one's native language determine how one perceives the world. In its strong form, this hypothesis has been largely abandoned: people can clearly think about concepts for which their language has no single word, and translation, however imperfect, is possible. Yet a weaker version, which holds that language can influence certain habits of thought, has gained considerable experimental support. One frequently cited study exploited the fact that Russian, unlike English, has separate basic terms for lighter and darker blue. Russian speakers were faster at distinguishing two shades when they fell on opposite sides of this linguistic boundary, but the advantage disappeared when participants were simultaneously given a verbal task, suggesting that language was actively involved in the judgement. Similarly, speakers of some Aboriginal Australian languages, which describe location using cardinal directions rather than words like 'left' and 'right', show a remarkable ability to stay oriented. Turkish offers another intriguing case, since its past-tense forms, such as -dı and -mış, can signal whether a speaker witnessed an event directly or learned about it indirectly; whether this affects how people remember the sources of information is still debated. Taken together, such findings suggest that language does not imprison thought, but it may well guide attention.",
     "questions": [
       {
         "id": 1,
@@ -6227,11 +6227,11 @@ const READING_PRESETS = [
           },
           {
             "key": "D",
-            "text": "Its grammar marks whether a past event was witnessed directly, and the effect of this on memory is debated."
+            "text": "Its past-tense forms can signal how a speaker learned about an event, and the effect of this on memory is debated."
           }
         ],
         "answer": "D",
-        "explanation": "Türkçede -di / -miş ayrımı zorunludur; bunun bilginin kaynağını hatırlamayı etkileyip etkilemediği ise tartışmalı."
+        "explanation": "Türkçede -dı ve -mış biçimleri konuşanın olayı doğrudan mı gördüğünü yoksa dolaylı yoldan mı öğrendiğini gösterebilir; bunun bilginin kaynağını hatırlamayı etkileyip etkilemediği ise tartışmalı."
       },
       {
         "id": 5,
