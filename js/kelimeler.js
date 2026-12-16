@@ -936,7 +936,7 @@ function toggleCardDetailTab(tab) {
       <div class="flex flex-wrap gap-1.5">${(card.syn || '').split(',').map(s => {
         const cs = s.trim();
         const safeSpeak = cs.replace(/'/g, "\\'");
-        return `<button type="button" onclick="event.stopPropagation(); speakText('${safeSpeak}');" class="px-2.5 py-1 rounded-lg bg-[#EEF2F6] hover:bg-[#165B68] border border-[#BBD6DC] text-[#2C4A7A] font-mono text-xs transition">${cs}</button>`;
+        return `<button type="button" onclick="event.stopPropagation(); speakText('${safeSpeak}');" class="px-2.5 py-1 rounded-lg bg-[#EEF2F6] hover:bg-[#E3DFD5] border border-[#BBD6DC] text-[#2C4A7A] font-mono text-xs transition">${cs}</button>`;
       }).join('')}</div>
     `;
   } else if (tab === 'conf') {
@@ -1042,7 +1042,7 @@ function advanceCard(direction = 'neutral') {
   }, direction === 'right' ? 360 : 280);
 }
 
-function handleCardAction(isKnown) {
+function handleCardAction(isKnown, fromAutoPlay = false) {
   if (isSwiping || fcIndex >= currentBatchWords.length) return;
   const card = currentBatchWords[fcIndex];
   if (!card) return;
@@ -1051,6 +1051,11 @@ function handleCardAction(isKnown) {
   logHeatmapActivity(1);
 
   const entry = updateWordDecayStatus(card.w, isKnown);
+  // Kart cevabı aralıklı tekrar takvimine de yazılır: "Biliyorum" kelimeyi bir üst kutuya taşır
+  // (karttaki "… gün sonra" süresi), "Bilmiyorum" ilk kutuya döndürür. Böylece tekrar zamanı gelen
+  // kelimeler yalnız testlerden değil, kartlardan da dolar. Oto Akış'ın kendiliğinden geçişi bir cevap
+  // değildir; takvimi değiştirmez.
+  if (!fromAutoPlay) updateWordLeitner(card.w, isKnown);
 
   if (!isKnown) {
     learnSet.add(card.w);
@@ -1279,7 +1284,7 @@ function renderFlashcard() {
       grammarLinkBox.classList.remove('hidden');
       grammarLinkBox.innerHTML = `
         <button type="button" onclick="event.stopPropagation(); jumpToGrammarTopic('${gLink.topicId}', '${gLink.lvl}')"
-                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#E5F0F2] hover:bg-[#0F4550] border border-[#BBD6DC] text-[#9E3F2E] hover:text-[#142330] transition text-xs font-mono shadow-sm">
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#E5F0F2] hover:bg-[#E5F0F2] border border-[#BBD6DC] text-[#9E3F2E] transition text-xs font-mono shadow-sm">
           <span>Gramer İpucu: <strong>${gLink.topicTitle}</strong> <span class="vx-ic vx-ic-arrow" aria-hidden="true"></span></span>
         </button>
       `;
@@ -1382,7 +1387,7 @@ function scheduleAutoPlayStep() {
     autoPlayTimer = setTimeout(() => {
       if (!isAutoPlayActive) return;
       if (fcIndex < currentBatchWords.length - 1) {
-        handleSwipe('right');
+        handleSwipe('right', true);
       } else {
         stopAutoPlay();
       }
@@ -1413,9 +1418,9 @@ function flipCard() {
   }
 }
 
-function handleSwipe(direction) {
+function handleSwipe(direction, fromAutoPlay = false) {
   if (isSwiping || fcIndex >= currentBatchWords.length) return;
-  handleCardAction(direction === 'right');
+  handleCardAction(direction === 'right', fromAutoPlay);
 }
 
 function showBatchComplete() {
@@ -1444,7 +1449,7 @@ function showBatchComplete() {
   if (actionsContainer) {
     if (batchMissedWords.length > 0) {
       actionsContainer.innerHTML = `
-        <button onclick="studyCurrentBatchMistakes()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#E5F0F2] hover:bg-[#0F4550] border border-[#BBD6DC] text-[#9E3F2E] hover:text-[#142330] font-medium text-xs sm:text-sm transition flex items-center justify-center gap-1.5 active:scale-95 shadow-md">
+        <button onclick="studyCurrentBatchMistakes()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#E5F0F2] hover:bg-[#E5F0F2] border border-[#BBD6DC] text-[#9E3F2E] font-medium text-xs sm:text-sm transition flex items-center justify-center gap-1.5 active:scale-95 shadow-md">
           <span class="vx-ic vx-ic-refresh" aria-hidden="true"></span> <span>${batchMissedWords.length} Hatalı Kelimeyi Hemen Pekiştir</span>
         </button>
         <button onclick="startNext20Batch()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#165B68] hover:bg-[#0F4550] hover:to-rose-700 text-white font-bold text-xs sm:text-sm transition border border-[#165B68] active:scale-95 shadow-xs shadow-rose-950/50">

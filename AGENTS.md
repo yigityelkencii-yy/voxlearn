@@ -18,6 +18,7 @@ Statik bir PWA. GitHub Pages `main` dalından yayınlar; derleme adımı yoktur,
 - `tools/content.py` – içerik aracı (site yüklemez). `python3 tools/content.py check` tüm veriyi denetler ve kapsamı yazar; `apply FIX.json EXTR.tsv` bir partiyi seviye dosyalarına ve `ex-tr.js`'e uygular. `words-add YENI.txt` yeni kelime ekler (satır biçimi fonksiyonun açıklamasında; örnekte hedef kelime `*...*` arasına yazılır, çeviri `ex-tr.js`'e otomatik girer). İçerik değişikliğinden sonra `check` 0 hata vermeden yayınlama.
 - `data/patterns.js` – `WORD_PATTERNS`: kelime kartının arkasındaki "Kalıp" satırı (to V1 / V-ing / edat).
 - `tw.css` – önceden derlenmiş Tailwind CSS (CDN çalışma zamanı kaldırıldı).
+- `icons/` – ana ekran simgeleri (`apple-touch-icon.png` iPhone için, `icon-192.png` / `icon-512.png` manifest için). Simge değişirse üçünü birlikte güncelle.
 - `sw.js` – service worker (önce önbellek / cache-first: site telefondaki kopyadan, ağı beklemeden açılır). **Her yayında `CACHE_NAME` sürümünü artır; artırmazsan kullanıcılar yeni sürümü hiç almaz.** Yeni sürüm kurulumda dosyaları baştan indirir, kullanıcı bir sonraki açılışta görür; istisna `VERSIONED_ASSETS`'teki seviye dosyaları ve `ex-tr.js`: bunlar yalnız parmak izi değiştiyse iner. Parmak izlerini `tools/content.py` kendisi yazar (`check` eskiyse hata verir; elle düzeltmek için `python3 tools/content.py sw-hash`). Dosya eklersen `ASSETS_TO_CACHE`'e ekle.
 
 ## ÖNEMLİ: Tailwind sınıfı ekledikten sonra tw.css'i yeniden üret
