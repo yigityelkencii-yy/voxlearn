@@ -5737,7 +5737,7 @@ const WORD_SENSES = {
       { p: "verb", tr: "dolandırmak, kazıklamak", d: "Birini kandırarak parasını ya da hakkını almak.", ex: "The shop cheated us by charging twice for the same item.", exTr: "Dükkân aynı ürün için iki kez para alarak bizi kazıkladı." },
       { p: "noun", tr: "hileci, hilekâr", d: "Hile yapan, kuralları çiğneyerek kazanmaya çalışan kişi.", ex: "Nobody wants to play cards with him because he's a cheat.", exTr: "Kimse onunla kâğıt oynamak istemiyor çünkü hilekârın teki." }
     ],
-    note: "Kopya çekmek için 'copy' değil 'cheat' kullanılır; 'cheat sheet' kopya kâğıdıdır."
+    note: "'Cheat' daha geniştir: her türlü hile yapmayı anlatır; başkasının cevabını yazmak da bir hiledir ve bunun için 'copy' de kullanılır. 'Cheat sheet' kopya kâğıdıdır."
   },
   "cheer": {
     senses: [
@@ -6452,7 +6452,7 @@ const WORD_SENSES = {
       { p: "adjective", tr: "en son, en yeni", d: "Zaman bakımından en son olan; en güncel.", ex: "Have you seen the latest pictures from the wedding?", exTr: "Düğünden gelen en son fotoğrafları gördün mü?" },
       { p: "noun", tr: "en geç (at the latest)", d: "'At the latest' bir şeyin en geç hangi zamana kadar olacağını belirtir.", ex: "Please send me the report by Friday at the latest.", exTr: "Lütfen raporu bana en geç cuma gününe kadar gönder." }
     ],
-    note: "'Latest' en yeni demektir, 'last' ise sonuncu: her latest book son çıkan kitabı, her last book başka olmayacak son kitabıdır."
+    note: "'Latest' en yeni demektir. 'Last' bağlama göre bir önceki ya da en son olanı anlatır: her last book bir önceki kitabı da olabilir, son kitabı da. En yenisini açıkça söylemek için 'latest' kullanılır."
   },
   "laundry": {
     senses: [
