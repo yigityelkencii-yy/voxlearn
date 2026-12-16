@@ -3197,7 +3197,7 @@ const READING_PRESETS = [
           }
         ],
         "answer": "C",
-        "explanation": "Son cümle: 'refusing one can sometimes seem a little impolite.'"
+        "explanation": "Son cümle: 'refusing one can sometimes seem a little impolite.' Çay teklifini geri çevirmek bazen biraz kaba görünebilir; 'welcome' anlamı ise çay ikram etmenin kendisine ait."
       }
     ]
   },
