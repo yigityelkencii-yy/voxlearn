@@ -135,7 +135,10 @@ function maybeAskStartLevel() {
     localStorage.setItem(STORAGE_LEVEL_ASKED_KEY, '1');
   } catch (e) { return; }
   const isNewLearner = activeLevelFilter === 'ALL' && knownSet.size === 0 && learnSet.size === 0;
-  if (isNewLearner) openLevelPickerModal(true);
+  if (!isNewLearner) return;
+  // Oto Akış açıksa seviye seçilene kadar durur; yoksa kartlar seçicinin arkasında "biliyorum" sayılır.
+  if (typeof isAutoPlayActive !== 'undefined' && isAutoPlayActive && typeof stopAutoPlay === 'function') stopAutoPlay();
+  openLevelPickerModal(true);
 }
 function openPracticeSection() { selectMode('cloze'); }
 function openLibrarySection() { openPureDictionary(); }
