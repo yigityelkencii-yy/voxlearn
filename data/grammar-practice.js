@@ -469,6 +469,43 @@ const GRAMMAR_PRODUCE = {
       { tr: "Yeni yasanın yürürlüğe girmesi kazalarda azalmaya yol açtı.", en: ["The introduction of the new law led to a reduction in accidents.", "The introduction of the new law led to a decrease in accidents.", "The introduction of the new law resulted in a reduction in accidents.", "The introduction of the new law resulted in a decrease in accidents.", "The introduction of the new law led to a fall in accidents."] },
       { tr: "Başarısızlıkları kötü planlamadan kaynaklandı.", en: ["Their failure was due to poor planning.", "Their failure resulted from poor planning.", "Their failure was caused by poor planning.", "Their failure stemmed from poor planning.", "Their failure was the result of poor planning."] }
     ]
+  },
+  "c1-ellipsis-substitution": {
+    hedef: [
+      { re: String.raw`\b(so|neither|nor)\s+(do|does|did|am|is|are|was|were|have|has|had|can|could|will|would|should)\s+(i|you|he|she|it|we|they|my|his|her|our|their|the)\b`, ad: "so do I / neither can we" },
+      { re: String.raw`\b(think|hope|believe|expect|suppose|afraid|guess)\s+(so|not)\b`, ad: "I think so / I hope not" },
+      { re: String.raw`\b(did|do|does|done|doing)\s+so\b`, ad: "do so" },
+      { re: String.raw`\b(the|a|this|that|these|those|which|new|old|other|red|blue|green|black|white|small|big|large|\w+er|\w+est)\s+ones?\b`, ad: "the blue one / the cheaper ones" }
+    ],
+    ceviri: [
+      { tr: "Ben kahveyi severim, kız kardeşim de öyle.", en: ["I like coffee, and so does my sister.", "I like coffee and so does my sister.", "I love coffee, and so does my sister.", "I love coffee and so does my sister."] },
+      { tr: "‘Yarın yağmur yağacak mı?’ ‘Umarım yağmaz.’", en: ["Will it rain tomorrow? I hope not.", "Is it going to rain tomorrow? I hope not."] },
+      { tr: "Kırmızı elbiseyi beğenmedim, mavi olanı aldım.", en: ["I didn't like the red dress, so I bought the blue one.", "I didn't like the red dress; I bought the blue one.", "I did not like the red dress, so I bought the blue one.", "I didn't like the red dress, so I took the blue one.", "I didn't like the red dress, so I got the blue one."] }
+    ]
+  },
+  "c1-advanced-relatives": {
+    hedef: [{ re: String.raw`\b(in|on|at|by|for|with|to|from|under|about|through|during|of|without|against|between|among)\s+(which|whom)\b|\b(most|some|many|all|none|both|each|several|few|half|one|neither|either|majority|much|any)\s+of\s+(which|whom)\b|\bwhereby\b|,\s*which\b`, ad: "in which / most of whom / whereby" }],
+    ceviri: [
+      { tr: "Çalışmaya 200 öğrenci katıldı, bunların çoğu birinci sınıftaydı.", en: ["The study involved 200 students, most of whom were in their first year.", "200 students took part in the study, most of whom were in their first year.", "The study included 200 students, most of whom were in their first year.", "200 students participated in the study, most of whom were in their first year.", "Two hundred students took part in the study, most of whom were in their first year."] },
+      { tr: "Konuştuğum kişi çok yardımseverdi. (edat başta)", en: ["The person to whom I spoke was very helpful.", "The person with whom I spoke was very helpful.", "The person to whom I talked was very helpful.", "The person with whom I talked was very helpful."] },
+      { tr: "Deneyin yürütüldüğü koşullar dikkatle kontrol edildi.", en: ["The conditions under which the experiment was conducted were carefully controlled.", "The conditions in which the experiment was conducted were carefully controlled.", "The conditions under which the experiment was carried out were carefully controlled.", "The conditions in which the experiment was carried out were carefully controlled."] }
+    ]
+  },
+  "c1-advanced-concession": {
+    hedef: [{ re: String.raw`\balbeit\b|^\s*much as\b|^\s*\w+\s+(as|though)\s+(i|you|he|she|it|we|they|the|this|that|my|his|her|our|their)\b|\bhowever\s+(hard|much|carefully|long|often|fast|many|difficult|expensive|good|bad|small|big|tired|busy|\w+ly)\s+(i|you|he|she|it|we|they|the|this|that)\b|\bnotwithstanding\b`, ad: "albeit / Tired as she was / However hard" }],
+    ceviri: [
+      { tr: "Yorgun olmasına rağmen çalışmaya devam etti. (kadın, ‘as’ ile)", en: ["Tired as she was, she kept working.", "Tired as she was, she continued working.", "Tired as she was, she continued to work.", "Tired though she was, she kept working.", "Tired as she was, she kept on working."] },
+      { tr: "Ne kadar çok çalıştıysa da sınavı geçemedi. (erkek)", en: ["However hard he studied, he couldn't pass the exam.", "However hard he studied, he could not pass the exam.", "However hard he studied, he didn't pass the exam.", "However hard he studied, he did not pass the exam.", "However hard he studied, he failed the exam.", "However much he studied, he couldn't pass the exam.", "However hard he worked, he couldn't pass the exam."] },
+      { tr: "Ekonomi büyüdü, ancak beklenenden daha yavaş.", en: ["The economy grew, albeit more slowly than expected.", "The economy grew, albeit at a slower rate than expected.", "The economy grew, albeit at a slower pace than expected.", "The economy grew, albeit more slowly than anticipated."] }
+    ]
+  },
+  "c1-future-in-the-past": {
+    hedef: [{ re: String.raw`\b(was|were|wasn't|weren't)\s+(not\s+|never\s+|just\s+)?(going to|about to|to have|to)\s+\w+|\b(knew|thought|said|believed|expected|hoped|realised|realized|promised)\s+(that\s+)?[\w' ]{1,40}?\bwould\b`, ad: "was going to / was about to / was to / knew … would" }],
+    ceviri: [
+      { tr: "Seni arayacaktım ama unuttum.", en: ["I was going to call you, but I forgot.", "I was going to call you but I forgot.", "I was going to phone you, but I forgot.", "I was going to ring you, but I forgot."] },
+      { tr: "Evden çıkmak üzereydik ki telefon çaldı.", en: ["We were about to leave the house when the phone rang.", "We were about to leave home when the phone rang.", "We were about to leave when the phone rang.", "We were just about to leave the house when the phone rang."] },
+      { tr: "Köprünün mayısta açılması planlanmıştı ama hâlâ kapalı.", en: ["The bridge was to have opened in May, but it is still closed.", "The bridge was to open in May, but it is still closed.", "The bridge was going to open in May, but it is still closed.", "The bridge was to have opened in May, but it's still closed.", "The bridge was going to open in May, but it's still closed."] }
+    ]
   }
 };
 
@@ -544,7 +581,7 @@ const GRAMMAR_ERROR_RULES = [
   { re: String.raw`\b(i|you|we|they|he|she)\s+(don't|doesn't|didn't|haven't|hasn't)\s+(have\s+|got\s+|need\s+|want\s+|see\s+|know\s+)?some\b`, mesaj: "Olumsuz cümlede ‘hiç’ anlamında any kullanılır: ‘I don't have any…’.", konu: "a2-some-any-much-many" },
   { re: String.raw`\b(don't|doesn't|didn't|isn't|aren't|wasn't|weren't|haven't|hasn't|can't|won't|couldn't)\s+(\w+\s+)?(no|nothing|nobody|never|none|nowhere)\b`, mesaj: "İngilizcede çift olumsuzluk olmaz: ‘isn't no’ ✗ → ‘isn't any’ ya da ‘is no’.", konu: "a2-some-any-much-many" },
   { re: String.raw`\b(yesterday|last (week|night|month|year))\b[^.]*\bmust\s+(?!have\b)\w+|\bmust\s+(?!have\b)\w+[^.]*\b(yesterday|last (week|night|month|year)|\w+ ago)\b`, mesaj: "must'ın geçmişi yok; geçmiş zorunluluk için had to: ‘Yesterday I had to work’.", konu: "a2-should-must-have-to" },
-  { re: String.raw`(?<!\b(?:would|could|might|must|should|can't|cannot|couldn't|may|needn't|shouldn't|wouldn't|will|'d)\s+)\b(have|has|'ve)\s+(\w+\s+)?{V3}\b[^.]*\b(yesterday|last (week|night|month|year|summer|winter|spring|autumn|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\w+ (days?|weeks?|months?|years?) ago|in (19|20)\d\d)\b`, mesaj: "Belli bir geçmiş zaman (yesterday, last…, … ago) varsa Present Perfect değil Past Simple kullanılır.", konu: "a2-present-perfect-intro" },
+  { re: String.raw`(?<!\b(?:would|could|might|must|should|can't|cannot|couldn't|may|needn't|shouldn't|wouldn't|will|'d|to)\s+)\b(have|has|'ve)\s+(\w+\s+)?{V3}\b[^.]*\b(yesterday|last (week|night|month|year|summer|winter|spring|autumn|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\w+ (days?|weeks?|months?|years?) ago|in (19|20)\d\d)\b`, mesaj: "Belli bir geçmiş zaman (yesterday, last…, … ago) varsa Present Perfect değil Past Simple kullanılır.", konu: "a2-present-perfect-intro" },
   { re: String.raw`\b(i|you|we|they|he|she)\s+(know|knows|am|is|are|live|lives|work|works|am working|is working|are working|am living|is living|are living)\b[^.]*\bsince\b`, mesaj: "since ile geçmişten bugüne süren durum Present Perfect (Continuous) ister: ‘I have known / have been working since…’.", konu: "a2-present-perfect-intro" },
   { re: String.raw`\benough\s+(big|small|old|tall|good|fast|strong|warm|cold|hot|long|rich|clever|smart|easy|young|large|high|loud|quick|ready|safe)\b`, mesaj: "enough sıfattan sonra gelir: ‘enough big’ ✗ → ‘big enough’.", konu: "a2-too-enough" },
   { re: String.raw`\bso\s+(a|an)\s+\w+`, mesaj: "a/an + sıfat + isim önünde such kullanılır: ‘so a nice day’ ✗ → ‘such a nice day’.", konu: "a2-too-enough" },

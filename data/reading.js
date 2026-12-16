@@ -590,6 +590,334 @@ const READING_PRESETS = [
     ]
   },
   {
+    "id": "a1-our-cat",
+    "level": "A1",
+    "shortTitle": "A1 • Kedimiz Pamuk",
+    "levelBadge": "A1 • Başlangıç Seviyesi (Beginner)",
+    "title": "Our Cat Pamuk",
+    "text": "We have a cat. Her name is Pamuk, because she is white like cotton. Pamuk is three years old. She has green eyes and a long tail. Every morning, she sits next to my bed and waits for me. When I get up, I give her food and fresh water. Pamuk loves fish, but she does not like milk. In the afternoon, she usually sleeps on the sofa in the sun. In the evening, she plays with a small red ball. My little brother likes to play with her too. Pamuk is a quiet cat, and she does not like loud noises. When the doorbell rings, she runs under the bed. We all love Pamuk very much.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Why is the cat's name Pamuk?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because she likes milk."
+          },
+          {
+            "key": "B",
+            "text": "Because she is white like cotton."
+          },
+          {
+            "key": "C",
+            "text": "Because she has green eyes."
+          },
+          {
+            "key": "D",
+            "text": "Because she is three years old."
+          }
+        ],
+        "answer": "B",
+        "explanation": "İkinci cümle: 'Her name is Pamuk, because she is white like cotton.' Pamuk, İngilizcede 'cotton' demektir."
+      },
+      {
+        "id": 2,
+        "prompt": "What does Pamuk usually do in the afternoon?",
+        "options": [
+          {
+            "key": "A",
+            "text": "She plays with a red ball."
+          },
+          {
+            "key": "B",
+            "text": "She waits next to the bed."
+          },
+          {
+            "key": "C",
+            "text": "She drinks milk in the kitchen."
+          },
+          {
+            "key": "D",
+            "text": "She sleeps on the sofa."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Metin 'In the afternoon, she usually sleeps on the sofa in the sun.' diyor; topla akşam oynuyor."
+      },
+      {
+        "id": 3,
+        "prompt": "What does Pamuk do when the doorbell rings?",
+        "options": [
+          {
+            "key": "A",
+            "text": "She runs under the bed."
+          },
+          {
+            "key": "B",
+            "text": "She sits next to the door."
+          },
+          {
+            "key": "C",
+            "text": "She plays with the ball."
+          },
+          {
+            "key": "D",
+            "text": "She eats her food."
+          }
+        ],
+        "answer": "A",
+        "explanation": "'When the doorbell rings, she runs under the bed.' Pamuk yüksek seslerden hoşlanmıyor."
+      }
+    ]
+  },
+  {
+    "id": "a1-birthday-party",
+    "level": "A1",
+    "shortTitle": "A1 • Doğum Günü Partisi",
+    "levelBadge": "A1 • Başlangıç Seviyesi (Beginner)",
+    "title": "Elif's Birthday Party",
+    "text": "Last Saturday was my friend Elif's birthday. She was eighteen years old. Her family had a small party at their home in the evening. I went to the party with my sister. We took a present for Elif: a blue bag and a birthday card. There were about fifteen people at the party. Elif's mother made a big chocolate cake, and her father cooked chicken and rice. We ate, talked and listened to music. At nine o'clock, Elif's father turned off the lights. Everybody sang 'Happy Birthday', and Elif blew out the candles. She opened her presents and said 'thank you' to everyone. We went home at eleven o'clock. It was a very happy evening.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "How old was Elif on her birthday?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Eighteen."
+          },
+          {
+            "key": "B",
+            "text": "Fifteen."
+          },
+          {
+            "key": "C",
+            "text": "Eleven."
+          },
+          {
+            "key": "D",
+            "text": "Nine."
+          }
+        ],
+        "answer": "A",
+        "explanation": "İkinci cümle: 'She was eighteen years old.' On beş, partideki kişi sayısı."
+      },
+      {
+        "id": 2,
+        "prompt": "What did Elif's mother make?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Chicken and rice."
+          },
+          {
+            "key": "B",
+            "text": "A blue bag."
+          },
+          {
+            "key": "C",
+            "text": "A birthday card."
+          },
+          {
+            "key": "D",
+            "text": "A big chocolate cake."
+          }
+        ],
+        "answer": "D",
+        "explanation": "'Elif's mother made a big chocolate cake'; tavuk ve pilavı babası pişirdi."
+      },
+      {
+        "id": 3,
+        "prompt": "What happened at nine o'clock?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The guests went home."
+          },
+          {
+            "key": "B",
+            "text": "Elif opened the door."
+          },
+          {
+            "key": "C",
+            "text": "Elif's father turned off the lights."
+          },
+          {
+            "key": "D",
+            "text": "Everybody started to eat."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'At nine o'clock, Elif's father turned off the lights.' Ardından herkes şarkı söyledi; misafirler saat on birde gitti."
+      }
+    ]
+  },
+  {
+    "id": "a1-bus-to-school",
+    "level": "A1",
+    "shortTitle": "A1 • Okula Otobüsle",
+    "levelBadge": "A1 • Başlangıç Seviyesi (Beginner)",
+    "title": "On the Bus to School",
+    "text": "My name is Can, and I am a student at a high school in Bursa. My school is not near my house, so I go to school by bus every day. The bus stop is five minutes from my home. The bus comes at seven fifteen in the morning. I usually sit next to the window and listen to music. Sometimes I read my English book on the bus. The journey takes about thirty minutes. My best friend Deniz gets on the bus at the next stop, so we always talk about our lessons. In winter, the bus is sometimes late because of the snow. Then we arrive at school after the first bell, and our teacher is not very happy!",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Why does Can go to school by bus?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because he likes music."
+          },
+          {
+            "key": "B",
+            "text": "Because his school is not near his house."
+          },
+          {
+            "key": "C",
+            "text": "Because his friend Deniz drives the bus."
+          },
+          {
+            "key": "D",
+            "text": "Because the school is five minutes away."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'My school is not near my house, so I go to school by bus.' Beş dakika, evden durağa olan mesafe."
+      },
+      {
+        "id": 2,
+        "prompt": "How long is the bus journey?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Five minutes."
+          },
+          {
+            "key": "B",
+            "text": "About thirty minutes."
+          },
+          {
+            "key": "C",
+            "text": "Fifteen minutes."
+          },
+          {
+            "key": "D",
+            "text": "One hour."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'The journey takes about thirty minutes.'"
+      },
+      {
+        "id": 3,
+        "prompt": "Why is the bus sometimes late in winter?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because Deniz is late."
+          },
+          {
+            "key": "B",
+            "text": "Because the driver listens to music."
+          },
+          {
+            "key": "C",
+            "text": "Because of the snow."
+          },
+          {
+            "key": "D",
+            "text": "Because the bus stop is far."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'In winter, the bus is sometimes late because of the snow.'"
+      }
+    ]
+  },
+  {
+    "id": "a1-rainy-sunday",
+    "level": "A1",
+    "shortTitle": "A1 • Yağmurlu Bir Pazar",
+    "levelBadge": "A1 • Başlangıç Seviyesi (Beginner)",
+    "title": "A Rainy Sunday",
+    "text": "Today is Sunday, and it is raining. We wanted to go to the park for a picnic, but now we are at home. My father is in the kitchen. He is making pancakes for breakfast. My mother is reading a newspaper in the living room. My grandmother is with us today, too. She is knitting a green scarf for me. My younger sister and I are playing a board game on the floor. She is winning, and I am not very happy about it! Our dog Karabaş is sleeping near the window. The weather is cold and grey, but our home is warm. Maybe the weather will be sunny next weekend, and we can have our picnic then.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Why is the family at home today?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because the park is closed."
+          },
+          {
+            "key": "B",
+            "text": "Because the father is ill."
+          },
+          {
+            "key": "C",
+            "text": "Because it is a school day."
+          },
+          {
+            "key": "D",
+            "text": "Because it is raining."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Metin 'it is raining' diyor; aile pikniğe gitmek istiyordu ama yağmur yüzünden evde."
+      },
+      {
+        "id": 2,
+        "prompt": "What is the grandmother doing?",
+        "options": [
+          {
+            "key": "A",
+            "text": "She is knitting a scarf."
+          },
+          {
+            "key": "B",
+            "text": "She is making pancakes."
+          },
+          {
+            "key": "C",
+            "text": "She is reading a newspaper."
+          },
+          {
+            "key": "D",
+            "text": "She is playing a board game."
+          }
+        ],
+        "answer": "A",
+        "explanation": "'She is knitting a green scarf for me.' Krep yapan baba, gazete okuyan anne."
+      },
+      {
+        "id": 3,
+        "prompt": "What is the family's plan for next weekend?",
+        "options": [
+          {
+            "key": "A",
+            "text": "To buy a new board game."
+          },
+          {
+            "key": "B",
+            "text": "To have a picnic if the weather is sunny."
+          },
+          {
+            "key": "C",
+            "text": "To visit the grandmother."
+          },
+          {
+            "key": "D",
+            "text": "To take the dog to the doctor."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Son cümle: hava güneşli olursa pikniği gelecek hafta sonu yapabilirler."
+      }
+    ]
+  },
+  {
     "id": "a2-vacation-plan",
     "level": "A2",
     "shortTitle": "A2 • Tatil Planı & Ulaşım",
@@ -1242,6 +1570,430 @@ const READING_PRESETS = [
         ],
         "answer": "B",
         "explanation": "'Ripe' olgun, yenmeye hazır demektir; olgun domates yumuşak ve kırmızıdır."
+      }
+    ]
+  },
+  {
+    "id": "a2-first-week-university",
+    "level": "A2",
+    "shortTitle": "A2 • Üniversitede İlk Hafta",
+    "levelBadge": "A2 • Temel Seviye (Elementary)",
+    "title": "My First Week at University",
+    "text": "Last September, I moved from Trabzon to Ankara to study engineering. My first week at university was exciting but also a little stressful. On the first day, I got lost on the huge campus and arrived late for my maths lecture. The lecturer was kind, but I felt embarrassed. In the afternoon, I went to the student club fair. There were dozens of clubs, from photography to mountain climbing. I joined the hiking club because I love nature. I also met my roommate, Burak. He is from Izmir and studies architecture. At first, we were both shy, but after we cooked dinner together on Wednesday, we became good friends. By the end of the week, I had a map of the campus on my phone, a new friend and a full timetable. I was tired, but I was happy.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Why did the writer arrive late for the maths lecture?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The bus from Trabzon was late."
+          },
+          {
+            "key": "B",
+            "text": "The lecturer changed the room."
+          },
+          {
+            "key": "C",
+            "text": "The writer was at the club fair."
+          },
+          {
+            "key": "D",
+            "text": "The writer got lost on the campus."
+          }
+        ],
+        "answer": "D",
+        "explanation": "'I got lost on the huge campus and arrived late for my maths lecture.'"
+      },
+      {
+        "id": 2,
+        "prompt": "Which club did the writer join, and why?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The photography club, because the writer has a new camera."
+          },
+          {
+            "key": "B",
+            "text": "The mountain climbing club, because Burak is a member."
+          },
+          {
+            "key": "C",
+            "text": "The hiking club, because the writer loves nature."
+          },
+          {
+            "key": "D",
+            "text": "The cooking club, because the writer likes making dinner."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'I joined the hiking club because I love nature.'"
+      },
+      {
+        "id": 3,
+        "prompt": "What helped the writer and Burak become friends?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cooking dinner together."
+          },
+          {
+            "key": "B",
+            "text": "Studying architecture together."
+          },
+          {
+            "key": "C",
+            "text": "Going to the club fair together."
+          },
+          {
+            "key": "D",
+            "text": "Living in Izmir together."
+          }
+        ],
+        "answer": "A",
+        "explanation": "'after we cooked dinner together on Wednesday, we became good friends.'"
+      },
+      {
+        "id": 4,
+        "prompt": "In the text, 'embarrassed' means the writer felt:",
+        "options": [
+          {
+            "key": "A",
+            "text": "very angry with the lecturer."
+          },
+          {
+            "key": "B",
+            "text": "excited about the new lesson."
+          },
+          {
+            "key": "C",
+            "text": "tired after a long journey."
+          },
+          {
+            "key": "D",
+            "text": "uncomfortable because of a small mistake."
+          }
+        ],
+        "answer": "D",
+        "explanation": "'Embarrassed' utanmış, mahcup demektir; yazar derse geç kaldığı için mahcup oldu."
+      }
+    ]
+  },
+  {
+    "id": "a2-lost-phone",
+    "level": "A2",
+    "shortTitle": "A2 • Kayıp Telefon",
+    "levelBadge": "A2 • Temel Seviye (Elementary)",
+    "title": "The Lost Phone",
+    "text": "Last Friday, Zeynep had a terrible morning. She was on the metro on her way to work when she suddenly realised that her phone was not in her bag. She looked everywhere, but she couldn't find it. Her bank cards, photos and contacts were all on that phone. When she arrived at her office, she borrowed her colleague's computer and used a 'find my phone' website. The map showed her phone at a small café near the metro station. Zeynep remembered her morning tea at that café. At lunchtime, she went back there. The waiter smiled and gave her the phone. He said, 'You left it on the table this morning. We kept it safe for you.' Zeynep was so grateful that she bought cakes for everyone in the café.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Where was Zeynep when she noticed her phone was missing?",
+        "options": [
+          {
+            "key": "A",
+            "text": "At her office."
+          },
+          {
+            "key": "B",
+            "text": "At the café."
+          },
+          {
+            "key": "C",
+            "text": "On the metro."
+          },
+          {
+            "key": "D",
+            "text": "At home."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'She was on the metro on her way to work when she suddenly realised that her phone was not in her bag.'"
+      },
+      {
+        "id": 2,
+        "prompt": "How did Zeynep find out where her phone was?",
+        "options": [
+          {
+            "key": "A",
+            "text": "She used a website on her colleague's computer."
+          },
+          {
+            "key": "B",
+            "text": "The waiter called her office."
+          },
+          {
+            "key": "C",
+            "text": "Her colleague saw it at the café."
+          },
+          {
+            "key": "D",
+            "text": "She went back to the metro station."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Ofiste iş arkadaşının bilgisayarından 'find my phone' sitesini kullandı ve harita telefonun yerini gösterdi."
+      },
+      {
+        "id": 3,
+        "prompt": "Why was the phone at the café?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The waiter took it from her bag."
+          },
+          {
+            "key": "B",
+            "text": "Zeynep left it on a table there."
+          },
+          {
+            "key": "C",
+            "text": "Someone found it on the metro and took it there."
+          },
+          {
+            "key": "D",
+            "text": "Zeynep gave it to the waiter."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Garson 'You left it on the table this morning' diyor."
+      },
+      {
+        "id": 4,
+        "prompt": "Why did Zeynep buy cakes for everyone in the café?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because it was her birthday."
+          },
+          {
+            "key": "B",
+            "text": "Because she was hungry at lunchtime."
+          },
+          {
+            "key": "C",
+            "text": "Because she was very grateful."
+          },
+          {
+            "key": "D",
+            "text": "Because the waiter asked her to."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'Zeynep was so grateful that she bought cakes...' Grateful, minnettar demektir."
+      }
+    ]
+  },
+  {
+    "id": "a2-cappadocia-weekend",
+    "level": "A2",
+    "shortTitle": "A2 • Kapadokya'da Hafta Sonu",
+    "levelBadge": "A2 • Temel Seviye (Elementary)",
+    "title": "A Weekend in Cappadocia",
+    "text": "Last month, my cousin and I spent a weekend in Cappadocia, in central Turkey. The area is famous for its 'fairy chimneys', tall rocks with strange shapes. They formed over a very long time, when wind and rain slowly wore away soft volcanic rock. We stayed in a small hotel in Göreme. Our room was inside a cave, and it was cool even in the afternoon. On Saturday, we got up at five o'clock to watch the hot air balloons. Dozens of colourful balloons rose into the sky at sunrise. It was the most beautiful thing I have ever seen! We didn't fly in a balloon because it was too expensive for us. In the afternoon, we visited an underground city. People built these cities long ago to hide from danger. The tunnels were narrow and dark, so it was a bit scary.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "How did the fairy chimneys form?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Wind and rain slowly wore away soft rock."
+          },
+          {
+            "key": "B",
+            "text": "People built them long ago."
+          },
+          {
+            "key": "C",
+            "text": "A big earthquake moved the rocks."
+          },
+          {
+            "key": "D",
+            "text": "They grew from underground cities."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Metne göre rüzgâr ve yağmur yumuşak volkanik kayayı çok uzun bir sürede yavaşça aşındırdı."
+      },
+      {
+        "id": 2,
+        "prompt": "Why did they get up at five o'clock on Saturday?",
+        "options": [
+          {
+            "key": "A",
+            "text": "To fly in a hot air balloon."
+          },
+          {
+            "key": "B",
+            "text": "To watch the balloons at sunrise."
+          },
+          {
+            "key": "C",
+            "text": "To visit the underground city."
+          },
+          {
+            "key": "D",
+            "text": "To catch an early bus home."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'we got up at five o'clock to watch the hot air balloons.' Balonlar gün doğumunda havalandı."
+      },
+      {
+        "id": 3,
+        "prompt": "Why didn't they fly in a balloon?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The weather was too windy."
+          },
+          {
+            "key": "B",
+            "text": "They were afraid of heights."
+          },
+          {
+            "key": "C",
+            "text": "There were no balloons that day."
+          },
+          {
+            "key": "D",
+            "text": "It was too expensive for them."
+          }
+        ],
+        "answer": "D",
+        "explanation": "'We didn't fly in a balloon because it was too expensive for us.'"
+      },
+      {
+        "id": 4,
+        "prompt": "What does the writer say about the underground city?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It was built last year."
+          },
+          {
+            "key": "B",
+            "text": "It was inside their hotel."
+          },
+          {
+            "key": "C",
+            "text": "It was too expensive to visit."
+          },
+          {
+            "key": "D",
+            "text": "Its tunnels were narrow and dark."
+          }
+        ],
+        "answer": "D",
+        "explanation": "'The tunnels were narrow and dark, so it was a bit scary.'"
+      }
+    ]
+  },
+  {
+    "id": "a2-exam-tips",
+    "level": "A2",
+    "shortTitle": "A2 • Sınava Hazırlık",
+    "levelBadge": "A2 • Temel Seviye (Elementary)",
+    "title": "Getting Ready for Exams",
+    "text": "Many students feel nervous before exams. Here are some simple tips that can help you. First, don't leave everything until the last night. Make a plan two or three weeks before the exam and study a little every day. Short, regular study sessions are usually better than one very long session. Second, test yourself. Close your book and try to write down what you remember, or answer old exam questions. This is more useful than reading the same page again and again. Third, take breaks. After forty or fifty minutes of study, stand up, drink some water and walk around for a few minutes. Finally, don't forget sleep. If you stay up all night, you will feel tired and it will be harder to remember things in the exam. A good night's sleep is part of your study plan!",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What does the text say about study sessions?",
+        "options": [
+          {
+            "key": "A",
+            "text": "One very long session the night before is best."
+          },
+          {
+            "key": "B",
+            "text": "You should study only on the last night."
+          },
+          {
+            "key": "C",
+            "text": "Short, regular sessions are usually better than one long session."
+          },
+          {
+            "key": "D",
+            "text": "Students should study for three weeks without breaks."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'Short, regular study sessions are usually better than one very long session.'"
+      },
+      {
+        "id": 2,
+        "prompt": "Why should you test yourself?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It is more useful than reading the same page many times."
+          },
+          {
+            "key": "B",
+            "text": "Because teachers check your notes."
+          },
+          {
+            "key": "C",
+            "text": "Because old exams always have the same questions."
+          },
+          {
+            "key": "D",
+            "text": "Because it helps you sleep better."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Kendini test etmek 'more useful than reading the same page again and again'."
+      },
+      {
+        "id": 3,
+        "prompt": "What should you do after forty or fifty minutes of study?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Go to bed."
+          },
+          {
+            "key": "B",
+            "text": "Take a short break."
+          },
+          {
+            "key": "C",
+            "text": "Start a new subject immediately."
+          },
+          {
+            "key": "D",
+            "text": "Read the same page again."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Metin 40–50 dakika çalıştıktan sonra kalkıp su içmeyi ve birkaç dakika yürümeyi öneriyor."
+      },
+      {
+        "id": 4,
+        "prompt": "According to the text, what happens if you stay up all night before an exam?",
+        "options": [
+          {
+            "key": "A",
+            "text": "You will remember everything better."
+          },
+          {
+            "key": "B",
+            "text": "You will finish your study plan."
+          },
+          {
+            "key": "C",
+            "text": "It will be harder to remember things."
+          },
+          {
+            "key": "D",
+            "text": "You will feel less nervous."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'If you stay up all night, you will feel tired and it will be harder to remember things in the exam.'"
       }
     ]
   },
@@ -2190,6 +2942,526 @@ const READING_PRESETS = [
     ]
   },
   {
+    "id": "b1-earthquake-ready",
+    "level": "B1",
+    "shortTitle": "B1 • Depreme Hazırlık",
+    "levelBadge": "B1 • Orta Seviye (Intermediate)",
+    "title": "Being Ready for an Earthquake",
+    "text": "Turkey lies on several active fault lines, so earthquakes are a part of life in many cities. Scientists cannot predict exactly when an earthquake will happen, but people can prepare for one. Preparation starts at home. Heavy furniture such as bookcases and wardrobes should be fixed to the wall, because falling furniture causes many injuries. It is also a good idea to keep an emergency bag near the door. This bag should contain water, food that does not spoil, a torch with extra batteries, a whistle, a first aid kit, any necessary medicines and copies of important documents. Families should also agree on a meeting place outside, in case phone lines stop working. During the shaking, experts recommend 'Drop, Cover, Hold On': get down on your hands and knees, take cover under a strong table or desk, and hold on until the shaking stops. Running outside while the ground is moving is dangerous, and lifts should never be used. After the earthquake, check for the smell of gas before turning on lights or lighting a match. Being prepared does not stop an earthquake, but it can save lives.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Why should heavy furniture be fixed to the wall?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because it makes the room look bigger."
+          },
+          {
+            "key": "B",
+            "text": "Because scientists can predict earthquakes."
+          },
+          {
+            "key": "C",
+            "text": "Because it keeps the emergency bag safe."
+          },
+          {
+            "key": "D",
+            "text": "Because falling furniture causes many injuries."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Metin 'falling furniture causes many injuries' diyor."
+      },
+      {
+        "id": 2,
+        "prompt": "Which item is NOT mentioned as part of the emergency bag?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A mobile phone charger."
+          },
+          {
+            "key": "B",
+            "text": "A whistle."
+          },
+          {
+            "key": "C",
+            "text": "Copies of important documents."
+          },
+          {
+            "key": "D",
+            "text": "A torch with extra batteries."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Listede su, bozulmayan yiyecek, fener ve yedek pil, düdük, ilk yardım çantası, ilaçlar ve belge kopyaları var; telefon şarj aleti geçmiyor."
+      },
+      {
+        "id": 3,
+        "prompt": "Why should families agree on a meeting place?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because the emergency bag is too heavy."
+          },
+          {
+            "key": "B",
+            "text": "Because phone lines may stop working."
+          },
+          {
+            "key": "C",
+            "text": "Because lifts should not be used."
+          },
+          {
+            "key": "D",
+            "text": "Because experts want to count people."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'in case phone lines stop working': telefonlar çalışmazsa önceden belirlenen buluşma noktası işe yarar."
+      },
+      {
+        "id": 4,
+        "prompt": "What does 'Drop, Cover, Hold On' tell people to do during the shaking?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Run outside as quickly as possible."
+          },
+          {
+            "key": "B",
+            "text": "Stand in a lift until the shaking stops."
+          },
+          {
+            "key": "C",
+            "text": "Get down, take cover under strong furniture and hold on."
+          },
+          {
+            "key": "D",
+            "text": "Call family members immediately."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Metin yere çökmeyi, sağlam bir masanın altına girmeyi ve sarsıntı bitene kadar tutunmayı anlatıyor; sarsıntı sırasında dışarı koşmak tehlikeli."
+      },
+      {
+        "id": 5,
+        "prompt": "What should you check before lighting a match after an earthquake?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Whether the phone lines are working."
+          },
+          {
+            "key": "B",
+            "text": "Whether the furniture is fixed to the wall."
+          },
+          {
+            "key": "C",
+            "text": "Whether the emergency bag is full."
+          },
+          {
+            "key": "D",
+            "text": "Whether there is a smell of gas."
+          }
+        ],
+        "answer": "D",
+        "explanation": "'check for the smell of gas before turning on lights or lighting a match.'"
+      }
+    ]
+  },
+  {
+    "id": "b1-tea-culture",
+    "level": "B1",
+    "shortTitle": "B1 • Türk Çay Kültürü",
+    "levelBadge": "B1 • Orta Seviye (Intermediate)",
+    "title": "Tea in Turkey",
+    "text": "Tea is much more than a drink in Turkey. People drink it at breakfast, at work, after meals and when guests arrive, and the country has one of the highest levels of tea consumption per person in the world. Most of the tea grown in Turkey comes from the eastern Black Sea coast, especially the area around Rize, where the mild, rainy climate is ideal for tea plants. Tea farming there became widespread in the twentieth century, and today the harvest provides work for many families in the region. Turkish tea is usually prepared in a double teapot called a çaydanlık. Water boils in the large bottom pot, while very strong tea brews slowly in the smaller pot on top. Each person can then make their tea as strong or as light as they like by mixing the two. The tea is served in small, tulip-shaped glasses, which allow people to see its deep red colour. It is normally drunk without milk, sometimes with a cube of sugar. Offering a glass of tea is a simple way of saying 'welcome', and refusing one can sometimes seem a little impolite.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Why is the area around Rize good for growing tea?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It has very hot, dry summers."
+          },
+          {
+            "key": "B",
+            "text": "Its climate is mild and rainy."
+          },
+          {
+            "key": "C",
+            "text": "It is close to Istanbul."
+          },
+          {
+            "key": "D",
+            "text": "It has the largest tea glasses."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'where the mild, rainy climate is ideal for tea plants.'"
+      },
+      {
+        "id": 2,
+        "prompt": "How does a çaydanlık work?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Water boils below while strong tea brews in a small pot on top."
+          },
+          {
+            "key": "B",
+            "text": "Tea and milk are boiled together in one pot."
+          },
+          {
+            "key": "C",
+            "text": "Tea leaves are put directly into each glass."
+          },
+          {
+            "key": "D",
+            "text": "Cold water is poured over the tea leaves."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Metne göre altta su kaynar, üstteki küçük demlikte koyu çay yavaşça demlenir."
+      },
+      {
+        "id": 3,
+        "prompt": "How can each person have their tea 'as strong or as light as they like'?",
+        "options": [
+          {
+            "key": "A",
+            "text": "By mixing strong tea and hot water in different amounts."
+          },
+          {
+            "key": "B",
+            "text": "By choosing different kinds of tea leaves."
+          },
+          {
+            "key": "C",
+            "text": "By adding more or less milk."
+          },
+          {
+            "key": "D",
+            "text": "By leaving the glass on the table for longer."
+          }
+        ],
+        "answer": "A",
+        "explanation": "İki demlikteki koyu çay ile sıcak su karıştırılarak herkes çayının açıklığını kendisi ayarlar."
+      },
+      {
+        "id": 4,
+        "prompt": "What does the text say about the tea glasses?",
+        "options": [
+          {
+            "key": "A",
+            "text": "They keep the tea hot for hours."
+          },
+          {
+            "key": "B",
+            "text": "They are used only for guests."
+          },
+          {
+            "key": "C",
+            "text": "They are made in Rize."
+          },
+          {
+            "key": "D",
+            "text": "They let people see the tea's colour."
+          }
+        ],
+        "answer": "D",
+        "explanation": "'small, tulip-shaped glasses, which allow people to see its deep red colour.'"
+      },
+      {
+        "id": 5,
+        "prompt": "According to the text, how can refusing a glass of tea sometimes seem?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A sign of good health."
+          },
+          {
+            "key": "B",
+            "text": "A way of saying 'welcome'."
+          },
+          {
+            "key": "C",
+            "text": "A little impolite."
+          },
+          {
+            "key": "D",
+            "text": "Normal at breakfast."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Son cümle: 'refusing one can sometimes seem a little impolite.'"
+      }
+    ]
+  },
+  {
+    "id": "b1-water-body",
+    "level": "B1",
+    "shortTitle": "B1 • Vücudumuz ve Su",
+    "levelBadge": "B1 • Orta Seviye (Intermediate)",
+    "title": "Why Our Bodies Need Water",
+    "text": "Water makes up more than half of an adult's body weight, and almost every process in the body depends on it. Blood, which is mostly water, carries oxygen and nutrients to cells. Water also helps to control body temperature: when we get hot, we sweat, and as the sweat evaporates from the skin, it cools us down. It also protects the joints and helps the kidneys to remove waste from the body in urine. Because we lose water all the time through breathing, sweating and going to the toilet, we need to replace it every day. Even mild dehydration can cause headaches, tiredness and difficulty concentrating. You may have heard that everyone should drink exactly eight glasses of water a day, but there is no single rule that fits everyone. The amount we need depends on our size, how active we are and how hot the weather is. We also get some water from food, especially fruit, vegetables and soup. For most healthy people, a simple guide is to drink when thirsty and to check the colour of their urine: pale yellow usually means they are drinking enough. Older people, however, may feel less thirsty, so they sometimes need to drink even when they do not feel like it.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "How does sweating help the body?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It carries oxygen to the cells."
+          },
+          {
+            "key": "B",
+            "text": "It cools the body as it evaporates."
+          },
+          {
+            "key": "C",
+            "text": "It removes all waste from the kidneys."
+          },
+          {
+            "key": "D",
+            "text": "It protects the joints."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Metne göre ter deriden buharlaşırken vücudu serinletir."
+      },
+      {
+        "id": 2,
+        "prompt": "Which of these can be a result of mild dehydration?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Pale yellow urine."
+          },
+          {
+            "key": "B",
+            "text": "Feeling more energetic."
+          },
+          {
+            "key": "C",
+            "text": "Difficulty concentrating."
+          },
+          {
+            "key": "D",
+            "text": "Better sleep."
+          }
+        ],
+        "answer": "C",
+        "explanation": "'Even mild dehydration can cause headaches, tiredness and difficulty concentrating.' Açık sarı idrar ise yeterli sıvı alındığını gösterir."
+      },
+      {
+        "id": 3,
+        "prompt": "What does the writer say about the 'eight glasses a day' rule?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It is the best rule for all people."
+          },
+          {
+            "key": "B",
+            "text": "It does not fit everyone."
+          },
+          {
+            "key": "C",
+            "text": "It applies only to older people."
+          },
+          {
+            "key": "D",
+            "text": "It was invented by doctors last year."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'there is no single rule that fits everyone': ihtiyaç beden ölçüsüne, hareketliliğe ve havaya göre değişir."
+      },
+      {
+        "id": 4,
+        "prompt": "Apart from drinking, where else does the body get water?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Only from tea and coffee."
+          },
+          {
+            "key": "B",
+            "text": "From breathing air."
+          },
+          {
+            "key": "C",
+            "text": "From sweating."
+          },
+          {
+            "key": "D",
+            "text": "From food such as fruit, vegetables and soup."
+          }
+        ],
+        "answer": "D",
+        "explanation": "'We also get some water from food, especially fruit, vegetables and soup.'"
+      },
+      {
+        "id": 5,
+        "prompt": "Why might older people need to drink even when they are not thirsty?",
+        "options": [
+          {
+            "key": "A",
+            "text": "They may feel less thirsty."
+          },
+          {
+            "key": "B",
+            "text": "They lose no water through breathing."
+          },
+          {
+            "key": "C",
+            "text": "They do not need as much water."
+          },
+          {
+            "key": "D",
+            "text": "Their urine is always pale yellow."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Son cümleye göre yaşlılar daha az susuzluk hissedebilir; bu yüzden susamasalar da su içmeleri gerekebilir."
+      }
+    ]
+  },
+  {
+    "id": "b1-growth-mindset",
+    "level": "B1",
+    "shortTitle": "B1 • Hatalardan Öğrenmek",
+    "levelBadge": "B1 • Orta Seviye (Intermediate)",
+    "title": "Can Mistakes Make Us Smarter?",
+    "text": "Why do some students give up after a bad mark, while others try harder? The American psychologist Carol Dweck has suggested that part of the answer lies in how people think about intelligence. Students with what she calls a 'fixed mindset' believe that ability is something you either have or don't have. For them, a mistake is proof that they are not clever enough, so they often avoid difficult tasks. Students with a 'growth mindset', on the other hand, believe that abilities can develop through effort, good strategies and help from others. They are more likely to see a mistake as useful information about what to practise next. Dweck's ideas became very popular in schools, and many teachers started praising effort instead of talent. Later research, however, has shown a more complex picture. Large studies have found that short mindset lessons usually have only small effects on average, although they seem to help struggling students more. Experts also warn that praising effort alone is not enough: if a student keeps working hard with the wrong method, they also need advice on how to change their approach.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What do students with a 'fixed mindset' believe?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Abilities can grow through effort."
+          },
+          {
+            "key": "B",
+            "text": "Mistakes are useful information."
+          },
+          {
+            "key": "C",
+            "text": "Teachers should praise talent less."
+          },
+          {
+            "key": "D",
+            "text": "Ability is something you either have or don't have."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Metin sabit zihniyetli öğrencilerin yeteneği 'ya vardır ya yoktur' diye gördüğünü söylüyor."
+      },
+      {
+        "id": 2,
+        "prompt": "How do students with a 'growth mindset' tend to see mistakes?",
+        "options": [
+          {
+            "key": "A",
+            "text": "As information about what to practise next."
+          },
+          {
+            "key": "B",
+            "text": "As proof that they are not clever."
+          },
+          {
+            "key": "C",
+            "text": "As a reason to avoid difficult tasks."
+          },
+          {
+            "key": "D",
+            "text": "As the teacher's fault."
+          }
+        ],
+        "answer": "A",
+        "explanation": "'They are more likely to see a mistake as useful information about what to practise next.'"
+      },
+      {
+        "id": 3,
+        "prompt": "What change did many teachers make because of Dweck's ideas?",
+        "options": [
+          {
+            "key": "A",
+            "text": "They gave fewer exams."
+          },
+          {
+            "key": "B",
+            "text": "They praised effort instead of talent."
+          },
+          {
+            "key": "C",
+            "text": "They stopped correcting mistakes."
+          },
+          {
+            "key": "D",
+            "text": "They made lessons shorter."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'many teachers started praising effort instead of talent.'"
+      },
+      {
+        "id": 4,
+        "prompt": "What have large studies found about short mindset lessons?",
+        "options": [
+          {
+            "key": "A",
+            "text": "They work equally well for every student."
+          },
+          {
+            "key": "B",
+            "text": "They have no effect on any student."
+          },
+          {
+            "key": "C",
+            "text": "Their average effects are small, but they may help struggling students more."
+          },
+          {
+            "key": "D",
+            "text": "They are harmful for good students."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Büyük çalışmalar ortalama etkinin küçük olduğunu, zorlanan öğrencilere ise daha çok yardımcı olduğunu gösteriyor."
+      },
+      {
+        "id": 5,
+        "prompt": "Why is praising effort alone not enough, according to experts?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Students may also need advice on changing their method."
+          },
+          {
+            "key": "B",
+            "text": "Effort is less important than talent."
+          },
+          {
+            "key": "C",
+            "text": "Students do not like being praised."
+          },
+          {
+            "key": "D",
+            "text": "Praise makes students lazy."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Son cümle: yanlış yöntemle çok çalışan öğrencinin yaklaşımını değiştirmek için tavsiyeye de ihtiyacı vardır."
+      }
+    ]
+  },
+  {
     "id": "b2-ai-ethics",
     "level": "B2",
     "shortTitle": "B2 • Yapay Zeka & Algoritmik Etik",
@@ -3134,6 +4406,526 @@ const READING_PRESETS = [
     ]
   },
   {
+    "id": "b2-light-pollution",
+    "level": "B2",
+    "shortTitle": "B2 • Işık Kirliliği",
+    "levelBadge": "B2 • Yetkin (Upper-Intermediate)",
+    "title": "The Disappearing Night Sky",
+    "text": "For most of human history, a clear night sky was full of stars. Today, according to a widely cited global atlas published in 2016, more than a third of humanity can no longer see the Milky Way from where they live. The cause is light pollution: artificial light that is brighter than necessary, poorly directed or switched on when nobody needs it. Light pollution is not only a loss for astronomers. Many animals have evolved to rely on natural patterns of light and darkness. Newly hatched sea turtles, for example, find the sea by moving towards the brighter horizon above the water; near illuminated beaches, many crawl inland instead and die. Migrating birds can become disoriented by brightly lit buildings, and countless insects are drawn to street lamps, where they are easily eaten or die of exhaustion. Humans may be affected too. Exposure to light at night can suppress melatonin, a hormone involved in regulating sleep, and researchers are investigating possible links with wider health effects. Unlike many environmental problems, however, light pollution is relatively easy to reduce. Shielded fixtures that point light downwards, warmer colours, timers and motion sensors can cut unnecessary light while still keeping streets well lit. The challenge is less technical than political: persuading cities and businesses that darkness is worth protecting.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "According to the text, what is light pollution?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Smoke from factories that hides the stars."
+          },
+          {
+            "key": "B",
+            "text": "Artificial light that is too bright, badly directed or unnecessary."
+          },
+          {
+            "key": "C",
+            "text": "Natural light from the moon and stars."
+          },
+          {
+            "key": "D",
+            "text": "Any light used by astronomers."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Metin ışık kirliliğini gereğinden parlak, yanlış yönlendirilmiş ya da gereksiz yere açık bırakılan yapay ışık olarak tanımlıyor."
+      },
+      {
+        "id": 2,
+        "prompt": "Why do many young sea turtles near lit beaches die?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The lights make the water too warm."
+          },
+          {
+            "key": "B",
+            "text": "Birds can see them more easily at night."
+          },
+          {
+            "key": "C",
+            "text": "They cannot leave their eggs in the light."
+          },
+          {
+            "key": "D",
+            "text": "They move inland towards the lights instead of towards the sea."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Yavru kaplumbağalar denizin üzerindeki daha parlak ufka yönelir; aydınlatılmış sahillerde ise karaya doğru giderler."
+      },
+      {
+        "id": 3,
+        "prompt": "What possible effect of night-time light on humans is mentioned?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It damages the eyes permanently."
+          },
+          {
+            "key": "B",
+            "text": "It causes people to migrate."
+          },
+          {
+            "key": "C",
+            "text": "It can suppress a hormone involved in sleep."
+          },
+          {
+            "key": "D",
+            "text": "It increases melatonin production."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Gece ışığı uykunun düzenlenmesinde rol oynayan melatonin hormonunu baskılayabilir."
+      },
+      {
+        "id": 4,
+        "prompt": "Why does the writer say light pollution is 'relatively easy to reduce'?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Simple solutions such as shielded fixtures and timers already exist."
+          },
+          {
+            "key": "B",
+            "text": "Most cities have already banned street lights."
+          },
+          {
+            "key": "C",
+            "text": "Animals quickly adapt to artificial light."
+          },
+          {
+            "key": "D",
+            "text": "It disappears by itself in winter."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Metin ışığı aşağı yönlendiren armatürler, sıcak renkler, zamanlayıcılar ve hareket sensörleri gibi hazır çözümleri sayıyor."
+      },
+      {
+        "id": 5,
+        "prompt": "What does the writer see as the main challenge?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Inventing new kinds of lamps."
+          },
+          {
+            "key": "B",
+            "text": "Measuring how dark the sky is."
+          },
+          {
+            "key": "C",
+            "text": "Convincing cities and businesses to value darkness."
+          },
+          {
+            "key": "D",
+            "text": "Teaching animals to avoid lights."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Son cümle: zorluk teknik değil siyasi; şehirleri ve şirketleri karanlığın korunmaya değer olduğuna ikna etmek gerekiyor."
+      }
+    ]
+  },
+  {
+    "id": "b2-citizen-science",
+    "level": "B2",
+    "shortTitle": "B2 • Vatandaş Bilimi",
+    "levelBadge": "B2 • Yetkin (Upper-Intermediate)",
+    "title": "When Everyone Can Be a Scientist",
+    "text": "Scientific research is often imagined as something that happens only in laboratories, carried out by experts in white coats. Yet some of today's most ambitious projects depend on ordinary volunteers. This approach, known as citizen science, invites members of the public to collect or analyse data. One well-known example is Galaxy Zoo, launched in 2007, which asked volunteers to classify images of galaxies by their shape. The project received far more help than its organisers expected, and within months volunteers had made millions of classifications. Along the way, a Dutch schoolteacher noticed an unusual glowing object that professional astronomers later studied in detail. Bird counts are an even older form of citizen science: in North America, volunteers have taken part in an annual winter bird count since 1900, producing records that help researchers track changes in bird populations over more than a century. Critics have raised concerns about data quality, since volunteers may make mistakes. Projects usually address this by asking several people to examine the same item and by comparing their answers with expert judgements. Others question whether it is fair for researchers to rely on unpaid work. Supporters reply that participants gain knowledge and a sense of contribution, and that citizen science can strengthen public trust in research by letting people see how it is actually done.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What is citizen science, according to the text?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Science that is taught in primary schools."
+          },
+          {
+            "key": "B",
+            "text": "Research paid for by city governments."
+          },
+          {
+            "key": "C",
+            "text": "Experiments carried out only in laboratories."
+          },
+          {
+            "key": "D",
+            "text": "Research in which members of the public collect or analyse data."
+          }
+        ],
+        "answer": "D",
+        "explanation": "'This approach, known as citizen science, invites members of the public to collect or analyse data.'"
+      },
+      {
+        "id": 2,
+        "prompt": "What happened after Galaxy Zoo was launched?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It was closed because nobody joined."
+          },
+          {
+            "key": "B",
+            "text": "It received much more help than expected."
+          },
+          {
+            "key": "C",
+            "text": "Only professional astronomers took part."
+          },
+          {
+            "key": "D",
+            "text": "It stopped classifying galaxies."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'The project received far more help than its organisers expected'; aylar içinde milyonlarca sınıflandırma yapıldı."
+      },
+      {
+        "id": 3,
+        "prompt": "Why are the bird counts mentioned?",
+        "options": [
+          {
+            "key": "A",
+            "text": "They prove that birds are disappearing."
+          },
+          {
+            "key": "B",
+            "text": "They were the first project on the internet."
+          },
+          {
+            "key": "C",
+            "text": "They are an example of poor data quality."
+          },
+          {
+            "key": "D",
+            "text": "They show that citizen science has a long history."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Metin kuş sayımlarını 'an even older form of citizen science' olarak sunuyor; bu sayımlar 1900'den beri sürüyor."
+      },
+      {
+        "id": 4,
+        "prompt": "How do projects deal with volunteers' mistakes?",
+        "options": [
+          {
+            "key": "A",
+            "text": "They only accept volunteers with university degrees."
+          },
+          {
+            "key": "B",
+            "text": "They pay volunteers who make no mistakes."
+          },
+          {
+            "key": "C",
+            "text": "Several people check the same item, and their answers are compared with experts'."
+          },
+          {
+            "key": "D",
+            "text": "They ignore the problem."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Aynı öğeyi birkaç kişiye inceletiyor ve cevapları uzman değerlendirmeleriyle karşılaştırıyorlar."
+      },
+      {
+        "id": 5,
+        "prompt": "Which argument do supporters of citizen science make?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It can strengthen public trust in research."
+          },
+          {
+            "key": "B",
+            "text": "It is cheaper than paying any scientists."
+          },
+          {
+            "key": "C",
+            "text": "It produces no mistakes."
+          },
+          {
+            "key": "D",
+            "text": "It completely replaces professional researchers."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Destekçilere göre katılımcılar bilgi kazanıyor ve araştırmanın nasıl yapıldığını görmek halkın bilime güvenini artırabiliyor."
+      }
+    ]
+  },
+  {
+    "id": "b2-food-waste",
+    "level": "B2",
+    "shortTitle": "B2 • Gıda İsrafı",
+    "levelBadge": "B2 • Yetkin (Upper-Intermediate)",
+    "title": "The Problem of Food Waste",
+    "text": "Every year, a large share of the food produced around the world is never eaten. A frequently quoted estimate from the UN's Food and Agriculture Organization suggests that roughly a third of all food is lost or wasted somewhere between the farm and the plate. Losses occur at every stage: crops are damaged during harvest, fruit spoils during transport without proper refrigeration, and shops throw away products that look imperfect. In wealthier countries, however, a considerable part of the waste happens at home. Households buy more than they need, forget what is in the fridge or misunderstand date labels. A 'best before' date refers to quality, meaning that food is often still safe to eat afterwards, whereas a 'use by' date concerns safety and should be respected. The consequences go beyond wasted money. Producing food requires land, water and energy, so every wasted loaf of bread also represents wasted resources. Moreover, when food rots in landfills, it releases methane, a powerful greenhouse gas. Solutions exist at several levels. Governments can encourage supermarkets to donate unsold food, and businesses can improve storage and transport. Individuals can plan meals, store food correctly and use leftovers creatively. None of these steps is dramatic on its own, but together they could significantly reduce the pressure on the planet's resources.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What does the FAO estimate suggest?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Most food waste happens on farms."
+          },
+          {
+            "key": "B",
+            "text": "Roughly a third of all food is lost or wasted."
+          },
+          {
+            "key": "C",
+            "text": "Only shops waste food."
+          },
+          {
+            "key": "D",
+            "text": "Food waste has almost disappeared."
+          }
+        ],
+        "answer": "B",
+        "explanation": "FAO tahminine göre tarladan tabağa kadar gıdanın yaklaşık üçte biri kayboluyor ya da israf ediliyor."
+      },
+      {
+        "id": 2,
+        "prompt": "According to the text, where does much of the waste happen in wealthier countries?",
+        "options": [
+          {
+            "key": "A",
+            "text": "In people's homes."
+          },
+          {
+            "key": "B",
+            "text": "During harvest."
+          },
+          {
+            "key": "C",
+            "text": "During transport."
+          },
+          {
+            "key": "D",
+            "text": "In landfills."
+          }
+        ],
+        "answer": "A",
+        "explanation": "'In wealthier countries, however, a considerable part of the waste happens at home.'"
+      },
+      {
+        "id": 3,
+        "prompt": "What is the difference between 'best before' and 'use by' dates?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Both mean the food is dangerous after the date."
+          },
+          {
+            "key": "B",
+            "text": "'Use by' is about taste; 'best before' is about safety."
+          },
+          {
+            "key": "C",
+            "text": "They mean exactly the same thing."
+          },
+          {
+            "key": "D",
+            "text": "'Best before' is about quality; 'use by' is about safety."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Metne göre 'best before' kaliteyle, 'use by' güvenlikle ilgilidir. Türkiye'deki TETT (tavsiye edilen tüketim tarihi) ve STT (son tüketim tarihi) ayrımına benzer."
+      },
+      {
+        "id": 4,
+        "prompt": "Why does food rotting in landfills harm the environment?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It uses up too much water."
+          },
+          {
+            "key": "B",
+            "text": "It releases methane, a powerful greenhouse gas."
+          },
+          {
+            "key": "C",
+            "text": "It makes the land too cold."
+          },
+          {
+            "key": "D",
+            "text": "It attracts too many customers."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'when food rots in landfills, it releases methane, a powerful greenhouse gas.'"
+      },
+      {
+        "id": 5,
+        "prompt": "What is the writer's view of the solutions?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Only governments can solve the problem."
+          },
+          {
+            "key": "B",
+            "text": "Individual actions are useless."
+          },
+          {
+            "key": "C",
+            "text": "Small steps together can make a significant difference."
+          },
+          {
+            "key": "D",
+            "text": "The problem cannot be solved."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Son cümle: adımlar tek başına çarpıcı değil ama birlikte kaynaklar üzerindeki baskıyı önemli ölçüde azaltabilir."
+      }
+    ]
+  },
+  {
+    "id": "b2-gig-economy",
+    "level": "B2",
+    "shortTitle": "B2 • Platform Ekonomisi",
+    "levelBadge": "B2 • Yetkin (Upper-Intermediate)",
+    "title": "Flexible Work or Insecure Work? The Gig Economy",
+    "text": "Delivering food, driving passengers or designing logos for clients on the other side of the world: millions of people now earn money through short-term jobs arranged by digital platforms. This way of working, often called the gig economy, has grown rapidly since smartphones became widespread. Its supporters point to the flexibility it offers. Workers can choose when to log in, combine several sources of income or fit work around their studies or family responsibilities. For people who struggle to find traditional jobs, platforms can provide a first step into the labour market. Critics, however, argue that this flexibility often comes at a high price. Because gig workers are usually classified as independent contractors rather than employees, they may not receive sick pay, paid holidays or pension contributions. Their income can vary sharply from week to week, and the algorithms that assign tasks and set prices are rarely transparent. Some workers report feeling pressured to accept every job in order to keep their ratings high. In recent years, courts and governments in several countries have begun to examine whether certain platform workers should be treated as employees. The debate is far from settled, partly because gig work covers very different situations: for a student earning extra money at weekends, it may be ideal; for someone who depends on it to pay the rent, it can be precarious.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What is the gig economy, according to the text?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Short-term work arranged through digital platforms."
+          },
+          {
+            "key": "B",
+            "text": "Permanent jobs in large companies."
+          },
+          {
+            "key": "C",
+            "text": "Music performances in small venues."
+          },
+          {
+            "key": "D",
+            "text": "Government jobs for students."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Metin platform ekonomisini dijital platformlar üzerinden ayarlanan kısa süreli işler olarak tanımlıyor."
+      },
+      {
+        "id": 2,
+        "prompt": "Which advantage do supporters mention?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Workers always receive pensions."
+          },
+          {
+            "key": "B",
+            "text": "Incomes are stable every week."
+          },
+          {
+            "key": "C",
+            "text": "Workers can decide when to work."
+          },
+          {
+            "key": "D",
+            "text": "Algorithms are fully transparent."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Destekçiler esnekliği öne çıkarıyor: çalışanlar ne zaman çalışacaklarını kendileri seçebiliyor."
+      },
+      {
+        "id": 3,
+        "prompt": "Why might gig workers not receive sick pay?",
+        "options": [
+          {
+            "key": "A",
+            "text": "They work fewer hours than students."
+          },
+          {
+            "key": "B",
+            "text": "They live in different countries."
+          },
+          {
+            "key": "C",
+            "text": "Platforms do not use algorithms."
+          },
+          {
+            "key": "D",
+            "text": "They are usually classified as independent contractors."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Çalışan değil bağımsız yüklenici sayıldıkları için hastalık ödeneği, ücretli izin ya da emeklilik katkısı alamayabiliyorlar."
+      },
+      {
+        "id": 4,
+        "prompt": "Why do some workers feel pressured to accept every job?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Because courts require it."
+          },
+          {
+            "key": "B",
+            "text": "To keep their ratings high."
+          },
+          {
+            "key": "C",
+            "text": "To receive paid holidays."
+          },
+          {
+            "key": "D",
+            "text": "Because their contracts are permanent."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'Some workers report feeling pressured to accept every job in order to keep their ratings high.'"
+      },
+      {
+        "id": 5,
+        "prompt": "What does the final sentence suggest?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Gig work is ideal for everyone."
+          },
+          {
+            "key": "B",
+            "text": "Whether gig work is good depends on the worker's situation."
+          },
+          {
+            "key": "C",
+            "text": "Gig work should be banned."
+          },
+          {
+            "key": "D",
+            "text": "Students should not do gig work."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Son cümle: hafta sonu ek gelir arayan öğrenci için ideal olabilir, kirasını bu işe bağlayan biri için ise güvencesiz olabilir."
+      }
+    ]
+  },
+  {
     "id": "c1-marine-ecosystems",
     "level": "C1",
     "shortTitle": "C1 • İklim Kriz & Okyanuslar",
@@ -4074,6 +5866,526 @@ const READING_PRESETS = [
         ],
         "answer": "C",
         "explanation": "'Inert' etkisiz, etken maddesi olmayan demektir; metinde 'no active ingredient' ifadesiyle aynı anlamda kullanılıyor."
+      }
+    ]
+  },
+  {
+    "id": "c1-replication-crisis",
+    "level": "C1",
+    "shortTitle": "C1 • Tekrarlanabilirlik Krizi",
+    "levelBadge": "C1 • İleri Düzey (Advanced Academic)",
+    "title": "Science and the Replication Crisis",
+    "text": "Replication, the repetition of a study to see whether its results hold, is often described as a cornerstone of the scientific method. It was therefore unsettling when, in 2015, a large collaboration of researchers attempted to reproduce one hundred studies published in leading psychology journals and found that considerably fewer than half yielded statistically significant results the second time. Similar concerns have since been raised in fields ranging from economics to biomedical research, giving rise to what is now widely called the replication crisis. The causes are less a matter of fraud than of incentives. Journals have traditionally favoured novel, positive findings, so studies that find nothing are less likely to be published, a tendency known as publication bias. Researchers under pressure to publish may, often unconsciously, analyse their data in several ways until a significant result emerges, and small samples make such chance findings more likely. Crucially, a failed replication does not prove that the original finding was false; it may reflect differences in participants or methods. Nevertheless, the scale of the problem has prompted reforms. Many researchers now pre-register their hypotheses and analysis plans before collecting data, some journals agree to publish studies on the basis of their design rather than their results, and sharing data openly has become increasingly common. Paradoxically, the crisis may ultimately strengthen science, since it reflects the self-correcting scrutiny that distinguishes science from other ways of knowing.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What did the 2015 collaboration find?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Almost all of the studies were successfully repeated."
+          },
+          {
+            "key": "B",
+            "text": "Most of the original studies were fraudulent."
+          },
+          {
+            "key": "C",
+            "text": "Considerably fewer than half of the studies produced significant results again."
+          },
+          {
+            "key": "D",
+            "text": "Psychology journals refused to take part."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Yeniden yapılan yüz çalışmanın yarısından epey azı ikinci denemede istatistiksel olarak anlamlı sonuç verdi."
+      },
+      {
+        "id": 2,
+        "prompt": "According to the writer, what mainly causes the replication crisis?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The incentives within research and publishing."
+          },
+          {
+            "key": "B",
+            "text": "Widespread fraud by researchers."
+          },
+          {
+            "key": "C",
+            "text": "A lack of interest in psychology."
+          },
+          {
+            "key": "D",
+            "text": "The high cost of laboratory equipment."
+          }
+        ],
+        "answer": "A",
+        "explanation": "'The causes are less a matter of fraud than of incentives.'"
+      },
+      {
+        "id": 3,
+        "prompt": "What is 'publication bias'?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Journals preferring famous authors."
+          },
+          {
+            "key": "B",
+            "text": "Researchers sharing their data openly."
+          },
+          {
+            "key": "C",
+            "text": "The habit of repeating every study twice."
+          },
+          {
+            "key": "D",
+            "text": "The tendency for studies that find nothing to remain unpublished."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Dergiler yeni ve olumlu bulguları tercih ettiğinden sonuç bulamayan çalışmaların yayımlanma olasılığı düşüktür."
+      },
+      {
+        "id": 4,
+        "prompt": "What point does the writer make about a failed replication?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It does not necessarily mean the original finding was wrong."
+          },
+          {
+            "key": "B",
+            "text": "It always proves the original study was false."
+          },
+          {
+            "key": "C",
+            "text": "It shows that the first researchers cheated."
+          },
+          {
+            "key": "D",
+            "text": "It means the topic should no longer be studied."
+          }
+        ],
+        "answer": "A",
+        "explanation": "'a failed replication does not prove that the original finding was false; it may reflect differences in participants or methods.'"
+      },
+      {
+        "id": 5,
+        "prompt": "Why does the writer describe the outcome as a paradox?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Reforms have made the crisis worse."
+          },
+          {
+            "key": "B",
+            "text": "Science cannot correct its own errors."
+          },
+          {
+            "key": "C",
+            "text": "A crisis that exposes weaknesses may end up making science stronger."
+          },
+          {
+            "key": "D",
+            "text": "Journals have banned pre-registration."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Kriz bilimin zayıflıklarını ortaya çıkarsa da onu diğer bilme yollarından ayıran öz-düzeltme sürecini yansıttığı için sonunda bilimi güçlendirebilir."
+      }
+    ]
+  },
+  {
+    "id": "c1-gut-microbiome",
+    "level": "C1",
+    "shortTitle": "C1 • Bağırsak Mikrobiyotası",
+    "levelBadge": "C1 • İleri Düzey (Advanced Academic)",
+    "title": "The Microbial Self",
+    "text": "For much of the twentieth century, bacteria were regarded chiefly as agents of disease. It is now clear, however, that the human gut is home to trillions of microorganisms, collectively known as the gut microbiota, which play an active role in our health. A frequently repeated claim that microbial cells outnumber human cells by ten to one has been revised; a more recent estimate puts the ratio closer to one to one. Even so, the microbiota's influence is considerable. Gut bacteria break down dietary fibre that our own enzymes cannot digest, producing short-chain fatty acids that nourish the cells lining the colon. They contribute to the synthesis of certain vitamins, help train the immune system and, by occupying available niches, make it harder for harmful species to establish themselves. The consequences of disrupting this community are well illustrated by Clostridioides difficile infection, which typically follows antibiotic treatment that has depleted the normal microbiota. Remarkably, recurrent cases can often be cured by transplanting stool from a healthy donor, restoring a functioning microbial community. Beyond such cases, enthusiasm should be tempered. Differences in the microbiota have been linked to conditions ranging from obesity to depression, but many of these findings are correlational or derived from animal studies, and it is often unclear whether altered microbes are a cause or a consequence of disease. Similarly, evidence for the benefits of commercial probiotics varies greatly between products and conditions. The microbiota is undoubtedly important; precisely how to harness it remains an open question.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What does the text say about the 'ten to one' claim?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It has been confirmed by recent research."
+          },
+          {
+            "key": "B",
+            "text": "It refers to the number of harmful bacteria."
+          },
+          {
+            "key": "C",
+            "text": "It was never widely repeated."
+          },
+          {
+            "key": "D",
+            "text": "It has been revised to a ratio closer to one to one."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Metin on'a bir iddiasının düzeltildiğini, yeni tahminin bire bire daha yakın olduğunu söylüyor."
+      },
+      {
+        "id": 2,
+        "prompt": "Which function of gut bacteria is NOT mentioned?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Breaking down dietary fibre."
+          },
+          {
+            "key": "B",
+            "text": "Producing insulin."
+          },
+          {
+            "key": "C",
+            "text": "Helping to train the immune system."
+          },
+          {
+            "key": "D",
+            "text": "Contributing to vitamin synthesis."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Metin lifin parçalanmasını, bazı vitaminlerin sentezine katkıyı, bağışıklık sisteminin eğitimini ve zararlı türlerin yerleşmesini zorlaştırmayı sayıyor; insülin üretiminden söz etmiyor."
+      },
+      {
+        "id": 3,
+        "prompt": "Why is Clostridioides difficile infection mentioned?",
+        "options": [
+          {
+            "key": "A",
+            "text": "To prove that all bacteria are harmful."
+          },
+          {
+            "key": "B",
+            "text": "To argue that antibiotics should never be used."
+          },
+          {
+            "key": "C",
+            "text": "To show that probiotics always work."
+          },
+          {
+            "key": "D",
+            "text": "To show what can happen when the normal microbiota is disrupted."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Normal mikrobiyotayı azaltan antibiyotik tedavisinin ardından gelişen bu enfeksiyon, bu topluluğun bozulmasının sonuçlarını örnekliyor."
+      },
+      {
+        "id": 4,
+        "prompt": "Why does the writer say that 'enthusiasm should be tempered'?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Stool transplants have been shown to be dangerous."
+          },
+          {
+            "key": "B",
+            "text": "The microbiota has no effect on health."
+          },
+          {
+            "key": "C",
+            "text": "Many links between microbes and disease are correlational or based on animal studies."
+          },
+          {
+            "key": "D",
+            "text": "Bacteria cannot be studied in humans."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Birçok bulgu korelasyona ya da hayvan çalışmalarına dayanıyor; değişen mikropların hastalığın nedeni mi sonucu mu olduğu çoğu zaman belirsiz."
+      },
+      {
+        "id": 5,
+        "prompt": "What is the writer's overall position?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Commercial probiotics are the solution to most diseases."
+          },
+          {
+            "key": "B",
+            "text": "The microbiota matters, but how to use it therapeutically is still unclear."
+          },
+          {
+            "key": "C",
+            "text": "The microbiota is less important than once thought."
+          },
+          {
+            "key": "D",
+            "text": "Research on the microbiota should stop."
+          }
+        ],
+        "answer": "B",
+        "explanation": "Son cümle: mikrobiyota kuşkusuz önemli; ondan tam olarak nasıl yararlanılacağı ise hâlâ açık bir soru."
+      }
+    ]
+  },
+  {
+    "id": "c1-linguistic-relativity",
+    "level": "C1",
+    "shortTitle": "C1 • Dil ve Düşünce",
+    "levelBadge": "C1 • İleri Düzey (Advanced Academic)",
+    "title": "Does Language Shape Thought?",
+    "text": "Do speakers of different languages think differently? The idea that language shapes thought is often associated with the linguist Benjamin Lee Whorf, who argued in the first half of the twentieth century that the categories of one's native language determine how one perceives the world. In its strong form, this hypothesis has been largely abandoned: people can clearly think about concepts for which their language has no single word, and translation, however imperfect, is possible. Yet a weaker version, which holds that language can influence certain habits of thought, has gained considerable experimental support. One frequently cited study exploited the fact that Russian, unlike English, has separate basic terms for lighter and darker blue. Russian speakers were faster at distinguishing two shades when they fell on opposite sides of this linguistic boundary, but the advantage disappeared when participants were simultaneously given a verbal task, suggesting that language was actively involved in the judgement. Similarly, speakers of some Aboriginal Australian languages, which describe location using cardinal directions rather than words like 'left' and 'right', show a remarkable ability to stay oriented. Turkish offers another intriguing case, since its grammar obliges speakers to indicate whether they witnessed a past event directly or learned of it indirectly; whether this affects how people remember the sources of information is still debated. Taken together, such findings suggest that language does not imprison thought, but it may well guide attention.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "What is the 'strong form' of the hypothesis?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The idea that one's native language determines how one perceives the world."
+          },
+          {
+            "key": "B",
+            "text": "The idea that all languages share the same words."
+          },
+          {
+            "key": "C",
+            "text": "The idea that translation is always perfect."
+          },
+          {
+            "key": "D",
+            "text": "The idea that language has no effect on thought."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Whorf'un güçlü biçimdeki görüşü: ana dilin kategorileri dünyayı nasıl algıladığımızı belirler."
+      },
+      {
+        "id": 2,
+        "prompt": "Why has the strong form been largely abandoned?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Whorf withdrew the idea himself."
+          },
+          {
+            "key": "B",
+            "text": "People can think about concepts for which their language has no single word."
+          },
+          {
+            "key": "C",
+            "text": "Russian speakers cannot see the colour blue."
+          },
+          {
+            "key": "D",
+            "text": "No experiments have ever been carried out."
+          }
+        ],
+        "answer": "B",
+        "explanation": "İnsanlar dillerinde tek bir kelimesi olmayan kavramları da düşünebiliyor ve çeviri, kusurlu da olsa, mümkün."
+      },
+      {
+        "id": 3,
+        "prompt": "What did the verbal task in the Russian study suggest?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Russian speakers were better at all tasks."
+          },
+          {
+            "key": "B",
+            "text": "English speakers could not distinguish shades of blue."
+          },
+          {
+            "key": "C",
+            "text": "Language was actively involved in the colour judgement."
+          },
+          {
+            "key": "D",
+            "text": "Colour perception does not depend on the eyes."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Aynı anda sözel bir görev verilince avantaj kayboldu; bu da dilin renk yargısına aktif olarak katıldığını düşündürüyor."
+      },
+      {
+        "id": 4,
+        "prompt": "What does the text say about Turkish?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It has separate basic words for lighter and darker blue."
+          },
+          {
+            "key": "B",
+            "text": "It describes locations using only cardinal directions."
+          },
+          {
+            "key": "C",
+            "text": "Its speakers have been shown to have better memories."
+          },
+          {
+            "key": "D",
+            "text": "Its grammar marks whether a past event was witnessed directly, and the effect of this on memory is debated."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Türkçede -di / -miş ayrımı zorunludur; bunun bilginin kaynağını hatırlamayı etkileyip etkilemediği ise tartışmalı."
+      },
+      {
+        "id": 5,
+        "prompt": "Which statement best summarises the writer's conclusion?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Language does not trap thought but may direct attention."
+          },
+          {
+            "key": "B",
+            "text": "Language completely determines what we can think."
+          },
+          {
+            "key": "C",
+            "text": "Language and thought are unrelated."
+          },
+          {
+            "key": "D",
+            "text": "Only Aboriginal languages influence thought."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Son cümle: dil düşünceyi hapsetmiyor ama dikkati yönlendirebilir."
+      }
+    ]
+  },
+  {
+    "id": "c1-loss-aversion",
+    "level": "C1",
+    "shortTitle": "C1 • Kayıptan Kaçınma",
+    "levelBadge": "C1 • İleri Düzey (Advanced Academic)",
+    "title": "Why Losses Loom Larger than Gains",
+    "text": "Imagine being offered a bet on a coin toss: if it lands heads, you win 150 lira; if tails, you lose 100. Although the expected value is positive, many people refuse. This reluctance illustrates loss aversion, the tendency for losses to weigh more heavily in our minds than gains of equal size. The concept is central to prospect theory, developed by the psychologists Daniel Kahneman and Amos Tversky, which challenged the traditional economic assumption that people evaluate outcomes in purely rational terms. Their work suggested that we judge outcomes relative to a reference point, typically our current situation, rather than in terms of total wealth, and that a loss is felt roughly twice as intensely as a comparable gain. Loss aversion has been invoked to explain a wide range of behaviour. The so-called endowment effect, whereby people demand more to give up an object than they would pay to acquire it, is one example; investors' reluctance to sell shares that have fallen in value is another. Marketers and policymakers have also exploited the idea, for instance by framing a choice as avoiding a penalty rather than earning a reward. Nevertheless, some researchers have recently argued that the effect is less universal than textbooks imply, pointing to studies in which small or routine losses produce no such asymmetry. The debate does not undermine the broader insight that human judgement departs systematically from economic models; rather, it reminds us that even influential findings require careful qualification.",
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "Why do many people refuse the coin-toss bet?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The expected value of the bet is negative."
+          },
+          {
+            "key": "B",
+            "text": "They do not understand how coins work."
+          },
+          {
+            "key": "C",
+            "text": "The possible loss feels more important than the larger possible gain."
+          },
+          {
+            "key": "D",
+            "text": "The prize is too small to be interesting."
+          }
+        ],
+        "answer": "C",
+        "explanation": "Beklenen değer olumlu olsa da kayıp, aynı büyüklükteki kazançtan daha ağır hissedildiği için birçok kişi bahsi reddediyor."
+      },
+      {
+        "id": 2,
+        "prompt": "Which traditional assumption did prospect theory challenge?",
+        "options": [
+          {
+            "key": "A",
+            "text": "That losses always feel smaller than gains."
+          },
+          {
+            "key": "B",
+            "text": "That people never take risks."
+          },
+          {
+            "key": "C",
+            "text": "That money is the only thing people value."
+          },
+          {
+            "key": "D",
+            "text": "That people evaluate outcomes in purely rational terms."
+          }
+        ],
+        "answer": "D",
+        "explanation": "Kahneman ve Tversky'nin kuramı, insanların sonuçları tamamen rasyonel biçimde değerlendirdiği varsayımını sorguladı."
+      },
+      {
+        "id": 3,
+        "prompt": "According to prospect theory, how do people judge outcomes?",
+        "options": [
+          {
+            "key": "A",
+            "text": "In terms of their total wealth."
+          },
+          {
+            "key": "B",
+            "text": "Relative to a reference point such as their current situation."
+          },
+          {
+            "key": "C",
+            "text": "By comparing themselves with famous investors."
+          },
+          {
+            "key": "D",
+            "text": "Only according to the size of the gain."
+          }
+        ],
+        "answer": "B",
+        "explanation": "'we judge outcomes relative to a reference point, typically our current situation, rather than in terms of total wealth.'"
+      },
+      {
+        "id": 4,
+        "prompt": "What is the endowment effect?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Demanding more to give up an object than one would pay to buy it."
+          },
+          {
+            "key": "B",
+            "text": "Selling shares as soon as they fall in value."
+          },
+          {
+            "key": "C",
+            "text": "Preferring rewards to penalties."
+          },
+          {
+            "key": "D",
+            "text": "Refusing every bet on a coin toss."
+          }
+        ],
+        "answer": "A",
+        "explanation": "İnsanların bir nesneden vazgeçmek için, onu edinmek için ödeyecekleri miktardan fazlasını istemesi."
+      },
+      {
+        "id": 5,
+        "prompt": "What is the writer's view of the recent debate?",
+        "options": [
+          {
+            "key": "A",
+            "text": "It qualifies the finding without rejecting the broader insight."
+          },
+          {
+            "key": "B",
+            "text": "It proves that prospect theory was wrong."
+          },
+          {
+            "key": "C",
+            "text": "It shows that loss aversion explains all behaviour."
+          },
+          {
+            "key": "D",
+            "text": "It is irrelevant to economics."
+          }
+        ],
+        "answer": "A",
+        "explanation": "Tartışma, insan yargısının ekonomik modellerden sistematik olarak saptığı fikrini çürütmüyor; etkili bulguların da dikkatle sınırlandırılması gerektiğini hatırlatıyor."
       }
     ]
   }
